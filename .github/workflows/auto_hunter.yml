@@ -1,0 +1,55 @@
+name: AI Auto Hunter 24/7
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-hunter-single-run
+  cancel-in-progress: false
+
+jobs:
+  hunt-leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cài Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+
+      - name: Chạy Cáo Săn Khách (Agent Hunter)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+          BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OUTREACH_GMAIL_USER: ${{ secrets.OUTREACH_GMAIL_USER }}
+          OUTREACH_GMAIL_APP_PASSWORD: ${{ secrets.OUTREACH_GMAIL_APP_PASSWORD }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python agents/hunter.py
+
+      - name: Xuất bản Bảng Săn Khách lên GitHub Pages
+        run: |
+          git config user.name "AI Studio Hunter"
+          git config user.email "hunter@ai-company.local"
+          git add data/leads.json docs/leads.html || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto hunt new leads"
+            git pull --rebase origin main
+            git push origin main
+          fi
