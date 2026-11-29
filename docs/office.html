@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Văn Phòng AI Nhí 24/7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Quicksand', system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #fff1f7 0%, #f3f0ff 48%, #ecfeff 100%);
+      color: #3b2f4a;
+    }
+    @keyframes typeBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-3deg); }
+      75% { transform: translateY(-4px) rotate(3deg); }
+    }
+    @keyframes sleepFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes zzzDrift {
+      0% { opacity: 0; transform: translate(0, 4px) scale(0.7); }
+      50% { opacity: 1; transform: translate(6px, -6px) scale(1); }
+      100% { opacity: 0; transform: translate(12px, -16px) scale(1.1); }
+    }
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .anim-work { animation: typeBounce 0.7s ease-in-out infinite; }
+    .anim-sleep { animation: sleepFloat 2.8s ease-in-out infinite; }
+    .anim-err { animation: shakeSoft 0.45s ease-in-out infinite; }
+    .zzz-badge { animation: zzzDrift 2.4s ease-in-out infinite; }
+    .bubble-pop { animation: popIn 0.35s ease-out; }
+    .desk-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.08);
+    }
+    .desk-active {
+      border-color: #f472b6 !important;
+      box-shadow: 0 12px 30px rgba(244, 114, 182, 0.25);
+    }
+    .desk-error {
+      border-color: #fb7185 !important;
+      box-shadow: 0 12px 30px rgba(251, 113, 133, 0.28);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+  <div class="max-w-5xl mx-auto px-4 pt-5">
+    <!-- Thanh tiêu đề cute -->
+    <header class="desk-card rounded-3xl border-2 border-pink-100 p-4 md:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400 to-violet-400 flex items-center justify-center text-2xl shadow-md">
+          🏠
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold text-violet-900 flex items-center gap-2">
+            Văn Phòng AI Nhí 24/7
+            <span id="liveBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">● Sẵn sàng</span>
+          </h1>
+          <p id="lastUpdate" class="text-xs text-slate-500 mt-0.5">Tự cập nhật mỗi 15 giây • Bấm vào nhân viên để xem lời thoại đầy đủ</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleDemoMode()" id="demoBtn" class="px-3.5 py-2 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold shadow-sm transition">
+          ✨ Xem thử hoạt ảnh
+        </button>
+        <button onclick="loadRealData()" class="px-3.5 py-2 rounded-2xl bg-violet-100 hover:bg-violet-200 text-violet-800 text-xs font-bold transition">
+          🔄 Làm mới
+        </button>
+        <button onclick="toggleConfig()" class="px-3.5 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+          🔑 Kết nối
+        </button>
+        <a href="mau/index.html" class="px-3.5 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
+          🎨 Kho mẫu
+        </a>
+        <a href="admin.html" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          ⚙️ Quản trị
+        </a>
+      </div>
+    </header>
+
+    <!-- Khung nhập link Apps Script & Secret (ẩn khi đã kết nối) -->
+    <section id="configBox" class="hidden mt-4 desk-card rounded-3xl border-2 border-violet-200 p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-sm font-bold text-violet-900">🔌 Kết nối với Văn phòng thật (Google Apps Script)</h2>
+        <button onclick="toggleConfig()" class="text-xs text-slate-400 hover:text-slate-600 font-bold">Đóng ✕</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <input id="inputUrl" type="url" placeholder="Dán APPS_SCRIPT_URL (https://script.google.com/.../exec)"
+          class="w-full px-3.5 py-2.5 rounded-2xl border border-violet-200 text-xs focus:outline-none focus:border-pink-400 bg-white" />
+        <input id="inputSecret" type="password" placeholder="Nhập mã bí mật BRIDGE_SECRET"
+          class="w-full px-3.5 py-2.5 rounded-2xl border border-violet-200 text-xs focus:outline-none focus:border-pink-400 bg-white" />
+      </div>
+      <div class="mt-3 flex items-center justify-between flex-wrap gap-2">
+        <span class="text-[11px] text-slate-500">Thông tin chỉ lưu trên trình duyệt máy của bạn.</span>
+        <button onclick="saveConfig()" class="px-4 py-2 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow">
+          💾 Lưu & Kết nối LIVE
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 thẻ thống kê pastel -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+      <div class="desk-card rounded-3xl border-2 border-emerald-100 p-3.5">
+        <div class="text-xs font-semibold text-emerald-700">💰 Tiền vào túi</div>
+        <div id="statMoney" class="text-lg md:text-xl font-bold text-emerald-600 mt-1">0đ</div>
+      </div>
+      <div class="desk-card rounded-3xl border-2 border-amber-100 p-3.5">
+        <div class="text-xs font-semibold text-amber-700">⏳ Chờ khách cọc</div>
+        <div id="statDeposit" class="text-lg md:text-xl font-bold text-amber-500 mt-1">0đ</div>
+      </div>
+      <div class="desk-card rounded-3xl border-2 border-pink-100 p-3.5">
+        <div class="text-xs font-semibold text-pink-700">⚡ Đang làm việc</div>
+        <div id="statActive" class="text-lg md:text-xl font-bold text-pink-600 mt-1">0 đơn</div>
+      </div>
+      <div class="desk-card rounded-3xl border-2 border-violet-100 p-3.5">
+        <div class="text-xs font-semibold text-violet-700">🎀 Hoàn tất / Tổng</div>
+        <div id="statDone" class="text-lg md:text-xl font-bold text-violet-700 mt-1">0 / 0</div>
+      </div>
+    </section>
+
+    <!-- Sàn văn phòng 6 nhân viên AI -->
+    <section class="mt-5">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="text-sm md:text-base font-bold text-violet-900">🐾 Bàn làm việc của 6 bé AI</h2>
+        <span id="officeMood" class="text-xs px-3 py-1 rounded-full bg-white/80 border border-pink-100 text-pink-600 font-bold">
+          ☕ Văn phòng đang chill...
+        </span>
+      </div>
+      <div id="officeGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- Nhóm chat nội bộ của đội AI -->
+    <section class="mt-5 desk-card rounded-3xl border-2 border-violet-100 p-4 md:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm md:text-base font-bold text-violet-900">💬 Nhóm chat văn phòng (Nhật ký LIVE)</h2>
+        <span id="logCount" class="text-[11px] font-bold text-violet-500">0 tin nhắn</span>
+      </div>
+      <div id="chatFeed" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+        <div class="text-center text-xs text-slate-400 py-6">
+          Chưa có nhật ký nào. Bấm <b>✨ Xem thử hoạt ảnh</b> hoặc bấm <b>🔑 Kết nối</b> để xem AI chạy thật nhé!
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Popup xem đầy đủ lời thoại -->
+  <div id="modal" class="hidden fixed inset-0 bg-violet-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4" onclick="closeModal()">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-pink-100" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-3 mb-3">
+        <div id="modalEmoji" class="text-4xl">🐱</div>
+        <div>
+          <h3 id="modalName" class="font-bold text-violet-900 text-base">Mèo CEO</h3>
+          <p id="modalRole" class="text-xs text-pink-500 font-semibold">Điều phối công ty</p>
+        </div>
+      </div>
+      <div id="modalMsg" class="text-xs md:text-sm text-slate-700 bg-violet-50 rounded-2xl p-3.5 leading-relaxed whitespace-pre-wrap"></div>
+      <div class="mt-4 text-right">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-2xl bg-pink-500 text-white text-xs font-bold">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STAFF = [
+      { id: "ceo", emoji: "🐱", name: "Mèo CEO", role: "Điều phối & Nhận đơn", color: "from-amber-100 to-orange-50", match: ["ceo", "orchestrator", "web portal", "admin"] },
+      { id: "hunter", emoji: "🦊", name: "Cáo Săn Khách", role: "Tìm kèo & Kéo khách", color: "from-orange-100 to-rose-50", match: ["hunter", "lead", "săn"] },
+      { id: "marketer", emoji: "🧸", name: "Gấu Marketing", role: "Code Kho Mẫu & Đăng bài", color: "from-pink-100 to-fuchsia-50", match: ["marketer", "marketing"] },
+      { id: "closer", emoji: "🐰", name: "Thỏ Báo Giá", role: "Thẩm định & Gửi VietQR", color: "from-violet-100 to-purple-50", match: ["thẩm định", "closer", "báo giá"] },
+      { id: "coder", emoji: "🦉", name: "Cú Lập Trình", role: "Code Web, Viết bài & QA", color: "from-sky-100 to-indigo-50", match: ["sản xuất", "coder", "qa", "writer"] },
+      { id: "cskh", emoji: "🐶", name: "Cún Giao Hàng", role: "Đóng gói Word/ZIP & CSKH", color: "from-emerald-100 to-teal-50", match: ["cskh", "thủ quỹ", "bank", "giao"] },
+    ];
+
+    const state = {};
+    STAFF.forEach(s => {
+      state[s.id] = { status: "idle", message: "Đang nhâm nhi trà sữa chờ việc mới...", time: "", orderId: "" };
+    });
+
+    let demoTimer = null;
+    let demoMode = false;
+
+    function getSavedConfig() {
+      const urlKeys = ["cute_office_url", "appsScriptUrl", "APPS_SCRIPT_URL", "apiUrl", "ai_api_url", "scriptUrl"];
+      const secKeys = ["cute_office_secret", "bridgeSecret", "BRIDGE_SECRET", "secret", "ai_secret", "adminSecret"];
+      let url = "";
+      let secret = "";
+      for (const k of urlKeys) if (!url && localStorage.getItem(k)) url = localStorage.getItem(k);
+      for (const k of secKeys) if (!secret && localStorage.getItem(k)) secret = localStorage.getItem(k);
+      return { url: url.trim(), secret: secret.trim() };
+    }
+
+    function toggleConfig() {
+      const box = document.getElementById("configBox");
+      box.classList.toggle("hidden");
+      const cfg = getSavedConfig();
+      document.getElementById("inputUrl").value = cfg.url;
+      document.getElementById("inputSecret").value = cfg.secret;
+    }
+
+    function saveConfig() {
+      const url = document.getElementById("inputUrl").value.trim();
+      const secret = document.getElementById("inputSecret").value.trim();
+      if (!url || !secret) return alert("Bạn điền đủ APPS_SCRIPT_URL và BRIDGE_SECRET nhé!");
+      localStorage.setItem("cute_office_url", url);
+      localStorage.setItem("cute_office_secret", secret);
+      document.getElementById("configBox").classList.add("hidden");
+      if (demoMode) toggleDemoMode();
+      loadRealData();
+    }
+
+    function fmtVnd(n) {
+      return Number(n || 0).toLocaleString("vi-VN") + "đ";
+    }
+
+    function mapAgentToStaff(agentName = "") {
+      const low = String(agentName).toLowerCase();
+      for (const s of STAFF) {
+        if (s.match.some(k => low.includes(k))) return s.id;
+      }
+      return "ceo";
+    }
+
+    function renderOffice() {
+      const grid = document.getElementById("officeGrid");
+      grid.innerHTML = STAFF.map(s => {
+        const st = state[s.id];
+        const isWork = st.status === "working";
+        const isErr = st.status === "error";
+        const cardBorder = isErr ? "desk-error border-rose-300" : (isWork ? "desk-active border-pink-300" : "border-white");
+        const animClass = isErr ? "anim-err" : (isWork ? "anim-work" : "anim-sleep");
+        const statusPill = isErr
+          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 font-bold">💦 Gặp sự cố</span>`
+          : isWork
+            ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-600 font-bold">✨ Đang gõ phím</span>`
+            : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold">💤 Nghỉ ngơi</span>`;
+
+        const floatIcon = isErr
+          ? `<span class="absolute -top-1 -right-1 text-base">💦</span>`
+          : isWork
+            ? `<span class="absolute -top-2 -right-2 text-base">⚡</span>`
+            : `<span class="zzz-badge absolute -top-2 -right-2 text-xs font-bold text-indigo-400">Zzz</span>`;
+
+        const shortMsg = st.message.length > 72 ? st.message.slice(0, 72) + "..." : st.message;
+
+        return `
+          <div onclick="openModal('${s.id}')" class="desk-card ${cardBorder} border-2 rounded-3xl p-3.5 cursor-pointer transition hover:-translate-y-1 flex flex-col justify-between">
+            <!-- Bong bóng lời thoại -->
+            <div class="bubble-pop relative bg-gradient-to-r ${s.color} rounded-2xl p-2.5 text-[11px] leading-snug text-slate-700 min-h-[54px] border border-white/70">
+              ${st.orderId ? `<span class="inline-block font-bold text-violet-700 mr-1">[${st.orderId}]</span>` : ""}
+              <span>${escapeHtml(shortMsg)}</span>
+            </div>
+
+            <!-- Nhân vật + Bàn làm việc -->
+            <div class="mt-3 flex flex-col items-center">
+              <div class="relative inline-block">
+                <div class="text-5xl select-none ${animClass}">${s.emoji}</div>
+                ${floatIcon}
+              </div>
+              <div class="w-full h-3.5 -mt-1.5 rounded-xl bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 border border-amber-300/60 flex items-center justify-center">
+                <span class="text-[10px] -mt-3 bg-slate-700 text-white px-2 py-0.5 rounded-md shadow-xs">💻</span>
+              </div>
+              <div class="mt-2.5 text-center">
+                <div class="font-bold text-sm text-violet-950">${s.name}</div>
+                <div class="text-[11px] text-slate-500">${s.role}</div>
+                <div class="mt-1.5">${statusPill}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderChat(logs) {
+      const feed = document.getElementById("chatFeed");
+      document.getElementById("logCount").textContent = `${logs.length} tin nhắn`;
+      if (!logs.length) return;
+
+      feed.innerHTML = logs.slice(0, 25).map(log => {
+        const sid = mapAgentToStaff(log.agent);
+        const member = STAFF.find(s => s.id === sid) || STAFF[0];
+        const isErr = String(log.level || "").toUpperCase() === "ERROR" || String(log.agent || "").toLowerCase().includes("error");
+        const bg = isErr ? "bg-rose-50 border-rose-200" : "bg-violet-50/70 border-violet-100";
+        return `
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl border ${bg}">
+            <div class="text-2xl shrink-0">${member.emoji}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="text-xs font-bold text-violet-900">${escapeHtml(member.name)} <span class="font-normal text-slate-400">(${escapeHtml(log.agent || "")})</span></span>
+                <span class="text-[10px] text-slate-400">${escapeHtml(log.time || "")}</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-0.5 break-words">${log.orderId && log.orderId !== "-" ? `<b>[${escapeHtml(log.orderId)}]</b> ` : ""}${escapeHtml(log.message || "")}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(staffId) {
+      const member = STAFF.find(s => s.id === staffId);
+      const st = state[staffId];
+      document.getElementById("modalEmoji").textContent = member.emoji;
+      document.getElementById("modalName").textContent = member.name;
+      document.getElementById("modalRole").textContent = member.role + (st.time ? ` • ${st.time}` : "");
+      document.getElementById("modalMsg").textContent = (st.orderId ? `[${st.orderId}] ` : "") + st.message;
+      document.getElementById("modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.add("hidden");
+    }
+
+    function applyLogsAndOrders(logs, orders) {
+      STAFF.forEach(s => {
+        state[s.id] = { status: "idle", message: "Đang nghỉ ngơi, sẵn sàng nhận nhiệm vụ mới~", time: "", orderId: "" };
+      });
+
+      const seen = new Set();
+      logs.forEach((log, idx) => {
+        const sid = mapAgentToStaff(log.agent);
+        if (!seen.has(sid)) {
+          seen.add(sid);
+          const isErr = String(log.level || "").toUpperCase() === "ERROR" || String(log.agent || "").toLowerCase().includes("error");
+          state[sid] = {
+            status: isErr ? "error" : (idx < 3 ? "working" : "idle"),
+            message: log.message || "",
+            time: log.time || "",
+            orderId: log.orderId && log.orderId !== "-" ? log.orderId : "",
+          };
+        }
+      });
+
+      let earned = 0, waitDep = 0, activeCnt = 0, doneCnt = 0;
+      (orders || []).forEach(o => {
+        const st = o.status;
+        const total = Number(o.totalPrice || 0);
+        const dep = Number(o.deposit || 0);
+        if (st === "DONE") { earned += total; doneCnt++; }
+        else if (st === "WAIT_FINAL" || st === "PAID_DEPOSIT") { earned += dep; activeCnt++; }
+        else if (st === "WAIT_DEPOSIT") { waitDep += dep; }
+        else if (st === "NEW" || st === "PAID_FULL") { activeCnt++; }
+      });
+
+      document.getElementById("statMoney").textContent = fmtVnd(earned);
+      document.getElementById("statDeposit").textContent = fmtVnd(waitDep);
+      document.getElementById("statActive").textContent = `${activeCnt} đơn`;
+      document.getElementById("statDone").textContent = `${doneCnt} / ${(orders || []).length}`;
+      document.getElementById("officeMood").textContent = activeCnt > 0 ? "🔥 Cả team đang chạy hết công suất!" : "🎀 Đang trực 24/7 chờ khách mới";
+
+      renderOffice();
+      renderChat(logs);
+    }
+
+    async function loadRealData() {
+      if (demoMode) return;
+      const cfg = getSavedConfig();
+      if (!cfg.url || !cfg.secret) {
+        document.getElementById("liveBadge").textContent = "○ Chưa kết nối";
+        document.getElementById("liveBadge").className = "text-[11px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold";
+        document.getElementById("configBox").classList.remove("hidden");
+        renderOffice();
+        return;
+      }
+      try {
+        const res = await fetch(`${cfg.url}?mode=dashboard&secret=${encodeURIComponent(cfg.secret)}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Sai secret");
+        const logs = data.logs || [];
+        const orders = data.orders || [];
+        applyLogsAndOrders(logs, orders);
+        document.getElementById("liveBadge").textContent = "● LIVE";
+        document.getElementById("liveBadge").className = "text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold";
+        document.getElementById("lastUpdate").textContent = `Cập nhật lúc ${new Date().toLocaleTimeString("vi-VN")} (tự làm mới mỗi 15 giây)`;
+      } catch (err) {
+        document.getElementById("liveBadge").textContent = "✕ Lỗi kết nối";
+        document.getElementById("liveBadge").className = "text-[11px] px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold";
+      }
+    }
+
+    function toggleDemoMode() {
+      demoMode = !demoMode;
+      const btn = document.getElementById("demoBtn");
+      if (!demoMode) {
+        clearInterval(demoTimer);
+        btn.textContent = "✨ Xem thử hoạt ảnh";
+        loadRealData();
+        return;
+      }
+      btn.textContent = "⏹ Dừng xem thử";
+      document.getElementById("liveBadge").textContent = "★ Chế độ Demo Cute";
+      document.getElementById("liveBadge").className = "text-[11px] px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 font-bold";
+
+      const demoScript = [
+        { agent: "Agent Marketer", orderId: "MARKETING", message: "Vừa code xong mẫu Menu QR Quán Trà Sữa siêu xinh và đăng lên Kho Mẫu rồi nè!" },
+        { agent: "Agent Hunter", orderId: "LEAD01", message: "Phát hiện 1 quán cà phê đang tìm người làm web menu! Đã gửi lời chào kèm link demo~" },
+        { agent: "CEO Orchestrator", orderId: "DH9021", message: "Ting ting! Có khách mới đặt làm Landing Page tiệm Nail, cả nhà tập trung nhé!" },
+        { agent: "Agent Closer", orderId: "DH9021", message: "Đã báo giá 200,000đ và gửi mã VietQR cọc 100,000đ vào email khách!" },
+        { agent: "Agent Sản xuất", orderId: "DH9021", message: "Khách đã chuyển cọc! Đang gõ code HTML + kiểm duyệt giao diện điện thoại mượt mà..." },
+        { agent: "Agent CSKH", orderId: "DH9021", message: "Đã nhận đủ 100%, đóng gói file ZIP + Hướng dẫn gửi khách thành công rực rỡ!" },
+      ];
+
+      let step = 0;
+      const logs = [];
+      const tick = () => {
+        const item = demoScript[step % demoScript.length];
+        logs.unshift({ ...item, time: new Date().toLocaleTimeString("vi-VN"), level: "SUCCESS" });
+        applyLogsAndOrders(logs, [
+          { status: "DONE", totalPrice: 200000, deposit: 100000 },
+          { status: "PAID_DEPOSIT", totalPrice: 250000, deposit: 125000 },
+          { status: "WAIT_DEPOSIT", totalPrice: 150000, deposit: 75000 },
+        ]);
+        step++;
+      };
+      tick();
+      demoTimer = setInterval(tick, 3200);
+    }
+
+    renderOffice();
+    loadRealData();
+    setInterval(loadRealData, 15000);
+  </script>
+</body>
+</html>
