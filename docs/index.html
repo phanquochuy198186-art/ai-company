@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Studio 24/7 — Đặt Dịch Vụ Số Tự Động</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4">
+  <div class="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-indigo-400">AI Studio 24/7</h1>
+        <p class="text-slate-400 text-xs mt-1">Báo giá tự động 1 phút • Cọc 50% làm ngay • Giao hàng 10 phút</p>
+      </div>
+      <a href="admin.html" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+        Admin
+      </a>
+    </div>
+
+    <form id="orderForm" class="mt-6 space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Email nhận báo giá & sản phẩm</label>
+        <input id="email" type="email" required placeholder="ban@gmail.com"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2.5 focus:outline-none focus:border-indigo-500" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Chọn dịch vụ</label>
+        <select id="service" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2.5">
+          <option value="web">Thiết kế Web / Landing Page (150k - 300k)</option>
+          <option value="script">Gói 10 Kịch bản TikTok / Bài bán hàng (100k - 200k)</option>
+          <option value="doc">Viết Tài liệu / Báo cáo / Slide (80k - 150k)</option>
+          <option value="tool">Viết Tool Python / Apps Script nhỏ (150k - 300k)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Mô tả chi tiết yêu cầu của bạn</label>
+        <textarea id="brief" rows="4" required placeholder="Ví dụ: Làm web giới thiệu quán trà sữa tên Tiệm Nhà Mây, tông màu kem, có bảng menu và nút đặt hàng..."
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2.5 focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
+
+      <button id="submitBtn" type="submit"
+        class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-indigo-900/30">
+        Gửi yêu cầu & Nhận báo giá tự động
+      </button>
+    </form>
+
+    <div id="statusBox" class="hidden mt-4 p-4 rounded-xl bg-emerald-950/80 border border-emerald-700 text-emerald-200 text-sm"></div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdYZW8qbv4ZagcQWIZfDV_FFz9tOZOlacvh7xsdsvUQfVOxyIDYBvxeZ5QooYHljjlDQ/exec";
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const box = document.getElementById("statusBox");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi đơn cho AI thẩm định...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "new_order",
+            email: document.getElementById("email").value.trim(),
+            service: document.getElementById("service").value,
+            brief: document.getElementById("brief").value.trim()
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Lỗi server");
+        box.classList.remove("hidden");
+        box.innerHTML = `✅ Đã tiếp nhận đơn <b>${data.orderId}</b>! Vui lòng kiểm tra hộp thư Email sau khoảng 1 phút để xem báo giá và mã QR cọc.`;
+        e.target.reset();
+      } catch (err) {
+        alert("Có lỗi kết nối: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Gửi yêu cầu & Nhận báo giá tự động";
+      }
+    });
+  </script>
+</body>
+</html>
