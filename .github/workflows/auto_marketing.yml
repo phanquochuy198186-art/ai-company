@@ -1,0 +1,49 @@
+name: AI Auto Marketing 24/7
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-marketing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cài Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+
+      - name: Chạy Agent Marketer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+          BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python agents/marketer.py
+
+      - name: Xuất bản Kho Mẫu lên GitHub Pages
+        run: |
+          git config user.name "AI Studio Marketer"
+          git config user.email "marketer@ai-company.local"
+          git add docs/mau || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto publish new showcase sample"
+            git pull --rebase origin main
+            git push origin main
+          fi
