@@ -2,6 +2,7 @@ import os
 import re
 import sys
 import json
+import zipfile
 import smtplib
 import unicodedata
 from pathlib import Path
@@ -15,6 +16,8 @@ from email.mime.multipart import MIMEMultipart
 from email import encoders
 
 import requests
+from docx import Document
+from docx.shared import Pt
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
@@ -37,35 +40,21 @@ PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
 DELIVERABLE_DIR.mkdir(parents=True, exist_ok=True)
 
 BANK_MAP = {
-    "vietinbank": "ICB",
-    "vietin": "ICB",
-    "icb": "ICB",
-    "vietcombank": "VCB",
-    "vcb": "VCB",
-    "techcombank": "TCB",
-    "tcb": "TCB",
-    "mbbank": "MB",
-    "mb": "MB",
-    "bidv": "BIDV",
-    "agribank": "VBA",
-    "acb": "ACB",
-    "vpbank": "VPB",
-    "tpbank": "TPB",
-    "sacombank": "STB",
-    "vib": "VIB",
-    "hdbank": "HDB",
-    "shb": "SHB",
-    "ocb": "OCB",
-    "msb": "MSB",
-    "seabank": "SEAB",
-    "eximbank": "EIB",
+    "vietinbank": "ICB", "vietin": "ICB", "icb": "ICB",
+    "vietcombank": "VCB", "vcb": "VCB",
+    "techcombank": "TCB", "tcb": "TCB",
+    "mbbank": "MB", "mb": "MB",
+    "bidv": "BIDV", "agribank": "VBA", "acb": "ACB",
+    "vpbank": "VPB", "tpbank": "TPB", "sacombank": "STB",
+    "vib": "VIB", "hdbank": "HDB", "shb": "SHB",
+    "ocb": "OCB", "msb": "MSB", "seabank": "SEAB", "eximbank": "EIB",
 }
 
 SERVICE_CONFIG = {
-    "web": {"label": "Thiết kế Web / Landing Page", "min": 150000, "max": 300000, "default": 200000, "ext": "html"},
-    "script": {"label": "Gói Kịch bản TikTok / Bài bán hàng", "min": 100000, "max": 200000, "default": 150000, "ext": "txt"},
-    "doc": {"label": "Viết Tài liệu / Báo cáo / Slide", "min": 80000, "max": 150000, "default": 100000, "ext": "txt"},
-    "tool": {"label": "Viết Tool Python / Apps Script", "min": 150000, "max": 300000, "default": 200000, "ext": "py"},
+    "web": {"label": "Thiết kế Web / Landing Page", "min": 150000, "max": 300000, "default": 200000},
+    "script": {"label": "Gói Kịch bản TikTok / Bài bán hàng", "min": 100000, "max": 200000, "default": 150000},
+    "doc": {"label": "Viết Tài liệu / Báo cáo / Slide", "min": 80000, "max": 150000, "default": 100000},
+    "tool": {"label": "Viết Tool Python / Apps Script", "min": 150000, "max": 300000, "default": 200000},
 }
 
 
@@ -246,12 +235,83 @@ def qr_block_html(qr_url: str, order_id: str, amount: int) -> str:
     """
 
 
+def add_markdown_runs(paragraph, text: str):
+    for part in re.split(r"(\*\*.*?\*\*)", text):
+        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+            run = paragraph.add_run(part[2:-2])
+            run.bold = True
+        else:
+            paragraph.add_run(part)
+
+
+def save_as_docx(content: str, order_id: str, service_label: str) -> Path:
+    doc = Document()
+    normal_style = doc.styles["Normal"]
+    normal_style.font.name = "Arial"
+    normal_style.font.size = Pt(11)
+
+    doc.add_heading(f"SẢN PHẨM BÀN GIAO — ĐƠN HÀNG {order_id}", level=0)
+    meta = doc.add_paragraph()
+    meta.add_run(f"Dịch vụ: {service_label} | AI Studio 24/7").italic = True
+
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("### "):
+            doc.add_heading(line[4:].replace("**", ""), level=3)
+        elif line.startswith("## "):
+            doc.add_heading(line[3:].replace("**", ""), level=2)
+        elif line.startswith("# "):
+            doc.add_heading(line[2:].replace("**", ""), level=1)
+        elif line.startswith(("- ", "* ")):
+            p = doc.add_paragraph(style="List Bullet")
+            add_markdown_runs(p, line[2:])
+        else:
+            p = doc.add_paragraph()
+            add_markdown_runs(p, line)
+
+    out_path = DELIVERABLE_DIR / f"SanPham_{order_id}.docx"
+    doc.save(str(out_path))
+    return out_path
+
+
+def package_deliverable(order_id: str, service: str, content: str, service_label: str) -> Path:
+    if service in ("doc", "script"):
+        return save_as_docx(content, order_id, service_label)
+
+    zip_path = DELIVERABLE_DIR / f"SanPham_{order_id}.zip"
+    if service == "web":
+        readme = (
+            f"HUONG DAN SU DUNG WEBSITE - DON HANG {order_id}\n"
+            "==============================================\n"
+            "1. Giai nen file ZIP nay ra thu muc bat ky.\n"
+            "2. Bam dup vao file index.html de mo xem ngay tren trinh duyet.\n"
+            "3. De dua len mang mien phi (link rieng), keo tha thu muc giai nen vao trang app.netlify.com/drop.\n"
+        )
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("index.html", content.encode("utf-8"))
+            zf.writestr("HUONG_DAN_SU_DUNG.txt", readme.encode("utf-8"))
+        return zip_path
+
+    readme = (
+        f"HUONG DAN SU DUNG TOOL - DON HANG {order_id}\n"
+        "===========================================\n"
+        "1. Giai nen file ZIP nay.\n"
+        "2. Mo file ma nguon ben trong de xem chi tiet huong dan cai dat va chay.\n"
+    )
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(f"tool_{order_id}.py", content.encode("utf-8"))
+        zf.writestr("HUONG_DAN_CHAY.txt", readme.encode("utf-8"))
+    return zip_path
+
+
 def inject_web_watermark(html_code: str, order_id: str) -> str:
     banner = (
         f'<div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#dc2626;color:#fff;'
         f'text-align:center;padding:10px 14px;font-family:sans-serif;font-size:13px;font-weight:700;'
         f'box-shadow:0 2px 10px rgba(0,0,0,0.35);">'
-        f'BẢN XEM TRƯỚC ĐƠN {order_id} — Thanh toán phần còn lại để nhận file gốc sạch không watermark'
+        f'BẢN XEM TRƯỚC ĐƠN {order_id} — Thanh toán phần còn lại để nhận gói file gốc sạch không watermark'
         f'</div><div style="height:44px;"></div>'
     )
     if re.search(r"<body[^>]*>", html_code, flags=re.IGNORECASE):
@@ -260,13 +320,8 @@ def inject_web_watermark(html_code: str, order_id: str) -> str:
 
 
 def build_text_preview_html(content: str, order_id: str, service_label: str) -> str:
-    cut = max(300, int(len(content) * 0.4))
-    snippet = (
-        content[:cut]
-        .replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-    )
+    cut = max(350, int(len(content) * 0.4))
+    snippet = content[:cut].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -276,10 +331,10 @@ def build_text_preview_html(content: str, order_id: str, service_label: str) -> 
 </head>
 <body style="margin:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,sans-serif;">
   <div style="background:#dc2626;color:#fff;text-align:center;padding:12px;font-weight:700;font-size:14px;">
-    BẢN XEM TRƯỚC ĐƠN {order_id} ({service_label}) — Thanh toán 50% còn lại để mở khóa toàn bộ file gốc
+    BẢN XEM TRƯỚC ĐƠN {order_id} ({service_label}) — Thanh toán 50% còn lại để nhận trọn bộ file Word/ZIP
   </div>
   <div style="max-width:820px;margin:24px auto;padding:20px;background:#1e293b;border-radius:14px;">
-    <pre style="white-space:pre-wrap;line-height:1.65;font-size:14px;">{snippet}\n\n... [Nội dung còn lại đã được khóa cho tới khi hoàn tất thanh toán] ...</pre>
+    <pre style="white-space:pre-wrap;line-height:1.65;font-size:14px;">{snippet}\n\n... [Phần còn lại sẽ được gửi kèm đầy đủ dạng file Word/ZIP sau khi thanh toán] ...</pre>
   </div>
 </body>
 </html>"""
@@ -305,9 +360,7 @@ def handle_new_order(order: dict):
     user_prompt = f"Dịch vụ: {cfg['label']}\nYêu cầu khách hàng:\n{brief}"
 
     result = ask_gemini(sys_prompt, user_prompt, expect_json=True)
-    accepted = bool(result.get("accepted", True))
-
-    if not accepted:
+    if not bool(result.get("accepted", True)):
         reason = result.get("reason", "Yêu cầu chưa nằm trong phạm vi hỗ trợ tự động.")
         send_email(
             email,
@@ -370,8 +423,8 @@ def produce_deliverable(order_id: str, service: str, brief: str) -> str:
         return strip_code_fences(final_code)
 
     role_map = {
-        "script": "Bạn là chuyên gia sáng tạo kịch bản TikTok & bán hàng viral tại Việt Nam. Trả về bộ kịch bản chi tiết, có hook 3 giây đầu, phân cảnh, lời thoại và CTA.",
-        "doc": "Bạn là chuyên viên biên soạn tài liệu & báo cáo chuyên nghiệp. Trả về nội dung mạch lạc, trình bày rõ ràng từng mục, số liệu và lập luận thuyết phục.",
+        "script": "Bạn là chuyên gia sáng tạo kịch bản TikTok & bán hàng viral tại Việt Nam. Trả về bộ kịch bản chi tiết bằng Markdown (dùng ## cho từng kịch bản, - cho gạch đầu dòng), có hook 3 giây đầu, phân cảnh, lời thoại và CTA.",
+        "doc": "Bạn là chuyên viên biên soạn tài liệu & báo cáo chuyên nghiệp. Trả về nội dung mạch lạc bằng Markdown (dùng ## cho tiêu đề mục, - cho ý chính), trình bày rõ ràng và thuyết phục.",
         "tool": "Bạn là kỹ sư lập trình Python / Google Apps Script. Trả về mã nguồn hoàn chỉnh, có chú thích tiếng Việt rõ ràng và hướng dẫn cài đặt từng bước.",
     }
     draft = ask_gemini(role_map.get(service, role_map["doc"]), f"Yêu cầu khách hàng:\n{brief}")
@@ -395,11 +448,10 @@ def handle_paid_deposit(order: dict):
     deposit = int(order.get("deposit") or (total_price // 2))
     remaining = max(0, total_price - deposit)
 
-    push_log("Agent Sản xuất", f"Đã nhận cọc, đang sản xuất sản phẩm ({cfg['label']})...", order_id)
+    push_log("Agent Sản xuất", f"Đã nhận cọc, đang sản xuất & đóng gói ({cfg['label']})...", order_id)
     final_content = produce_deliverable(order_id, service, brief)
 
-    orig_path = DELIVERABLE_DIR / f"SanPham_{order_id}.{cfg['ext']}"
-    orig_path.write_text(final_content, encoding="utf-8")
+    pkg_path = package_deliverable(order_id, service, final_content, cfg["label"])
 
     preview_path = PREVIEW_DIR / f"{order_id}.html"
     if service == "web":
@@ -414,10 +466,10 @@ def handle_paid_deposit(order: dict):
     html_body = f"""
     <div style="font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
       <h3 style="color:#4338ca;">Bản xem trước đơn hàng {order_id} đã sẵn sàng!</h3>
-      <p>Hệ thống đã hoàn thiện sản phẩm của bạn. Bấm vào đường link dưới đây để xem trước:</p>
+      <p>Hệ thống đã hoàn thiện và đóng gói sẵn file <b>{pkg_path.name}</b>. Bấm nút bên dưới để xem trước:</p>
       <p><a href="{preview_link}" target="_blank" style="display:inline-block;padding:10px 18px;background:#4f46e5;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">Xem bản Demo sản phẩm</a></p>
       <p style="font-size:12px;color:#64748b;">(Nếu link chưa tải ngay, vui lòng chờ khoảng 1 phút để máy chủ xuất bản rồi tải lại trang.)</p>
-      <p>Để nhận <b>file gốc sạch không watermark</b>, vui lòng thanh toán nốt 50% còn lại: <b style="color:#dc2626;font-size:17px;">{fmt_vnd(remaining)}</b> (giữ nguyên nội dung <b>{order_id}</b>):</p>
+      <p>Để nhận <b>file gốc ({pkg_path.name}) sạch không watermark</b> đính kèm thẳng qua Email, vui lòng thanh toán nốt 50% còn lại: <b style="color:#dc2626;font-size:17px;">{fmt_vnd(remaining)}</b> (giữ nguyên nội dung <b>{order_id}</b>):</p>
       {qr_block_html(qr_url, order_id, remaining) if qr_url else ""}
     </div>
     """
@@ -427,7 +479,7 @@ def handle_paid_deposit(order: dict):
         order_id,
         "WAIT_FINAL",
         "Agent CSKH",
-        f"Đã xuất bản demo ({preview_link}) và gửi mã QR thanh toán nốt {fmt_vnd(remaining)}.",
+        f"Đã đóng gói {pkg_path.name}, xuất bản demo và gửi QR thanh toán nốt {fmt_vnd(remaining)}.",
         "SUCCESS",
         preview_link=preview_link,
     )
@@ -441,27 +493,30 @@ def handle_paid_full(order: dict):
     email = order["email"]
     cfg = SERVICE_CONFIG.get(service, SERVICE_CONFIG["web"])
 
-    push_log("Agent CSKH", "Đã nhận đủ 100% thanh toán, đang đóng gói file gốc gửi khách...", order_id)
+    push_log("Agent CSKH", "Đã nhận đủ 100% thanh toán, đang gửi file gốc đính kèm...", order_id)
 
-    matches = list(DELIVERABLE_DIR.glob(f"SanPham_{order_id}.*"))
+    matches = sorted(
+        DELIVERABLE_DIR.glob(f"SanPham_{order_id}.*"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
     if matches:
-        orig_path = matches[0]
+        pkg_path = matches[0]
     else:
         content = produce_deliverable(order_id, service, brief)
-        orig_path = DELIVERABLE_DIR / f"SanPham_{order_id}.{cfg['ext']}"
-        orig_path.write_text(content, encoding="utf-8")
+        pkg_path = package_deliverable(order_id, service, content, cfg["label"])
 
     html_body = f"""
     <div style="font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
       <h3 style="color:#059669;">Bàn giao sản phẩm gốc đơn hàng {order_id}</h3>
-      <p>Cảm ơn bạn đã hoàn tất thanh toán! File sản phẩm gốc hoàn chỉnh (<b>{orig_path.name}</b>) đã được đính kèm ngay trong email này.</p>
+      <p>Cảm ơn bạn đã hoàn tất thanh toán! Gói sản phẩm gốc (<b>{pkg_path.name}</b>) đã được đính kèm trực tiếp ngay trong email này — bạn chỉ cần tải xuống để sử dụng.</p>
       <p>Nếu cần hỗ trợ thêm hoặc đặt dự án mới, bạn có thể phản hồi trực tiếp email này bất cứ lúc nào.</p>
     </div>
     """
 
-    send_email(email, f"[{order_id}] Bàn giao sản phẩm gốc hoàn chỉnh", html_body, attachment_path=orig_path)
-    update_order(order_id, "DONE", "Agent CSKH", f"Đã bàn giao file gốc {orig_path.name} và hoàn tất đơn.", "SUCCESS")
-    notify_discord(f"✅ Đơn {order_id} HOÀN TẤT và đã giao file gốc cho khách!")
+    send_email(email, f"[{order_id}] Bàn giao sản phẩm gốc ({pkg_path.name})", html_body, attachment_path=pkg_path)
+    update_order(order_id, "DONE", "Agent CSKH", f"Đã bàn giao file gốc {pkg_path.name} và hoàn tất đơn.", "SUCCESS")
+    notify_discord(f"✅ Đơn {order_id} HOÀN TẤT — Đã gửi file {pkg_path.name} cho khách!")
 
 
 def main():
