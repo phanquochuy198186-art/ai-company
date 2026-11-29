@@ -1,26 +1,35 @@
 name: AI Company 24/7
 
 on:
+  schedule:
+    - cron: "*/15 * * * *"
   repository_dispatch:
     types: [run_ai_company]
   workflow_dispatch:
-  schedule:
-    - cron: '*/30 * * * *'
 
 permissions:
   contents: write
 
+concurrency:
+  group: ai-company-single-run
+  cancel-in-progress: false
+
 jobs:
   run-agents:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
         with:
-          python-version: '3.11'
+          fetch-depth: 0
 
-      - name: Cài đặt thư viện
+      - name: Cài Python và thư viện
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cài đặt requirements
         run: pip install -r requirements.txt
 
       - name: Chạy đội ngũ AI Agents
@@ -30,16 +39,20 @@ jobs:
           BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           BANK_ID: ${{ secrets.BANK_ID }}
           BANK_ACC: ${{ secrets.BANK_ACC }}
           BANK_NAME: ${{ secrets.BANK_NAME }}
           SITE_URL: ${{ secrets.SITE_URL }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python agents/orchestrator.py
 
-      - name: Cập nhật bản xem trước lên GitHub Pages
+      - name: Đẩy bản xem trước lên GitHub Pages
         run: |
-          git config --global user.name "AI Company Bot"
-          git config --global user.email "bot@aicompany.local"
-          git add docs/previews/ || true
-          git diff --staged --quiet || (git commit -m "Auto update preview" && git push)
+          git config user.name "AI Studio Bot"
+          git config user.email "bot@ai-company.local"
+          git add docs/previews deliverables || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto publish previews and deliverables"
+            git pull --rebase origin main
+            git push origin main
+          fi
