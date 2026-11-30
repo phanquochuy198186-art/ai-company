@@ -3,308 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Company — Trung Tâm Điều Hành 24/7</title>
+  <title>AI Company Control Center</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+<body class="min-h-screen bg-slate-950 text-slate-100 p-4 font-sans">
+  <!-- Màn hình đăng nhập -->
+  <div id="login-box" class="max-w-md mx-auto mt-10 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+    <h1 class="text-2xl font-bold text-indigo-400">AI Company Control Center</h1>
+    <p class="text-xs text-slate-400 mt-1">Theo dõi hoạt động AI, đơn hàng & nhật ký lỗi trực tiếp từ điện thoại</p>
 
-  <!-- MÀN HÌNH ĐĂNG NHẬP -->
-  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl">
-      <h1 class="text-xl font-bold text-indigo-400">AI Company Control Center</h1>
-      <p class="text-slate-400 text-xs mt-1">Theo dõi hoạt động AI & doanh thu trực tiếp từ điện thoại</p>
+    <label class="block text-xs font-semibold text-slate-300 mt-5">Link Apps Script Web App (/exec)</label>
+    <input id="inp-url" type="text" placeholder="https://script.google.com/macros/s/.../exec"
+      class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500" />
 
-      <form id="loginForm" class="mt-5 space-y-4">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Link Apps Script Web App</label>
-          <input id="inputUrl" type="url" required placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Mã bảo mật (BRIDGE_SECRET)</label>
-          <input id="inputSecret" type="password" required placeholder="Nhập mật khẩu bạn đã đặt trong Code.gs"
-            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
-        </div>
-        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 py-2.5 rounded-xl font-semibold text-sm transition">
-          Vào Trung Tâm Điều Hành
-        </button>
-      </form>
-      <p id="loginErr" class="hidden text-red-400 text-xs mt-3"></p>
-    </div>
+    <label class="block text-xs font-semibold text-slate-300 mt-4">Mã bảo mật (BRIDGE_SECRET)</label>
+    <input id="inp-sec" type="password" placeholder="HuyAI2026"
+      class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500" />
+
+    <button id="btn-login"
+      class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-sm text-white transition">
+      Vào Trung Tâm Điều Hành
+    </button>
+    <p id="login-err" class="text-xs text-rose-400 mt-3 hidden"></p>
   </div>
 
-  <!-- GIAO DIỆN DASHBOARD CHÍNH -->
-  <div id="dashboardView" class="hidden max-w-6xl mx-auto p-4 md:p-6 space-y-5">
-    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+  <!-- Màn hình quản trị -->
+  <div id="app-box" class="max-w-4xl mx-auto hidden space-y-4 pb-10">
+    <header class="bg-slate-900 border border-slate-800 rounded-3xl p-4 flex flex-wrap items-center justify-between gap-2">
       <div>
-        <div class="flex items-center gap-2">
-          <span class="relative flex h-3 w-3">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-          </span>
-          <h1 class="text-lg md:text-xl font-bold text-white">Trung Tâm Điều Hành AI 24/7</h1>
-        </div>
-        <p class="text-xs text-slate-400 mt-0.5">Cập nhật lần cuối: <span id="lastUpdate">--:--:--</span> (tự làm mới mỗi 15 giây)</p>
+        <h1 class="text-lg font-bold text-indigo-400">⚙️ Trung Tâm Điều Hành AI 24/7</h1>
+        <p id="last-sync" class="text-[11px] text-slate-400">Đang đồng bộ...</p>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="triggerAINow()" id="btnTrigger"
-          class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold transition">
-          ⚡ Gọi AI chạy ngay
-        </button>
-        <button onclick="fetchDashboard()"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs">
-          🔄 Làm mới
-        </button>
-        <button onclick="logout()"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-red-900/60 border border-slate-700 text-xs text-slate-300">
-          Thoát
-        </button>
+      <div class="flex flex-wrap gap-2">
+        <a href="office.html" class="px-3 py-1.5 rounded-xl bg-pink-500/20 text-pink-300 text-xs font-bold">🏠 3D Office</a>
+        <a href="leads.html" class="px-3 py-1.5 rounded-xl bg-orange-500/20 text-orange-300 text-xs font-bold">🦊 Săn khách</a>
+        <button id="btn-reload" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">🔄 Tải lại</button>
+        <button id="btn-logout" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Đăng xuất</button>
       </div>
+    </header>
+
+    <!-- Thống kê -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+        <div class="text-xs text-slate-400">Tổng đơn</div>
+        <div id="st-total" class="text-xl font-bold text-white mt-1">0</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+        <div class="text-xs text-slate-400">Đang chạy</div>
+        <div id="st-active" class="text-xl font-bold text-pink-400 mt-1">0</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+        <div class="text-xs text-slate-400">Hoàn tất</div>
+        <div id="st-done" class="text-xl font-bold text-emerald-400 mt-1">0</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+        <div class="text-xs text-slate-400">Doanh thu</div>
+        <div id="st-rev" class="text-xl font-bold text-amber-400 mt-1">0đ</div>
+      </div>
+    </section>
+
+    <!-- Tab chuyển đổi -->
+    <div class="flex gap-2">
+      <button id="tab-logs" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">📡 Nhật ký đầy đủ (Logs)</button>
+      <button id="tab-orders" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">📦 Danh sách đơn hàng</button>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs text-slate-400">Tiền đã vào túi</p>
-        <p id="statRevenue" class="text-xl md:text-2xl font-bold text-emerald-400 mt-1">0đ</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs text-slate-400">Đang chờ khách cọc</p>
-        <p id="statPending" class="text-xl md:text-2xl font-bold text-amber-400 mt-1">0đ</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs text-slate-400">Đơn AI đang xử lý</p>
-        <p id="statActive" class="text-xl md:text-2xl font-bold text-indigo-400 mt-1">0</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs text-slate-400">Hoàn tất / Tổng đơn</p>
-        <p id="statTotal" class="text-xl md:text-2xl font-bold text-slate-100 mt-1">0 / 0</p>
-      </div>
-    </div>
+    <!-- Bảng Logs -->
+    <section id="panel-logs" class="bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-2.5"></section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <div class="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col max-h-[560px]">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-bold text-slate-200">🤖 Nhật ký AI đang làm gì</h2>
-          <span class="text-[11px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded-full border border-emerald-800">LIVE</span>
-        </div>
-        <div id="logsContainer" class="space-y-2.5 overflow-y-auto pr-1 text-xs flex-1">
-          <p class="text-slate-500">Đang tải nhật ký...</p>
-        </div>
-      </div>
-
-      <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col max-h-[560px]">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-sm font-bold text-slate-200">📦 Danh sách đơn hàng</h2>
-          <select id="statusFilter" onchange="renderOrders()"
-            class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs">
-            <option value="ALL">Tất cả trạng thái</option>
-            <option value="NEW">Đơn mới (NEW)</option>
-            <option value="WAIT_DEPOSIT">Chờ cọc (WAIT_DEPOSIT)</option>
-            <option value="PAID_DEPOSIT">Đã cọc - Đang làm</option>
-            <option value="WAIT_FINAL">Chờ trả nốt</option>
-            <option value="DONE">Hoàn tất (DONE)</option>
-            <option value="REJECTED">Đã từ chối</option>
-          </select>
-        </div>
-        <div id="ordersContainer" class="space-y-3 overflow-y-auto pr-1 flex-1">
-          <p class="text-slate-500 text-xs">Đang tải danh sách đơn...</p>
-        </div>
-      </div>
-    </div>
+    <!-- Bảng Đơn hàng -->
+    <section id="panel-orders" class="bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-3 hidden"></section>
   </div>
 
   <script>
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdYZW8qbv4ZagcQWIZfDV_FFz9tOZOlacvh7xsdsvUQfVOxyIDYBvxeZ5QooYHljjlDQ/exec";
+    const $ = (id) => document.getElementById(id);
 
-    let state = {
-      url: localStorage.getItem("ai_admin_url") || DEFAULT_APPS_SCRIPT_URL,
-      secret: localStorage.getItem("ai_admin_secret") || "",
-      orders: [],
-      timer: null
-    };
-
-    const STATUS_BADGE = {
-      NEW:          { label: "Đơn mới",      cls: "bg-sky-950 text-sky-300 border-sky-700" },
-      WAIT_DEPOSIT: { label: "Chờ cọc 50%",  cls: "bg-amber-950 text-amber-300 border-amber-700" },
-      PAID_DEPOSIT: { label: "Đã cọc • AI đang làm", cls: "bg-indigo-950 text-indigo-300 border-indigo-700" },
-      WAIT_FINAL:   { label: "Đã gửi demo • Chờ nốt", cls: "bg-purple-950 text-purple-300 border-purple-700" },
-      PAID_FULL:    { label: "Đủ tiền • Đang giao",  cls: "bg-teal-950 text-teal-300 border-teal-700" },
-      DONE:         { label: "Hoàn tất ✅",  cls: "bg-emerald-950 text-emerald-300 border-emerald-700" },
-      REJECTED:     { label: "Từ chối",      cls: "bg-rose-950 text-rose-300 border-rose-700" }
-    };
-
-    const fmtMoney = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
-
-    document.getElementById("inputUrl").value = state.url;
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      state.url = document.getElementById("inputUrl").value.trim();
-      state.secret = document.getElementById("inputSecret").value.trim();
-      const ok = await fetchDashboard(true);
-      if (ok) {
-        localStorage.setItem("ai_admin_url", state.url);
-        localStorage.setItem("ai_admin_secret", state.secret);
-        showDashboard();
-      }
-    });
-
-    function showDashboard() {
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("dashboardView").classList.remove("hidden");
-      if (state.timer) clearInterval(state.timer);
-      state.timer = setInterval(() => fetchDashboard(false), 15000);
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function logout() {
-      localStorage.removeItem("ai_admin_secret");
-      if (state.timer) clearInterval(state.timer);
-      location.reload();
+    function getSaved() {
+      return {
+        url: localStorage.getItem("ai_office_api_url") || "",
+        sec: localStorage.getItem("ai_office_secret") || "HuyAI2026"
+      };
     }
 
-    async function fetchDashboard(isLogin = false) {
-      const errBox = document.getElementById("loginErr");
+    async function loadDashboard(url, sec) {
+      $("login-err").classList.add("hidden");
+      $("btn-login").textContent = "Đang kết nối...";
       try {
-        const res = await fetch(`${state.url}?mode=dashboard&secret=${encodeURIComponent(state.secret)}`);
+        const res = await fetch(url + "?mode=dashboard&secret=" + encodeURIComponent(sec));
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Không thể kết nối");
-
-        document.getElementById("lastUpdate").textContent = data.serverTime;
-        document.getElementById("statRevenue").textContent = fmtMoney(data.stats.totalRevenue);
-        document.getElementById("statPending").textContent = fmtMoney(data.stats.pendingDeposit);
-        document.getElementById("statActive").textContent = data.stats.activeWorking;
-        document.getElementById("statTotal").textContent = `${data.stats.doneCount} / ${data.stats.totalOrders}`;
-
-        state.orders = data.orders || [];
-        renderOrders();
-        renderLogs(data.logs || []);
-        errBox.classList.add("hidden");
-        return true;
-      } catch (err) {
-        if (isLogin) {
-          errBox.textContent = "Lỗi đăng nhập: " + err.message;
-          errBox.classList.remove("hidden");
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || "Sai mã bảo mật hoặc link Apps Script.");
         }
-        return false;
-      }
-    }
 
-    function renderLogs(logs) {
-      const el = document.getElementById("logsContainer");
-      if (!logs.length) {
-        el.innerHTML = `<p class="text-slate-500">Chưa có hoạt động nào.</p>`;
-        return;
-      }
-      el.innerHTML = logs.map(l => {
-        const color = l.level === "SUCCESS" ? "border-emerald-600" :
-                      l.level === "ERROR"   ? "border-rose-600" :
-                      l.level === "WARN"    ? "border-amber-600" : "border-indigo-500";
-        return `
-          <div class="bg-slate-950/80 border-l-2 ${color} rounded-r-lg p-2.5">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span class="font-semibold text-slate-200">${l.agent} ${l.orderId !== '-' ? '• ' + l.orderId : ''}</span>
-              <span>${l.time}</span>
-            </div>
-            <p class="text-slate-300 mt-1 leading-relaxed">${l.message}</p>
-          </div>
-        `;
-      }).join("");
-    }
+        localStorage.setItem("ai_office_api_url", url);
+        localStorage.setItem("ai_office_secret", sec);
 
-    function renderOrders() {
-      const filter = document.getElementById("statusFilter").value;
-      const list = filter === "ALL" ? state.orders : state.orders.filter(o => o.status === filter);
-      const el = document.getElementById("ordersContainer");
+        const orders = Array.isArray(data.orders) ? data.orders : [];
+        const logs = Array.isArray(data.logs) ? data.logs : [];
 
-      if (!list.length) {
-        el.innerHTML = `<p class="text-slate-500 text-xs">Không có đơn hàng nào ở trạng thái này.</p>`;
-        return;
-      }
+        const doneCnt = orders.filter(o => ["DONE", "COMPLETED"].includes(o.status || o.Status)).length;
+        const activeCnt = orders.filter(o => ["NEW", "WAIT_DEPOSIT", "PAID_DEPOSIT", "WAIT_FINAL", "PAID_FULL"].includes(o.status || o.Status)).length;
+        const rev = (data.stats && typeof data.stats.totalRevenue === "number")
+          ? data.stats.totalRevenue
+          : orders.filter(o => ["PAID_FULL", "DONE", "COMPLETED"].includes(o.status || o.Status))
+              .reduce((sum, o) => sum + (Number(o.totalPrice || o.TotalPrice) || 0), 0);
 
-      el.innerHTML = list.map(o => {
-        const b = STATUS_BADGE[o.status] || { label: o.status, cls: "bg-slate-800 text-slate-300 border-slate-700" };
-        let actionBtns = "";
-        if (o.status === "WAIT_DEPOSIT") {
-          actionBtns = `<button onclick="manualApprove('${o.orderId}','PAID_DEPOSIT','Admin xác nhận đã nhận cọc thủ công')"
-            class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-medium">
-            ✔ Xác nhận đã cọc
-          </button>`;
-        } else if (o.status === "WAIT_FINAL") {
-          actionBtns = `<button onclick="manualApprove('${o.orderId}','PAID_FULL','Admin xác nhận đã thanh toán đủ')"
-            class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-medium">
-            ✔ Xác nhận đủ tiền & Giao gốc
-          </button>`;
-        }
-        const previewHtml = o.previewLink && o.previewLink.startsWith("http")
-          ? `<a href="${o.previewLink}" target="_blank" class="text-indigo-400 underline text-[11px]">Xem bản demo</a>`
-          : "";
+        $("st-total").textContent = orders.length;
+        $("st-active").textContent = activeCnt;
+        $("st-done").textContent = doneCnt;
+        $("st-rev").textContent = rev.toLocaleString("vi-VN") + "đ";
+        $("last-sync").textContent = "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN");
 
-        return `
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-white">${o.orderId}</span>
-                <span class="text-[11px] uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300">${o.service}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded border ${b.cls}">${b.label}</span>
-              </div>
-              <span class="text-[11px] text-slate-400">${o.createdAt}</span>
-            </div>
-            <p class="text-xs text-slate-300 line-clamp-2">${o.brief}</p>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-xs">
-              <div class="text-slate-400">
-                <span>${o.email}</span> •
-                <span class="text-emerald-400 font-semibold">${fmtMoney(o.totalPrice)}</span>
-                <span class="text-slate-500">(Cọc ${fmtMoney(o.deposit)})</span>
-              </div>
-              <div class="flex items-center gap-2">
-                ${previewHtml}
-                ${actionBtns}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
+        // Render Logs đầy đủ không cắt chữ
+        $("panel-logs").innerHTML = logs.length
+          ? logs.slice(0, 60).map(l => {
+              const lvl = String(l.level || l.Level || "INFO").toUpperCase();
+              const cls = lvl.includes("ERR") ? "border-rose-500/40 bg-rose-950/30" : (lvl.includes("SUC") ? "border-emerald-500/30 bg-emerald-950/20" : "border-slate-800 bg-slate-950/60");
+              const badge = lvl.includes("ERR") ? "text-rose-400" : (lvl.includes("SUC") ? "text-emerald-400" : "text-sky-400");
+              return `
+                <div class="border ${cls} rounded-2xl p-3">
+                  <div class="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                    <span class="font-bold ${badge}">${esc(l.agent || l.Agent || "System")}</span>
+                    <span class="text-slate-400">${esc(l.time || l.Time)} • ${esc(l.orderId || l.OrderID || "-")}</span>
+                  </div>
+                  <p class="text-xs text-slate-200 mt-1.5 break-words whitespace-pre-wrap leading-relaxed">${esc(l.message || l.Message)}</p>
+                </div>`;
+            }).join("")
+          : '<p class="text-xs text-slate-400 text-center py-6">Chưa có nhật ký nào.</p>';
 
-    async function manualApprove(orderId, newStatus, logMsg) {
-      if (!confirm(`Xác nhận chuyển đơn ${orderId} sang ${newStatus} và kích hoạt AI ngay?`)) return;
-      await fetch(state.url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "update_order",
-          secret: state.secret,
-          orderId: orderId,
-          status: newStatus,
-          logAgent: "Admin Web",
-          logMessage: logMsg,
-          triggerAI: true
-        })
-      });
-      alert("Đã cập nhật và đánh thức AI chạy ngay!");
-      fetchDashboard(false);
-    }
+        // Render Orders
+        $("panel-orders").innerHTML = orders.length
+          ? orders.map(o => {
+              const id = o.orderId || o.OrderID || "";
+              const st = o.status || o.Status || "";
+              const price = Number(o.totalPrice || o.TotalPrice || 0).toLocaleString("vi-VN");
+              return `
+                <div class="border border-slate-800 bg-slate-950/60 rounded-2xl p-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-indigo-300">${esc(id)} — ${esc(o.service || o.Service)}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 font-bold">${esc(st)}</span>
+                  </div>
+                  <div class="text-xs text-slate-400 mt-1">Email: ${esc(o.email || o.Email)} • Giá: ${price}đ</div>
+                  <p class="text-xs text-slate-300 mt-1.5 break-words">${esc(o.brief || o.Brief)}</p>
+                </div>`;
+            }).join("")
+          : '<p class="text-xs text-slate-400 text-center py-6">Chưa có đơn hàng nào.</p>';
 
-    async function triggerAINow() {
-      const btn = document.getElementById("btnTrigger");
-      btn.disabled = true;
-      btn.textContent = "Đang gọi AI...";
-      try {
-        await fetch(state.url, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "trigger_ai", secret: state.secret })
-        });
-        alert("Đã gửi lệnh đánh thức GitHub Actions! Xem nhật ký sau 30–60 giây.");
-        fetchDashboard(false);
+        $("login-box").classList.add("hidden");
+        $("app-box").classList.remove("hidden");
+      } catch (e) {
+        $("login-err").textContent = "Lỗi đăng nhập: " + e.message;
+        $("login-err").classList.remove("hidden");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "⚡ Gọi AI chạy ngay";
+        $("btn-login").textContent = "Vào Trung Tâm Điều Hành";
       }
     }
 
-    if (state.url && state.secret) {
-      fetchDashboard(false).then(ok => { if (ok) showDashboard(); });
+    $("btn-login").onclick = () => {
+      const url = $("inp-url").value.trim();
+      const sec = $("inp-sec").value.trim();
+      if (!url.startsWith("http")) {
+        $("login-err").textContent = "Vui lòng dán đúng link Apps Script bắt đầu bằng https://";
+        $("login-err").classList.remove("hidden");
+        return;
+      }
+      loadDashboard(url, sec);
+    };
+
+    $("btn-reload").onclick = () => {
+      const s = getSaved();
+      if (s.url) loadDashboard(s.url, s.sec);
+    };
+
+    $("btn-logout").onclick = () => {
+      $("app-box").classList.add("hidden");
+      $("login-box").classList.remove("hidden");
+    };
+
+    $("tab-logs").onclick = () => {
+      $("panel-logs").classList.remove("hidden");
+      $("panel-orders").classList.add("hidden");
+      $("tab-logs").className = "px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold";
+      $("tab-orders").className = "px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold";
+    };
+
+    $("tab-orders").onclick = () => {
+      $("panel-orders").classList.remove("hidden");
+      $("panel-logs").classList.add("hidden");
+      $("tab-orders").className = "px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold";
+      $("tab-logs").className = "px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold";
+    };
+
+    // Tự động điền sẵn link đã lưu từ Văn phòng 3D
+    const init = getSaved();
+    if (init.url) {
+      $("inp-url").value = init.url;
+      $("inp-sec").value = init.sec;
+      loadDashboard(init.url, init.sec);
     }
   </script>
 </body>
