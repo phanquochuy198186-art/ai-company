@@ -3,170 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Văn Phòng AI 3D 24/7 — AI Studio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <title>AI Studio 3D Office — 24/7</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-      font-family: 'Quicksand', system-ui, sans-serif;
-      background: #1e1b4b;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #d6c5b3;
       user-select: none;
     }
-    #scene-wrap {
-      position: fixed; inset: 0; touch-action: none; cursor: grab;
-    }
+    #scene-wrap { position: fixed; inset: 0; touch-action: none; cursor: grab; }
     #scene-wrap:active { cursor: grabbing; }
-    .glass {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 8px 28px rgba(30, 27, 75, 0.14);
-    }
-    .agent-bubble {
+
+    /* Nhãn tên kiểu pill đen mờ giống ảnh mẫu */
+    .pill-tag {
       position: fixed; left: 0; top: 0; z-index: 15; pointer-events: none;
       transform: translate(-50%, -100%);
-      transition: opacity 0.25s ease;
-      max-width: 175px;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(24, 24, 28, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: opacity 0.2s;
     }
-    .bubble-card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid #f5d0fe;
-      border-radius: 14px;
-      padding: 5px 9px;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18);
-      text-align: center;
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
     }
-    .bubble-name { font-size: 11px; font-weight: 700; color: #3b0764; white-space: nowrap; }
-    .bubble-msg { font-size: 10px; font-weight: 600; color: #64748b; line-height: 1.25; margin-top: 1px; }
-    .pulse-dot {
-      display: inline-block; width: 7px; height: 7px; border-radius: 999px;
-      background: #10b981; box-shadow: 0 0 0 0 rgba(16,185,129,.7);
-      animation: pulse 1.6s infinite;
+    .dot-walk {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: #e2e8f0;
+      box-shadow: 0 0 6px rgba(255,255,255,0.8);
+      flex-shrink: 0;
     }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16,185,129,.7); }
-      70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); }
-      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    .tag-task { color: #cbd5e1; font-weight: 500; margin-left: 2px; }
+
+    .glass-dark {
+      background: rgba(20, 22, 28, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #f8fafc;
     }
-    .hide-scroll::-webkit-scrollbar { display: none; }
-    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body>
   <div id="scene-wrap"></div>
-  <div id="bubbles-layer"></div>
+  <div id="tags-layer"></div>
 
-  <!-- Thanh trên cùng -->
-  <header class="fixed top-2.5 left-2.5 right-2.5 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-    <div class="glass rounded-2xl px-3 py-2 flex items-center gap-2.5 pointer-events-auto">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-400 to-indigo-500 flex items-center justify-center text-lg shadow">🏢</div>
+  <!-- Thanh trên cùng gọn gàng -->
+  <header class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+    <div class="glass-dark rounded-2xl px-3.5 py-2 flex items-center gap-2.5 pointer-events-auto">
+      <span class="dot-live"></span>
       <div>
-        <div class="flex items-center gap-1.5">
-          <span class="pulse-dot"></span>
-          <h1 class="text-xs sm:text-sm font-bold text-indigo-950">Văn Phòng AI 3D — 24/7</h1>
-        </div>
-        <p id="clock-line" class="text-[10px] font-semibold text-slate-500">Đang trực tuyến • Kéo để xoay 360°</p>
+        <div class="text-xs font-bold tracking-tight">AI Studio 24/7 Office</div>
+        <div id="clock-line" class="text-[10px] text-slate-300">Đang trực tuyến • Kéo xoay 360°</div>
       </div>
     </div>
-
     <div class="flex items-center gap-1.5 pointer-events-auto">
-      <button id="btn-theme" class="glass rounded-xl px-2.5 py-2 text-xs font-bold text-indigo-900">🌙 Đêm</button>
-      <button id="btn-spin" class="glass rounded-xl px-2.5 py-2 text-xs font-bold text-indigo-900">🔄 Xoay</button>
-      <button id="btn-hud" class="glass rounded-xl px-2.5 py-2 text-xs font-bold text-indigo-900">👁️ Ẩn UI</button>
-      <button id="btn-cfg" class="glass rounded-xl px-2.5 py-2 text-xs font-bold text-pink-700">⚙️</button>
+      <button id="btn-hud" class="glass-dark rounded-xl px-2.5 py-2 text-[11px] font-semibold">👁️ Ẩn UI</button>
+      <button id="btn-cfg" class="glass-dark rounded-xl px-2.5 py-2 text-[11px] font-semibold">⚙️</button>
     </div>
   </header>
 
-  <!-- Thanh số liệu & chọn góc nhìn nhân viên -->
-  <div id="hud-panels" class="fixed bottom-2.5 left-2.5 right-2.5 z-30 flex flex-col gap-2 pointer-events-none">
-    <!-- Nút focus từng bé AI -->
-    <div class="flex gap-1.5 overflow-x-auto hide-scroll pointer-events-auto pb-0.5">
-      <button onclick="focusAgent(-1)" class="glass shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-indigo-950">🏠 Toàn cảnh</button>
-      <button onclick="focusAgent(0)" class="glass shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-orange-700">🦊 Cáo Săn Khách</button>
-      <button onclick="focusAgent(1)" class="glass shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-pink-700">🐰 Thỏ Marketing</button>
-      <button onclick="focusAgent(2)" class="glass shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-violet-700">🐱 Mèo Chốt Đơn</button>
-      <button onclick="focusAgent(3)" class="glass shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-amber-700">🐻 Gấu Thủ Quỹ</button>
-      <button onclick="focusAgent(4)" class="glass shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-teal-700">🤖 Bé Dev AI</button>
-    </div>
-
-    <!-- Số liệu + Nhật ký trực tiếp -->
-    <div class="glass rounded-3xl p-3 pointer-events-auto max-w-4xl w-full mx-auto">
+  <!-- Bảng số liệu đáy màn hình -->
+  <div id="hud-panels" class="fixed bottom-3 left-3 right-3 z-30 pointer-events-none">
+    <div class="glass-dark rounded-3xl p-3 max-w-xl mx-auto pointer-events-auto">
       <div class="grid grid-cols-4 gap-2 text-center">
-        <div class="bg-indigo-50/90 rounded-2xl py-1.5 px-1">
-          <div class="text-[10px] font-bold text-indigo-500">Tổng đơn</div>
-          <div id="st-total" class="text-sm font-bold text-indigo-950">--</div>
+        <div class="bg-white/5 rounded-2xl py-1.5">
+          <div class="text-[10px] text-slate-400">Tổng đơn</div>
+          <div id="st-total" class="text-sm font-bold">--</div>
         </div>
-        <div class="bg-pink-50/90 rounded-2xl py-1.5 px-1">
-          <div class="text-[10px] font-bold text-pink-500">Đang chạy</div>
-          <div id="st-active" class="text-sm font-bold text-pink-700">--</div>
+        <div class="bg-white/5 rounded-2xl py-1.5">
+          <div class="text-[10px] text-slate-400">Đang chạy</div>
+          <div id="st-active" class="text-sm font-bold text-emerald-400">--</div>
         </div>
-        <div class="bg-emerald-50/90 rounded-2xl py-1.5 px-1">
-          <div class="text-[10px] font-bold text-emerald-600">Hoàn tất</div>
-          <div id="st-done" class="text-sm font-bold text-emerald-700">--</div>
+        <div class="bg-white/5 rounded-2xl py-1.5">
+          <div class="text-[10px] text-slate-400">Hoàn tất</div>
+          <div id="st-done" class="text-sm font-bold text-sky-400">--</div>
         </div>
-        <div class="bg-amber-50/90 rounded-2xl py-1.5 px-1">
-          <div class="text-[10px] font-bold text-amber-600">Doanh thu</div>
-          <div id="st-rev" class="text-sm font-bold text-amber-700">--</div>
+        <div class="bg-white/5 rounded-2xl py-1.5">
+          <div class="text-[10px] text-slate-400">Doanh thu</div>
+          <div id="st-rev" class="text-sm font-bold text-amber-400">--</div>
         </div>
       </div>
 
-      <div class="mt-2 bg-slate-900/90 text-slate-100 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-[10px] font-bold text-emerald-400">📡 HOẠT ĐỘNG TRỰC TIẾP</div>
-          <div id="live-ticker" class="text-xs truncate text-slate-200 mt-0.5">Đội AI 5 nhân sự đang trực chiến 24/7...</div>
-        </div>
-        <button id="btn-refresh" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-indigo-600 text-[11px] font-bold text-white">Cập nhật</button>
+      <div class="mt-2 bg-black/35 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+        <div id="live-ticker" class="text-[11px] text-slate-200 truncate">Đội AI đang làm việc 24/7...</div>
+        <button id="btn-refresh" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-[10px] font-bold">Cập nhật</button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-1.5 mt-2">
-        <a href="leads.html" class="px-2.5 py-1 rounded-xl bg-orange-100 text-orange-800 text-[11px] font-bold">🦊 Bảng săn khách</a>
-        <a href="mau/posts.html" class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 text-[11px] font-bold">📢 Bài diễn đàn</a>
-        <a href="mau/index.html" class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 text-[11px] font-bold">🎨 Kho mẫu</a>
-        <a href="index.html?chat=1" class="px-2.5 py-1 rounded-xl bg-pink-100 text-pink-800 text-[11px] font-bold">💬 Chat AI</a>
-        <a href="admin.html" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">⚙️ Quản trị</a>
+      <div class="flex flex-wrap justify-center gap-1.5 mt-2">
+        <a href="leads.html" class="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-semibold">🦊 Săn khách</a>
+        <a href="mau/posts.html" class="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-semibold">📢 Bài đăng</a>
+        <a href="mau/index.html" class="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-semibold">🎨 Kho mẫu</a>
+        <a href="index.html?chat=1" class="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-semibold">💬 Chat AI</a>
+        <a href="admin.html" class="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-semibold">⚙️ Quản trị</a>
       </div>
     </div>
   </div>
 
-  <!-- Hộp thoại cài đặt link Apps Script ngay trên điện thoại -->
-  <div id="cfg-modal" class="fixed inset-0 z-50 bg-slate-950/60 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-5 max-w-md w-full shadow-2xl">
-      <h2 class="text-base font-bold text-indigo-950">⚙️ Nối dữ liệu thật từ Google Sheets</h2>
-      <p class="text-xs text-slate-500 mt-1">Dán đường link Apps Script đuôi <b>/exec</b> để 5 bé AI đọc số đơn và nhật ký thật mỗi 25 giây.</p>
-      <label class="block text-xs font-bold text-slate-700 mt-3">URL Apps Script (/exec)</label>
-      <input id="inp-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-      <label class="block text-xs font-bold text-slate-700 mt-3">Mã bảo mật (BRIDGE_SECRET)</label>
-      <input id="inp-sec" type="text" placeholder="HuyAI2026" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+  <!-- Cài đặt link Apps Script -->
+  <div id="cfg-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 text-white rounded-3xl p-5 max-w-md w-full">
+      <h2 class="text-sm font-bold">⚙️ Nối dữ liệu Google Sheets</h2>
+      <label class="block text-[11px] text-slate-400 mt-3">URL Apps Script (/exec)</label>
+      <input id="inp-url" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs" />
+      <label class="block text-[11px] text-slate-400 mt-3">Mã bảo mật (BRIDGE_SECRET)</label>
+      <input id="inp-sec" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs" />
       <div class="flex justify-end gap-2 mt-4">
-        <button id="btn-cfg-close" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Đóng</button>
-        <button id="btn-cfg-save" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Lưu & Nối ngay</button>
+        <button id="btn-cfg-close" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs font-semibold">Đóng</button>
+        <button id="btn-cfg-save" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-xs font-semibold">Lưu</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Bạn có thể dán thẳng link /exec vào đây HOẶC bấm nút ⚙️ trên web để dán
-    const DEFAULT_API_URL = "DAN_LINK_APPS_SCRIPT_EXEC_CUA_BAN_VAO_DAY";
+    const DEFAULT_API_URL = "";
     const DEFAULT_SECRET = "HuyAI2026";
+    const getApiUrl = () => localStorage.getItem("ai_office_api_url") || DEFAULT_API_URL;
+    const getSecret = () => localStorage.getItem("ai_office_secret") || DEFAULT_SECRET;
 
-    function getApiUrl() {
-      const saved = localStorage.getItem("ai_office_api_url");
-      if (saved && saved.startsWith("http")) return saved;
-      return DEFAULT_API_URL.startsWith("http") ? DEFAULT_API_URL : "";
-    }
-    function getSecret() {
-      return localStorage.getItem("ai_office_secret") || DEFAULT_SECRET;
-    }
-
-    // ============ KHỞI TẠO CẢNH 3D ============
+    // ============ KHỞI TẠO CẢNH 3D ISOMETRIC ẤM ÁP ============
     const wrap = document.getElementById("scene-wrap");
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xdcc9b4);
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -174,802 +149,459 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
-    // Ánh sáng
-    const hemiLight = new THREE.HemisphereLight(0xfff7ed, 0xc7d2fe, 0.95);
-    scene.add(hemiLight);
+    // Ánh sáng tự nhiên chiếu xiên từ cửa sổ tạo vệt nắng dài trên sàn gỗ
+    const ambLight = new THREE.HemisphereLight(0xfffaf0, 0xbfa58a, 0.78);
+    scene.add(ambLight);
 
-    const dirLight = new THREE.DirectionalLight(0xfff1f2, 0.85);
-    dirLight.position.set(10, 16, 10);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(1024, 1024);
-    dirLight.shadow.camera.near = 2;
-    dirLight.shadow.camera.far = 40;
-    const d = 11;
-    dirLight.shadow.camera.left = -d; dirLight.shadow.camera.right = d;
-    dirLight.shadow.camera.top = d; dirLight.shadow.camera.bottom = -d;
-    dirLight.shadow.bias = -0.001;
-    scene.add(dirLight);
+    const sunLight = new THREE.DirectionalLight(0xfff1dc, 1.05);
+    sunLight.position.set(-10, 14, -7);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 40;
+    const d = 10;
+    sunLight.shadow.camera.left = -d; sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d; sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
 
-    const warmRoomLight = new THREE.PointLight(0xfde68a, 0.5, 22);
-    warmRoomLight.position.set(0, 6.5, 0);
-    scene.add(warmRoomLight);
-
-    // Chế độ Ngày / Đêm theo giờ Việt Nam
-    const vnHour = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" })).getHours();
-    let isNight = vnHour >= 18 || vnHour < 6;
-    const deskLamps = [];
-    const starsGroup = new THREE.Group();
-
-    function applyTheme() {
-      if (isNight) {
-        scene.background = new THREE.Color(0x161435);
-        scene.fog = new THREE.Fog(0x161435, 22, 48);
-        hemiLight.intensity = 0.52;
-        dirLight.intensity = 0.38;
-        warmRoomLight.intensity = 1.15;
-        starsGroup.visible = true;
-        deskLamps.forEach(l => l.intensity = 0.9);
-        document.getElementById("btn-theme").textContent = "☀️ Ngày";
-      } else {
-        scene.background = new THREE.Color(0xfce7f3);
-        scene.fog = new THREE.Fog(0xfce7f3, 24, 52);
-        hemiLight.intensity = 1.0;
-        dirLight.intensity = 0.92;
-        warmRoomLight.intensity = 0.35;
-        starsGroup.visible = false;
-        deskLamps.forEach(l => l.intensity = 0.2);
-        document.getElementById("btn-theme").textContent = "🌙 Đêm";
+    // ============ SÀN GỖ VÂN NGANG SÁNG ============
+    function makeWoodTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#d8b892";
+      ctx.fillRect(0, 0, 512, 512);
+      const planks = 12;
+      const ph = 512 / planks;
+      for (let i = 0; i < planks; i++) {
+        const shade = 205 + Math.floor(Math.random() * 22);
+        ctx.fillStyle = `rgb(${shade + 12}, ${shade - 16}, ${shade - 52})`;
+        ctx.fillRect(0, i * ph, 512, ph - 1.5);
+        ctx.fillStyle = "rgba(110, 75, 40, 0.18)";
+        ctx.fillRect(0, (i + 1) * ph - 1.5, 512, 1.5);
+        const splitX = Math.floor(Math.random() * 400) + 50;
+        ctx.fillRect(splitX, i * ph, 1.5, ph);
       }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
     }
 
-    // Vì sao lấp lánh khi trời tối
-    const starMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-    for (let i = 0; i < 45; i++) {
-      const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), starMat);
-      s.position.set((Math.random() - 0.5) * 32, 6 + Math.random() * 11, (Math.random() - 0.5) * 32);
-      starsGroup.add(s);
-    }
-    scene.add(starsGroup);
-
-    // ============ DỰNG SÀN & VĂN PHÒNG DIORAMA CUTE ============
-    const officeGroup = new THREE.Group();
-    scene.add(officeGroup);
-
-    // Đế diorama nổi màu pastel
-    const basePlatform = new THREE.Mesh(
-      new THREE.BoxGeometry(14.6, 0.7, 12.6),
-      new THREE.MeshStandardMaterial({ color: 0xc4b5fd, roughness: 0.7 })
-    );
-    basePlatform.position.y = -0.45;
-    basePlatform.receiveShadow = true;
-    officeGroup.add(basePlatform);
-
-    // Sàn gỗ kem ấm
     const floor = new THREE.Mesh(
-      new THREE.BoxGeometry(14, 0.2, 12),
-      new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.65 })
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshStandardMaterial({ map: makeWoodTexture(), roughness: 0.72 })
     );
-    floor.position.y = -0.05;
+    floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
-    officeGroup.add(floor);
+    scene.add(floor);
 
-    // Thảm tròn trung tâm màu hồng pastel
-    const rug = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.5, 2.5, 0.05, 36),
-      new THREE.MeshStandardMaterial({ color: 0xfbcfe8, roughness: 0.9 })
-    );
-    rug.position.set(0, 0.06, 0.4);
-    rug.receiveShadow = true;
-    officeGroup.add(rug);
+    // Khung cửa sổ tạo vệt bóng nắng chiếu xiên giống ảnh mẫu
+    const windowBlocker = new THREE.Group();
+    const pillarMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb });
+    [-4.5, -1.2, 2.1].forEach(x => {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 7, 0.28), pillarMat);
+      bar.position.set(x, 3.5, -6.5);
+      bar.castShadow = true;
+      windowBlocker.add(bar);
+    });
+    const wallLow = new THREE.Mesh(new THREE.BoxGeometry(16, 0.6, 0.4), new THREE.MeshStandardMaterial({ color: 0xd1d5db }));
+    wallLow.position.set(0, 0.3, -6.5);
+    wallLow.receiveShadow = true;
+    windowBlocker.add(wallLow);
+    scene.add(windowBlocker);
 
-    const rugInner = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.75, 1.75, 0.06, 32),
-      new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.9 })
-    );
-    rugInner.position.set(0, 0.065, 0.4);
-    rugInner.receiveShadow = true;
-    officeGroup.add(rugInner);
+    // ============ CỤM 4 BÀN ĐỐI MẶT + VÁCH NGĂN XANH RÊU ============
+    const deskGroup = new THREE.Group();
+    scene.add(deskGroup);
 
-    // Hai bức tường góc L mở thoáng để dễ nhìn
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0xf5f3ff, roughness: 0.8 });
-    const backWall = new THREE.Mesh(new THREE.BoxGeometry(14, 4.4, 0.3), wallMat);
-    backWall.position.set(0, 2.15, -5.85);
-    backWall.receiveShadow = true;
-    officeGroup.add(backWall);
+    const whiteTopMat = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.45 });
+    const legBlackMat = new THREE.MeshStandardMaterial({ color: 0x1e2024, roughness: 0.5 });
+    const dividerMat = new THREE.MeshStandardMaterial({ color: 0x3b624d, roughness: 0.85 });
 
-    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.4, 12), wallMat);
-    leftWall.position.set(-6.85, 2.15, 0);
-    leftWall.receiveShadow = true;
-    officeGroup.add(leftWall);
+    // 4 mặt bàn trắng ghép thành cụm 2x2
+    const deskPositions = [
+      [-1.35, -0.82], [1.35, -0.82],
+      [-1.35,  0.82], [1.35,  0.82]
+    ];
+    deskPositions.forEach(([dx, dz]) => {
+      const top = new THREE.Mesh(new THREE.BoxGeometry(2.62, 0.08, 1.56), whiteTopMat);
+      top.position.set(dx, 1.05, dz);
+      top.castShadow = true;
+      top.receiveShadow = true;
+      deskGroup.add(top);
 
-    // Viền chân tường pastel
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0xddd6fe });
-    const trim1 = new THREE.Mesh(new THREE.BoxGeometry(13.8, 0.28, 0.36), trimMat);
-    trim1.position.set(0, 0.18, -5.84);
-    officeGroup.add(trim1);
-    const trim2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.28, 11.8), trimMat);
-    trim2.position.set(-6.84, 0.18, 0);
-    officeGroup.add(trim2);
-
-    // Bảng hiệu neon "AI STUDIO 24/7" trên tường sau
-    const signCanvas = document.createElement("canvas");
-    signCanvas.width = 512; signCanvas.height = 128;
-    const sctx = signCanvas.getContext("2d");
-    sctx.fillStyle = "#312e81";
-    sctx.fillRect(0, 0, 512, 128);
-    sctx.strokeStyle = "#f472b6";
-    sctx.lineWidth = 10;
-    sctx.strokeRect(8, 8, 496, 112);
-    sctx.fillStyle = "#ffffff";
-    sctx.font = "bold 44px Quicksand, sans-serif";
-    sctx.textAlign = "center";
-    sctx.fillText("AI STUDIO 24/7", 256, 66);
-    sctx.fillStyle = "#67e8f9";
-    sctx.font = "bold 24px Quicksand, sans-serif";
-    sctx.fillText("AUTO HUNTERS • CLOSERS • DEVS", 256, 102);
-
-    const signBoard = new THREE.Mesh(
-      new THREE.BoxGeometry(4.8, 1.2, 0.14),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas) })
-    );
-    signBoard.position.set(0.4, 3.05, -5.65);
-    officeGroup.add(signBoard);
-
-    // Cửa sổ ngắm trời trên tường trái
-    const winFrame = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 2.1, 3.2),
-      new THREE.MeshStandardMaterial({ color: 0xffffff })
-    );
-    winFrame.position.set(-6.68, 2.6, 0.6);
-    officeGroup.add(winFrame);
-
-    const winGlass = new THREE.Mesh(
-      new THREE.BoxGeometry(0.2, 1.75, 2.85),
-      new THREE.MeshBasicMaterial({ color: 0xbae6fd })
-    );
-    winGlass.position.set(-6.67, 2.6, 0.6);
-    officeGroup.add(winGlass);
-
-    // Chậu cây cute 4 góc
-    function addPlant(x, z, scale = 1) {
-      const g = new THREE.Group();
-      const pot = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.36 * scale, 0.26 * scale, 0.48 * scale, 14),
-        new THREE.MeshStandardMaterial({ color: 0xfb923c, roughness: 0.7 })
-      );
-      pot.position.y = 0.24 * scale;
-      pot.castShadow = true;
-      g.add(pot);
-
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.6 });
-      const offsets = [[0, 0.78, 0, 0.42], [-0.22, 0.65, 0.12, 0.3], [0.22, 0.68, -0.1, 0.32], [0, 1.05, 0.05, 0.28]];
-      offsets.forEach(([ox, oy, oz, r]) => {
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(r * scale, 12, 12), leafMat);
-        leaf.position.set(ox * scale, oy * scale, oz * scale);
-        leaf.castShadow = true;
-        g.add(leaf);
+      // Chân bàn đen mảnh
+      [[-1.22, -0.68], [1.22, -0.68], [-1.22, 0.68], [1.22, 0.68]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.05, 0.06), legBlackMat);
+        leg.position.set(dx + lx, 0.525, dz + lz);
+        leg.castShadow = true;
+        deskGroup.add(leg);
       });
-      g.position.set(x, 0.05, z);
-      officeGroup.add(g);
-    }
-    addPlant(-5.9, -4.9, 1.15);
-    addPlant(5.9, -4.9, 1.1);
-    addPlant(-5.9, 4.9, 0.95);
+    });
 
-    // Trụ trung tâm (Server hologram xoay 24/7 ở giữa thảm)
-    const hubGroup = new THREE.Group();
-    hubGroup.position.set(0, 0.1, 0.4);
-    const hubPedestal = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.65, 0.78, 0.55, 20),
-      new THREE.MeshStandardMaterial({ color: 0xe0e7ff, roughness: 0.4 })
-    );
-    hubPedestal.position.y = 0.275;
-    hubPedestal.castShadow = true;
-    hubGroup.add(hubPedestal);
+    // Hộc tủ trắng dưới góc bàn phải
+    const drawer = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.9, 1.1), new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.6 }));
+    drawer.position.set(2.15, 0.45, 0.85);
+    drawer.castShadow = true;
+    deskGroup.add(drawer);
 
-    const hubCore = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.45, 0),
-      new THREE.MeshStandardMaterial({ color: 0x818cf8, emissive: 0x6366f1, emissiveIntensity: 0.6, roughness: 0.2 })
-    );
-    hubCore.position.y = 1.25;
-    hubGroup.add(hubCore);
+    // Vách ngăn xanh rêu chạy dọc giữa cụm bàn
+    const divider = new THREE.Mesh(new THREE.BoxGeometry(5.26, 0.62, 0.07), dividerMat);
+    divider.position.set(0, 1.4, 0);
+    divider.castShadow = true;
+    divider.receiveShadow = true;
+    deskGroup.add(divider);
 
-    const hubRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.75, 0.04, 12, 32),
-      new THREE.MeshBasicMaterial({ color: 0xf472b6 })
-    );
-    hubRing.position.y = 1.25;
-    hubRing.rotation.x = Math.PI / 2.6;
-    hubGroup.add(hubRing);
-    officeGroup.add(hubGroup);
-
-    // ============ TẠO 5 BÉ NHÂN VIÊN AI CHIBI 3D ============
-    const AGENTS_META = [
-      {
-        key: "hunter", name: "🦊 Cáo Hunter", color: 0xfb923c, accent: 0xffedd5, earType: "fox",
-        pos: [-3.9, 0, -2.7], rotY: 0.45, screenColor: 0xfdba74,
-        idleTasks: [
-          "Đang quét quán VN chưa có web...",
-          "Đang lọc kèo mới trên 6 diễn đàn Reddit...",
-          "Soạn lời chào gửi chủ quán Đà Lạt...",
-          "Kiểm tra lịch gửi email nhắc lần 2..."
-        ]
-      },
-      {
-        key: "marketer", name: "🐰 Thỏ Marketer", color: 0xf472b6, accent: 0xfce7f3, earType: "bunny",
-        pos: [3.9, 0, -2.7], rotY: -0.45, screenColor: 0xf9a8d4,
-        idleTasks: [
-          "Đang thiết kế trang mẫu Menu QR mới...",
-          "Đang viết 5 bài đăng đa diễn đàn...",
-          "Cập nhật sitemap SEO lên Google...",
-          "Đẩy bản demo mới vào Kho Mẫu..."
-        ]
-      },
-      {
-        key: "closer", name: "🐱 Mèo Closer", color: 0xa78bfa, accent: 0xede9fe, earType: "cat",
-        pos: [-3.9, 0, 3.1], rotY: 2.55, screenColor: 0xc4b5fd,
-        idleTasks: [
-          "Trực Khung Chat AI 24/7 sẵn sàng...",
-          "Kiểm tra Gmail xem có khách hỏi giá...",
-          "Chuẩn bị báo giá & ảnh VietQR nhanh...",
-          "Đón khách từ Fanpage về chat..."
-        ]
-      },
-      {
-        key: "cashier", name: "🐻 Gấu Thủ Quỹ", color: 0xfbbf24, accent: 0xfef3c7, earType: "bear",
-        pos: [3.9, 0, 3.1], rotY: -2.55, screenColor: 0xfde047,
-        idleTasks: [
-          "Canh biến động số dư mỗi 5 phút...",
-          "Sẵn sàng mở khóa đơn khi cọc 50%...",
-          "Đếm doanh thu & cập nhật Google Sheets...",
-          "Kiểm tra mã đơn DHxxxx chuyển khoản..."
-        ]
-      },
-      {
-        key: "dev", name: "🤖 Bé Dev AI", color: 0x2dd4bf, accent: 0xccfbf1, earType: "bot",
-        pos: [0, 0, -3.7], rotY: 0, screenColor: 0x5eead4,
-        idleTasks: [
-          "Sẵn sàng nhận đơn cọc & code trong 5p...",
-          "Tối ưu giao diện di động & hiệu ứng...",
-          "Chuẩn bị đóng gói file gốc giao email...",
-          "Kiểm tra hệ thống GitHub Actions xanh..."
-        ]
+    // Màn hình máy tính có dòng code phát sáng + bàn phím + đèn kẹp bàn
+    function makeCodeScreenTexture() {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 144;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, 256, 144);
+      const colors = ["#38bdf8", "#a78bfa", "#34d399", "#f472b6", "#e2e8f0"];
+      for (let r = 0; r < 11; r++) {
+        ctx.fillStyle = colors[r % colors.length];
+        const w = 35 + Math.random() * 140;
+        const x = 14 + (r % 3) * 14;
+        ctx.fillRect(x, 12 + r * 11, w, 4);
       }
+      return new THREE.CanvasTexture(c);
+    }
+
+    const screenTex = makeCodeScreenTexture();
+    const monitorSpots = [
+      { x: -1.35, z: -0.28, rotY: Math.PI, lit: true },
+      { x:  1.35, z: -0.28, rotY: Math.PI, lit: false },
+      { x: -1.35, z:  0.28, rotY: 0, lit: true },
+      { x:  1.35, z:  0.28, rotY: 0, lit: false }
     ];
 
+    monitorSpots.forEach(m => {
+      const mg = new THREE.Group();
+      mg.position.set(m.x, 1.09, m.z);
+      mg.rotation.y = m.rotY;
+
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.28, 0.1), legBlackMat);
+      stand.position.y = 0.14;
+      mg.add(stand);
+
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.64, 0.05), legBlackMat);
+      frame.position.y = 0.52;
+      frame.castShadow = true;
+      mg.add(frame);
+
+      const scr = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.04, 0.56),
+        m.lit ? new THREE.MeshBasicMaterial({ map: screenTex }) : new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.25 })
+      );
+      scr.position.set(0, 0.52, 0.028);
+      mg.add(scr);
+
+      // Bàn phím trắng gọn
+      const kb = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.03, 0.22), new THREE.MeshStandardMaterial({ color: 0xd1d5db }));
+      kb.position.set(0, 0.015, 0.65);
+      mg.add(kb);
+
+      // Đèn kẹp bàn nhỏ trên vách ngăn
+      const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.45, 8), legBlackMat);
+      lampArm.position.set(-0.78, 0.42, -0.18);
+      lampArm.rotation.x = 0.35;
+      mg.add(lampArm);
+
+      const lampHead = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.16, 12), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+      lampHead.position.set(-0.78, 0.58, -0.06);
+      lampHead.rotation.x = 0.4;
+      mg.add(lampHead);
+
+      deskGroup.add(mg);
+    });
+
+    // Đồ trang trí nhỏ trên bàn (chậu cây mini + ly nước)
+    function addMiniPlant(x, y, z) {
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.16, 10), new THREE.MeshStandardMaterial({ color: 0xc26d47 }));
+      pot.position.set(x, y + 0.08, z);
+      deskGroup.add(pot);
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), new THREE.MeshStandardMaterial({ color: 0x2f855a }));
+      leaf.position.set(x, y + 0.22, z);
+      deskGroup.add(leaf);
+    }
+    addMiniPlant(-2.3, 1.09, 0.4);
+    addMiniPlant(-2.3, 1.09, -0.45);
+
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.13, 10), new THREE.MeshStandardMaterial({ color: 0x4b6cb7 }));
+    mug.position.set(-2.32, 1.15, 0.85);
+    deskGroup.add(mug);
+
+    // Đèn thanh ngang dài màu đen treo trên cụm bàn
+    const barLight = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.1, 0.14), legBlackMat);
+    barLight.position.set(0, 3.15, 0);
+    barLight.castShadow = true;
+    deskGroup.add(barLight);
+    [-2.2, 2.2].forEach(wx => {
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 2.5, 6), legBlackMat);
+      wire.position.set(wx, 4.4, 0);
+      deskGroup.add(wire);
+    });
+
+    // ============ GHẾ XOAY VĂN PHÒNG ĐEN ============
+    function createChair(x, z, rotY) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      const seatMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.7 });
+
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.55, 8), legBlackMat);
+      pole.position.y = 0.3;
+      g.add(pole);
+
+      // Chân sao 5 cánh
+      for (let i = 0; i < 5; i++) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.05, 0.05), legBlackMat);
+        const a = (i / 5) * Math.PI * 2;
+        leg.position.set(Math.cos(a) * 0.2, 0.06, Math.sin(a) * 0.2);
+        leg.rotation.y = -a;
+        g.add(leg);
+      }
+
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.1, 0.72), seatMat);
+      seat.position.y = 0.6;
+      seat.castShadow = true;
+      g.add(seat);
+
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.62, 0.09), seatMat);
+      back.position.set(0, 1.0, 0.34);
+      back.castShadow = true;
+      g.add(back);
+
+      scene.add(g);
+    }
+    createChair(-1.35, -1.78, Math.PI);
+    createChair( 1.35, -1.78, Math.PI);
+    createChair(-1.35,  1.78, 0);
+    createChair( 1.35,  1.78, 0);
+
+    // ============ NHÂN VẬT KHỐI HỘP BO TRÒN CUTE (SQUISHY CUBE) ============
+    function makeRoundedCubeGeo(w, h, d, r) {
+      // Dùng hình hộp chia lưới + bo góc mượt
+      const geo = new THREE.BoxGeometry(w, h, d, 6, 6, 6);
+      const pos = geo.attributes.position;
+      const v = new THREE.Vector3();
+      const hw = w / 2 - r, hh = h / 2 - r, hd = d / 2 - r;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        const cx = Math.max(-hw, Math.min(hw, v.x));
+        const cy = Math.max(-hh, Math.min(hh, v.y));
+        const cz = Math.max(-hd, Math.min(hd, v.z));
+        const dx = v.x - cx, dy = v.y - cy, dz = v.z - cz;
+        const len = Math.hypot(dx, dy, dz) || 1;
+        pos.setXYZ(i, cx + (dx / len) * r, cy + (dy / len) * r, cz + (dz / len) * r);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    const bodyGeo = makeRoundedCubeGeo(1.12, 0.92, 0.95, 0.22);
+    const armGeo = makeRoundedCubeGeo(0.24, 0.22, 0.34, 0.08);
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+
+    const STAFF = [
+      { key: "hunter", name: "Cáo Săn Khách", task: "Quét quán VN", color: 0xe87a52, mode: "sit", pos: [-1.35, 1.08, -1.68], rotY: 0 },
+      { key: "closer", name: "Mèo Chốt Đơn", task: "Trực Chat & Mail", color: 0x62a8db, mode: "sit", pos: [-1.35, 1.08,  1.68], rotY: Math.PI },
+      { key: "marketer", name: "Thỏ Thiết Kế", task: "Tạo Web Mẫu", color: 0xa78bfa, mode: "walk", pos: [2.6, 0.48, 3.1], rotY: -0.7 },
+      { key: "cashier", name: "Gấu Thủ Quỹ", task: "Kiểm tiền 5p", color: 0xf59e0b, mode: "sit", pos: [1.35, 1.08, -1.68], rotY: 0 }
+    ];
+
+    const tagsLayer = document.getElementById("tags-layer");
     const agents = [];
-    const bubblesLayer = document.getElementById("bubbles-layer");
 
-    function buildDeskAndAgent(meta, idx) {
-      const station = new THREE.Group();
-      station.position.set(meta.pos[0], 0.05, meta.pos[2]);
-      station.rotation.y = meta.rotY;
+    STAFF.forEach((s, idx) => {
+      const g = new THREE.Group();
+      g.position.set(s.pos[0], s.pos[1], s.pos[2]);
+      g.rotation.y = s.rotY;
 
-      // Bàn làm việc bo tròn dễ thương
-      const deskTop = new THREE.Mesh(
-        new THREE.BoxGeometry(2.35, 0.14, 1.25),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })
-      );
-      deskTop.position.set(0, 0.92, 0.55);
-      deskTop.castShadow = true;
-      deskTop.receiveShadow = true;
-      station.add(deskTop);
-
-      const legMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.6 });
-      [[-1.0, 0.05], [1.0, 0.05], [-1.0, 1.02], [1.0, 1.02]].forEach(([lx, lz]) => {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.9, 10), legMat);
-        leg.position.set(lx, 0.45, lz);
-        leg.castShadow = true;
-        station.add(leg);
-      });
-
-      // Laptop + màn hình phát sáng
-      const lapBase = new THREE.Mesh(
-        new THREE.BoxGeometry(0.85, 0.05, 0.52),
-        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.2, roughness: 0.4 })
-      );
-      lapBase.position.set(0, 1.02, 0.52);
-      station.add(lapBase);
-
-      const lapLid = new THREE.Mesh(
-        new THREE.BoxGeometry(0.85, 0.55, 0.05),
-        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 })
-      );
-      lapLid.position.set(0, 1.28, 0.78);
-      lapLid.rotation.x = -0.18;
-      station.add(lapLid);
-
-      const screenMat = new THREE.MeshBasicMaterial({ color: meta.screenColor });
-      const lapScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.45), screenMat);
-      lapScreen.position.set(0, 1.28, 0.74);
-      lapScreen.rotation.y = Math.PI;
-      lapScreen.rotation.x = 0.18;
-      station.add(lapScreen);
-
-      // Ly cà phê nhỏ trên bàn
-      const mug = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.11, 0.09, 0.2, 12),
-        new THREE.MeshStandardMaterial({ color: meta.color })
-      );
-      mug.position.set(0.82, 1.09, 0.38);
-      station.add(mug);
-
-      // Đèn bàn nhỏ bật sáng khi tối
-      const lamp = new THREE.PointLight(meta.screenColor, 0.4, 4.5);
-      lamp.position.set(-0.7, 1.55, 0.5);
-      station.add(lamp);
-      deskLamps.push(lamp);
-
-      // Phụ kiện đặc trưng riêng của từng bé AI
-      let propSpin = null;
-      if (meta.key === "hunter") {
-        // Đĩa radar săn khách
-        const radar = new THREE.Group();
-        const dish = new THREE.Mesh(
-          new THREE.ConeGeometry(0.28, 0.18, 16, 1, true),
-          new THREE.MeshStandardMaterial({ color: 0xf97316, side: THREE.DoubleSide })
-        );
-        dish.rotation.z = Math.PI / 3;
-        radar.add(dish);
-        radar.position.set(-0.85, 1.25, 0.55);
-        station.add(radar);
-        propSpin = radar;
-      } else if (meta.key === "cashier") {
-        // Đồng xu vàng xoay
-        const coin = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.22, 0.22, 0.06, 20),
-          new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.5, roughness: 0.2, emissive: 0xca8a04, emissiveIntensity: 0.3 })
-        );
-        coin.rotation.x = Math.PI / 2;
-        coin.position.set(-0.82, 1.38, 0.55);
-        station.add(coin);
-        propSpin = coin;
-      } else if (meta.key === "dev") {
-        // Khối hologram xoay
-        const holo = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.22, 0),
-          new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x14b8a6, emissiveIntensity: 0.7, wireframe: true })
-        );
-        holo.position.set(-0.82, 1.4, 0.55);
-        station.add(holo);
-        propSpin = holo;
-      } else if (meta.key === "marketer") {
-        // Trái tim / ngôi sao sáng tạo
-        const star = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.2, 0),
-          new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xec4899, emissiveIntensity: 0.6 })
-        );
-        star.position.set(-0.82, 1.38, 0.55);
-        station.add(star);
-        propSpin = star;
-      } else if (meta.key === "closer") {
-        // Biểu tượng chat nổi
-        const chatOrb = new THREE.Mesh(
-          new THREE.SphereGeometry(0.19, 14, 14),
-          new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.55 })
-        );
-        chatOrb.position.set(-0.82, 1.38, 0.55);
-        station.add(chatOrb);
-        propSpin = chatOrb;
-      }
-
-      // Ghế tròn pastel
-      const chair = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.45, 0.4, 0.45, 16),
-        new THREE.MeshStandardMaterial({ color: meta.accent, roughness: 0.8 })
-      );
-      chair.position.set(0, 0.25, -0.35);
-      chair.castShadow = true;
-      station.add(chair);
-
-      // Nhân vật Chibi Cute
-      const charGroup = new THREE.Group();
-      charGroup.position.set(0, 0.52, -0.32);
-
-      const mainMat = new THREE.MeshStandardMaterial({ color: meta.color, roughness: 0.55 });
-      const bellyMat = new THREE.MeshStandardMaterial({ color: meta.accent, roughness: 0.7 });
-
-      // Thân tròn mũm mĩm
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 16), mainMat);
-      body.scale.set(1, 1.08, 0.92);
-      body.position.y = 0.42;
+      const mat = new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.55 });
+      const body = new THREE.Mesh(bodyGeo, mat);
       body.castShadow = true;
-      charGroup.add(body);
+      g.add(body);
 
-      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 12), bellyMat);
-      belly.position.set(0, 0.38, 0.26);
-      charGroup.add(belly);
-
-      // Đầu to cute
-      const headGroup = new THREE.Group();
-      headGroup.position.y = 1.12;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 18), mainMat);
-      head.scale.set(1.06, 0.96, 1);
-      head.castShadow = true;
-      headGroup.add(head);
-
-      // Mắt long lanh + má hồng
-      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1e1b4b });
-      const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const blushMat = new THREE.MeshBasicMaterial({ color: 0xfda4af });
-
-      [-0.19, 0.19].forEach(ex => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), eyeMat);
-        eye.position.set(ex, 0.03, 0.44);
-        headGroup.add(eye);
-        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), shineMat);
-        shine.position.set(ex + 0.025, 0.055, 0.505);
-        headGroup.add(shine);
-
-        const blush = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), blushMat);
-        blush.scale.set(1.3, 0.65, 0.4);
-        blush.position.set(ex * 1.45, -0.09, 0.41);
-        headGroup.add(blush);
+      // Hai mắt dọc màu đen giống ảnh mẫu
+      [-0.2, 0.2].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.04), eyeMat);
+        eye.position.set(ex, 0.06, 0.47);
+        g.add(eye);
       });
 
-      // Mũi nhỏ
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshBasicMaterial({ color: 0x3b0764 }));
-      nose.position.set(0, -0.04, 0.49);
-      headGroup.add(nose);
+      // Hai tay nhỏ hai bên
+      const leftArm = new THREE.Mesh(armGeo, mat);
+      leftArm.position.set(-0.62, -0.08, 0.08);
+      leftArm.castShadow = true;
+      g.add(leftArm);
 
-      // Tai đặc trưng từng loài
-      if (meta.earType === "fox" || meta.earType === "cat") {
-        [-0.28, 0.28].forEach((ex, i) => {
-          const ear = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.38, 12), mainMat);
-          ear.position.set(ex, 0.52, 0.02);
-          ear.rotation.z = i === 0 ? 0.28 : -0.28;
-          headGroup.add(ear);
-        });
-      } else if (meta.earType === "bunny") {
-        [-0.2, 0.2].forEach((ex, i) => {
-          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), mainMat);
-          ear.scale.set(0.85, 2.7, 0.65);
-          ear.position.set(ex, 0.68, 0);
-          ear.rotation.z = i === 0 ? 0.16 : -0.16;
-          headGroup.add(ear);
-        });
-      } else if (meta.earType === "bear") {
-        [-0.35, 0.35].forEach(ex => {
-          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 12), mainMat);
-          ear.position.set(ex, 0.42, 0);
-          headGroup.add(ear);
-        });
-      } else if (meta.earType === "bot") {
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.35, 8), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
-        stem.position.set(0, 0.56, 0);
-        headGroup.add(stem);
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-        bulb.position.set(0, 0.76, 0);
-        headGroup.add(bulb);
-      }
+      const rightArm = new THREE.Mesh(armGeo, mat);
+      rightArm.position.set(0.62, -0.08, 0.08);
+      rightArm.castShadow = true;
+      g.add(rightArm);
 
-      charGroup.add(headGroup);
+      scene.add(g);
 
-      // Hai tay nhỏ gõ phím
-      const leftArm = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), mainMat);
-      leftArm.scale.set(0.9, 0.85, 1.5);
-      leftArm.position.set(-0.36, 0.56, 0.38);
-      charGroup.add(leftArm);
-
-      const rightArm = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), mainMat);
-      rightArm.scale.set(0.9, 0.85, 1.5);
-      rightArm.position.set(0.36, 0.56, 0.38);
-      charGroup.add(rightArm);
-
-      station.add(charGroup);
-      officeGroup.add(station);
-
-      // Bong bóng thoại nổi trên đầu từng bé
-      const bubbleEl = document.createElement("div");
-      bubbleEl.className = "agent-bubble";
-      bubbleEl.innerHTML = `<div class="bubble-card"><div class="bubble-name">${meta.name}</div><div class="bubble-msg">${meta.idleTasks[0]}</div></div>`;
-      bubblesLayer.appendChild(bubbleEl);
+      // Nhãn pill đen mờ trên đầu
+      const tagEl = document.createElement("div");
+      tagEl.className = "pill-tag";
+      tagEl.innerHTML = `<span class="${s.mode === "sit" ? "dot-live" : "dot-walk"}"></span><span>${s.name}</span><span class="tag-task">${s.task}</span>`;
+      tagsLayer.appendChild(tagEl);
 
       agents.push({
-        meta, station, charGroup, headGroup, leftArm, rightArm,
-        propSpin, screenMat, bubbleEl,
-        msgEl: bubbleEl.querySelector(".bubble-msg"),
-        phase: idx * 1.3,
-        taskIdx: 0,
-        lastRealLog: ""
+        meta: s, group: g, leftArm, rightArm, tagEl,
+        taskEl: tagEl.querySelector(".tag-task"),
+        phase: idx * 1.4,
+        walkAngle: 0
       });
-    }
+    });
 
-    AGENTS_META.forEach((m, i) => buildDeskAndAgent(m, i));
-
-    // ============ GÓI DỮ LIỆU PHÁT SÁNG BAY QUA LẠI 24/7 ============
-    const packets = [];
-    const packetColors = [0xfb923c, 0xf472b6, 0xa78bfa, 0xfbbf24, 0x2dd4bf];
-    for (let i = 0; i < 6; i++) {
-      const orb = new THREE.Mesh(
-        new THREE.SphereGeometry(0.13, 12, 12),
-        new THREE.MeshBasicMaterial({ color: packetColors[i % packetColors.length] })
-      );
-      scene.add(orb);
-      packets.push({
-        mesh: orb,
-        fromIdx: i % 5,
-        toIdx: (i + 1) % 5,
-        t: i * 0.17,
-        speed: 0.22 + (i % 3) * 0.06
-      });
-    }
-
-    // ============ ĐIỀU KHIỂN CAMERA MƯỢT TRÊN IPHONE & PC ============
-    let targetTheta = 0.62, currentTheta = 0.62;
-    let targetPhi = 0.92, currentPhi = 0.92;
-    let targetRadius = 17.5, currentRadius = 17.5;
-    const targetLook = new THREE.Vector3(0, 1.1, -0.3);
-    const currentLook = new THREE.Vector3(0, 1.1, -0.3);
-    let autoSpin = true;
-
-    window.focusAgent = function(idx) {
-      if (idx < 0) {
-        targetLook.set(0, 1.1, -0.3);
-        targetRadius = 17.5;
-        targetPhi = 0.92;
-        autoSpin = true;
-      } else {
-        const a = agents[idx];
-        targetLook.set(a.meta.pos[0], 1.45, a.meta.pos[2]);
-        targetRadius = 8.8;
-        targetPhi = 1.02;
-        autoSpin = false;
-      }
-      document.getElementById("btn-spin").textContent = autoSpin ? "🔄 Xoay" : "⏸️ Dừng";
-    };
+    // ============ ĐIỀU KHIỂN CAMERA XOAY & ZOOM MƯỢT ============
+    let targetTheta = 0.25, currentTheta = 0.25;
+    let targetPhi = 0.86, currentPhi = 0.86;
+    let targetRadius = 12.2, currentRadius = 12.2;
+    const lookAt = new THREE.Vector3(0.2, 0.9, 0.3);
 
     let dragging = false, lastX = 0, lastY = 0, pinchDist = 0;
-
-    wrap.addEventListener("pointerdown", (e) => {
+    wrap.addEventListener("pointerdown", e => {
       if (e.pointerType === "touch") return;
       dragging = true; lastX = e.clientX; lastY = e.clientY;
     });
-    window.addEventListener("pointermove", (e) => {
+    window.addEventListener("pointermove", e => {
       if (!dragging) return;
       targetTheta -= (e.clientX - lastX) * 0.008;
-      targetPhi = Math.max(0.32, Math.min(1.28, targetPhi - (e.clientY - lastY) * 0.006));
+      targetPhi = Math.max(0.35, Math.min(1.25, targetPhi - (e.clientY - lastY) * 0.006));
       lastX = e.clientX; lastY = e.clientY;
-      autoSpin = false;
-      document.getElementById("btn-spin").textContent = "⏸️ Dừng";
     });
     window.addEventListener("pointerup", () => dragging = false);
-    wrap.addEventListener("wheel", (e) => {
-      targetRadius = Math.max(7.5, Math.min(25, targetRadius + e.deltaY * 0.012));
+    wrap.addEventListener("wheel", e => {
+      targetRadius = Math.max(6.5, Math.min(20, targetRadius + e.deltaY * 0.01));
     }, { passive: true });
 
-    // Cảm ứng 1 ngón xoay + 2 ngón zoom trên iPhone
-    wrap.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) {
-        dragging = true;
-        lastX = e.touches[0].clientX;
-        lastY = e.touches[0].clientY;
-      } else if (e.touches.length === 2) {
+    wrap.addEventListener("touchstart", e => {
+      if (e.touches.length === 1) { dragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
+      else if (e.touches.length === 2) {
         dragging = false;
-        pinchDist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
       }
     }, { passive: true });
-
-    wrap.addEventListener("touchmove", (e) => {
+    wrap.addEventListener("touchmove", e => {
       if (e.touches.length === 1 && dragging) {
-        const dx = e.touches[0].clientX - lastX;
-        const dy = e.touches[0].clientY - lastY;
-        targetTheta -= dx * 0.009;
-        targetPhi = Math.max(0.32, Math.min(1.28, targetPhi - dy * 0.007));
-        lastX = e.touches[0].clientX;
-        lastY = e.touches[0].clientY;
-        autoSpin = false;
-        document.getElementById("btn-spin").textContent = "⏸️ Dừng";
+        targetTheta -= (e.touches[0].clientX - lastX) * 0.009;
+        targetPhi = Math.max(0.35, Math.min(1.25, targetPhi - (e.touches[0].clientY - lastY) * 0.007));
+        lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
       } else if (e.touches.length === 2) {
-        const dNow = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        targetRadius = Math.max(7.5, Math.min(25, targetRadius - (dNow - pinchDist) * 0.03));
+        const dNow = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        targetRadius = Math.max(6.5, Math.min(20, targetRadius - (dNow - pinchDist) * 0.025));
         pinchDist = dNow;
       }
     }, { passive: true });
-
     wrap.addEventListener("touchend", () => dragging = false);
 
-    // Các nút điều khiển giao diện
-    document.getElementById("btn-theme").onclick = () => { isNight = !isNight; applyTheme(); };
-    document.getElementById("btn-spin").onclick = () => {
-      autoSpin = !autoSpin;
-      document.getElementById("btn-spin").textContent = autoSpin ? "🔄 Xoay" : "⏸️ Dừng";
-    };
-    let hudVisible = true;
+    // UI Controls
+    let hudOn = true;
     document.getElementById("btn-hud").onclick = () => {
-      hudVisible = !hudVisible;
-      document.getElementById("hud-panels").style.display = hudVisible ? "flex" : "none";
-      document.getElementById("btn-hud").textContent = hudVisible ? "👁️ Ẩn UI" : "👁️ Hiện UI";
+      hudOn = !hudOn;
+      document.getElementById("hud-panels").style.display = hudOn ? "block" : "none";
+      document.getElementById("btn-hud").textContent = hudOn ? "👁️ Ẩn UI" : "👁️ Hiện UI";
     };
-
     const cfgModal = document.getElementById("cfg-modal");
     document.getElementById("btn-cfg").onclick = () => {
       document.getElementById("inp-url").value = getApiUrl();
       document.getElementById("inp-sec").value = getSecret();
-      cfgModal.classList.remove("hidden");
-      cfgModal.classList.add("flex");
+      cfgModal.classList.remove("hidden"); cfgModal.classList.add("flex");
     };
-    document.getElementById("btn-cfg-close").onclick = () => {
-      cfgModal.classList.add("hidden");
-      cfgModal.classList.remove("flex");
-    };
+    document.getElementById("btn-cfg-close").onclick = () => { cfgModal.classList.add("hidden"); cfgModal.classList.remove("flex"); };
     document.getElementById("btn-cfg-save").onclick = () => {
       const u = document.getElementById("inp-url").value.trim();
       const s = document.getElementById("inp-sec").value.trim() || "HuyAI2026";
       if (u) localStorage.setItem("ai_office_api_url", u);
       localStorage.setItem("ai_office_secret", s);
-      cfgModal.classList.add("hidden");
-      cfgModal.classList.remove("flex");
+      cfgModal.classList.add("hidden"); cfgModal.classList.remove("flex");
       fetchDashboard();
     };
     document.getElementById("btn-refresh").onclick = () => fetchDashboard();
 
-    // ============ ĐỒNG BỘ DỮ LIỆU THẬT TỪ APPS SCRIPT 24/7 ============
+    // ============ ĐỒNG BỘ DỮ LIỆU THẬT ============
     async function fetchDashboard() {
       const apiUrl = getApiUrl();
-      if (!apiUrl) {
-        document.getElementById("live-ticker").textContent = "Bấm ⚙️ góc trên phải dán link Apps Script /exec để xem số đơn trực tiếp!";
-        return;
-      }
+      if (!apiUrl) return;
       try {
         const res = await fetch(apiUrl + "?mode=dashboard&secret=" + encodeURIComponent(getSecret()));
         const data = await res.json();
         if (!data.ok) return;
-
         const orders = data.orders || [];
         const logs = data.logs || [];
-
-        const doneCnt = orders.filter(o => o.status === "DONE" || o.status === "COMPLETED").length;
-        const activeCnt = orders.filter(o => ["NEW", "WAIT_DEPOSIT", "PAID_DEPOSIT", "WAIT_FINAL", "PAID_FULL"].includes(o.status)).length;
-        const rev = orders
-          .filter(o => ["PAID_FULL", "DONE", "COMPLETED"].includes(o.status))
-          .reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
+        const done = orders.filter(o => ["DONE", "COMPLETED"].includes(o.status || o.Status)).length;
+        const active = orders.filter(o => ["NEW", "WAIT_DEPOSIT", "PAID_DEPOSIT", "WAIT_FINAL", "PAID_FULL"].includes(o.status || o.Status)).length;
+        const rev = orders.filter(o => ["PAID_FULL", "DONE", "COMPLETED"].includes(o.status || o.Status))
+          .reduce((s, o) => s + (Number(o.totalPrice || o.TotalPrice) || 0), 0);
 
         document.getElementById("st-total").textContent = orders.length;
-        document.getElementById("st-active").textContent = activeCnt;
-        document.getElementById("st-done").textContent = doneCnt;
+        document.getElementById("st-active").textContent = active;
+        document.getElementById("st-done").textContent = done;
         document.getElementById("st-rev").textContent = rev >= 1000 ? Math.round(rev / 1000) + "k" : rev + "đ";
 
         if (logs.length > 0) {
           const top = logs[0];
-          document.getElementById("live-ticker").textContent = `[${top.time}] ${top.agent}: ${top.message}`;
+          document.getElementById("live-ticker").textContent = `[${top.time || top.Time}] ${top.agent || top.Agent}: ${top.message || top.Message}`;
         }
-
-        // Gắn log gần nhất vào bong bóng thoại của đúng bé AI
-        const findLog = (re) => logs.find(l => re.test((l.agent || "") + " " + (l.message || "")));
-        const mapLog = {
-          hunter: findLog(/hunter|săn|cáo/i),
-          marketer: findLog(/marketer|mẫu|marketing/i),
-          closer: findLog(/closer|web portal|tư vấn|chốt/i),
-          cashier: findLog(/thủ quỹ|cọc|ngân hàng|tiền/i),
-          dev: findLog(/dev|coder|sản xuất|giao file|admin/i)
-        };
-        agents.forEach(a => {
-          const matched = mapLog[a.meta.key];
-          if (matched && matched.message) {
-            a.lastRealLog = matched.message.slice(0, 56) + (matched.message.length > 56 ? "..." : "");
-            a.msgEl.textContent = a.lastRealLog;
-          }
-        });
-      } catch (e) {
-        console.warn("Dashboard sync:", e);
-      }
+      } catch (e) {}
     }
-
-    // Luân phiên đổi trạng thái để văn phòng luôn sống động 24/7
-    setInterval(() => {
-      agents.forEach(a => {
-        if (!a.lastRealLog || Math.random() > 0.55) {
-          a.taskIdx = (a.taskIdx + 1) % a.meta.idleTasks.length;
-          a.msgEl.textContent = a.meta.idleTasks[a.taskIdx];
-        } else {
-          a.msgEl.textContent = a.lastRealLog;
-        }
-      });
-    }, 5500);
-
-    // Đồng hồ thời gian thực VN
-    function updateClock() {
-      const nowStr = new Date().toLocaleTimeString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      document.getElementById("clock-line").textContent = `Trực 24/7 • ${nowStr} VN • Kéo xoay 360°`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    applyTheme();
     fetchDashboard();
     setInterval(fetchDashboard, 25000);
 
-    // ============ VÒNG LẶP CHUYỂN ĐỘNG 60FPS ============
+    setInterval(() => {
+      const t = new Date().toLocaleTimeString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("clock-line").textContent = `Trực 24/7 • ${t} VN • Kéo xoay 360°`;
+    }, 1000);
+
+    // ============ ANIMATION 60FPS ============
     const clock = new THREE.Clock();
-    const tmpVec = new THREE.Vector3();
+    const tmp = new THREE.Vector3();
 
     function animate() {
       requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
-      if (autoSpin) targetTheta += dt * 0.14;
       currentTheta += (targetTheta - currentTheta) * 0.08;
       currentPhi += (targetPhi - currentPhi) * 0.08;
       currentRadius += (targetRadius - currentRadius) * 0.08;
-      currentLook.lerp(targetLook, 0.08);
 
       camera.position.set(
-        currentLook.x + currentRadius * Math.sin(currentPhi) * Math.sin(currentTheta),
-        currentLook.y + currentRadius * Math.cos(currentPhi),
-        currentLook.z + currentRadius * Math.sin(currentPhi) * Math.cos(currentTheta)
+        lookAt.x + currentRadius * Math.sin(currentPhi) * Math.sin(currentTheta),
+        lookAt.y + currentRadius * Math.cos(currentPhi),
+        lookAt.z + currentRadius * Math.sin(currentPhi) * Math.cos(currentTheta)
       );
-      camera.lookAt(currentLook);
+      camera.lookAt(lookAt);
 
-      // Server trung tâm xoay phát sáng
-      hubCore.rotation.y = t * 1.1;
-      hubCore.position.y = 1.25 + Math.sin(t * 2.2) * 0.12;
-      hubRing.rotation.z = t * 0.8;
-
-      // 5 bé AI gõ phím, gật gù, nhún nhảy không ngừng nghỉ
       agents.forEach(a => {
-        const p = t * 4.5 + a.phase;
-        a.charGroup.position.y = 0.52 + Math.abs(Math.sin(t * 2.4 + a.phase)) * 0.07;
-        a.headGroup.rotation.z = Math.sin(t * 1.9 + a.phase) * 0.12;
-        a.headGroup.rotation.x = 0.08 + Math.sin(t * 3.1 + a.phase) * 0.05;
-        a.leftArm.position.y = 0.56 + Math.sin(p * 2.1) * 0.06;
-        a.rightArm.position.y = 0.56 + Math.cos(p * 2.1) * 0.06;
-        if (a.propSpin) {
-          a.propSpin.rotation.y = t * 1.8 + a.phase;
-          a.propSpin.position.y = 1.36 + Math.sin(t * 3 + a.phase) * 0.06;
-        }
-
-        // Cập nhật vị trí bong bóng thoại bám trên đầu bé AI
-        a.station.getWorldPosition(tmpVec);
-        tmpVec.y += 2.65;
-        tmpVec.project(camera);
-        if (tmpVec.z > 1) {
-          a.bubbleEl.style.opacity = "0";
+        if (a.meta.mode === "sit") {
+          a.group.position.y = a.meta.pos[1] + Math.abs(Math.sin(t * 2.2 + a.phase)) * 0.04;
+          a.leftArm.position.y = -0.08 + Math.sin(t * 9 + a.phase) * 0.04;
+          a.rightArm.position.y = -0.08 + Math.cos(t * 9 + a.phase) * 0.04;
         } else {
-          const sx = (tmpVec.x * 0.5 + 0.5) * window.innerWidth;
-          const sy = (-tmpVec.y * 0.5 + 0.5) * window.innerHeight;
-          a.bubbleEl.style.opacity = "1";
-          a.bubbleEl.style.left = sx + "px";
-          a.bubbleEl.style.top = sy + "px";
+          // Bé Tím đi lại quanh văn phòng lắc lư dễ thương
+          const ang = t * 0.45;
+          const nx = 2.6 + Math.cos(ang) * 1.4;
+          const nz = 2.9 + Math.sin(ang) * 0.85;
+          const dx = nx - a.group.position.x;
+          const dz = nz - a.group.position.z;
+          a.group.position.x = nx;
+          a.group.position.z = nz;
+          a.group.position.y = 0.48 + Math.abs(Math.sin(t * 6)) * 0.09;
+          a.group.rotation.y = Math.atan2(dx, dz);
         }
-      });
 
-      // Gói dữ liệu bay giữa các bàn và trụ trung tâm
-      packets.forEach(pk => {
-        pk.t += dt * pk.speed;
-        if (pk.t >= 1) {
-          pk.t = 0;
-          pk.fromIdx = pk.toIdx;
-          pk.toIdx = Math.floor(Math.random() * agents.length);
-          if (pk.toIdx === pk.fromIdx) pk.toIdx = (pk.fromIdx + 1) % agents.length;
-        }
-        const a1 = agents[pk.fromIdx].meta.pos;
-        const a2 = agents[pk.toIdx].meta.pos;
-        const u = pk.t;
-        const mx = (a1[0] + a2[0]) * 0.5 * 0.4;
-        const mz = (a1[2] + a2[2]) * 0.5 * 0.4;
-        const x = (1 - u) * (1 - u) * a1[0] + 2 * (1 - u) * u * mx + u * u * a2[0];
-        const z = (1 - u) * (1 - u) * a1[2] + 2 * (1 - u) * u * mz + u * u * a2[2];
-        const y = 1.45 + Math.sin(u * Math.PI) * 1.9;
-        pk.mesh.position.set(x, y, z);
-      });
-
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  </script>
-</body>
-</html>
+        a.group.getWorldPosition(tmp);
+        tmp.y += 0.92;
+        tmp.project(camera);
+        if (tmp.z > 1) {
+          a.tagEl.style.opacity = "0";
+        } else {
+          
