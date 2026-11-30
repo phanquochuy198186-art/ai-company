@@ -150,4 +150,4 @@ def save_leads(leads: list):
 
 
 def extract_email(raw: str) -> str:
-    m = re.search(r"[a-z
+        m = re.search(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", raw or "")
