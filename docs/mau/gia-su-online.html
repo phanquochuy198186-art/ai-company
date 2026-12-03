@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX TUTORING | Hệ Thống Luyện Thi & Gia Sư 1 Kèm 1 Chuẩn Quốc Gia</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-color: #0b1329;
+            background-image: radial-gradient(rgba(37, 99, 235, 0.22) 1px, transparent 1px), radial-gradient(rgba(245, 158, 11, 0.15) 1px, #0b1329 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-brand-900 via-blue-900 to-brand-900 text-white text-xs md:text-sm py-2 px-4 text-center font-medium">
+        <span class="inline-flex items-center gap-2">
+            <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Đang nhận chỉ tiêu: <strong>Chỉ còn 15 suất học thử 1 kèm 1 & Đánh giá năng lực miễn phí</strong> trong tuần này!
+        </span>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-50 glass-header border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-700 to-blue-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/25">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900">APEX<span class="text-brand-600">ACADEMY</span></span>
+                    <p class="text-[10px] tracking-widest uppercase font-semibold text-slate-400">Gia Sư & Luyện Thi Đỉnh Cao</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#loi-ich" class="hover:text-brand-600 transition-colors">Ưu thế vượt trội</a>
+                <a href="#lo-trinh" class="hover:text-brand-600 transition-colors">Lộ trình học</a>
+                <a href="#thanh-tich" class="hover:text-brand-600 transition-colors">Bảng vàng thành tích</a>
+                <a href="#doi-ngu" class="hover:text-brand-600 transition-colors">Đội ngũ Gia sư</a>
+                <a href="#faq" class="hover:text-brand-600 transition-colors">Hỏi đáp</a>
+            </nav>
+
+            <!-- CTA Desktop -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="tel:1900888999" class="text-sm font-semibold text-slate-700 flex items-center gap-1.5 hover:text-brand-600">
+                    <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <span>1900 888 999</span>
+                </a>
+                <a href="#dang-ky" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-md shadow-brand-600/30 transition-all hover:scale-[1.02] active:scale-95">
+                    Đăng Ký Học Thử
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button id="mobileMenuBtn" aria-label="Open menu" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3">
+            <a href="#loi-ich" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Ưu thế vượt trội</a>
+            <a href="#lo-trinh" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Lộ trình học</a>
+            <a href="#thanh-tich" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Bảng vàng thành tích</a>
+            <a href="#doi-ngu" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Đội ngũ Gia sư</a>
+            <a href="#dang-ky" class="w-full text-center block py-3 rounded-xl bg-brand-600 text-white font-semibold">Đăng Ký Học Thử Ngay</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative hero-pattern text-white pt-16 pb-24 md:py-28 overflow-hidden">
+        <!-- Glow Orbs -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-blue-200">
+                        <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                        Chương trình luyện thi cam kết đầu ra bằng văn bản
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
+                        Bứt Phá Điểm Số <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-amber-300">
+                            Cùng Lộ Trình 1 Kèm 1
+                        </span> Chuyên Biệt
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Dành riêng cho học sinh lớp 9-12 & luyện thi Đại học Top đầu, Chuyên, IELTS/SAT. Thiết kế phương pháp học sâu, khắc phục hổng kiến thức thần tốc trong 4-8 tuần.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#dang-ky" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-bold text-slate-900 bg-gradient-to-r from-amber-400 to-gold-500 hover:from-amber-300 hover:to-gold-400 shadow-lg shadow-gold-500/25 transition-all transform hover:-translate-y-0.5">
+                            Nhận Buổi Học Thử Miễn Phí
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <a href="#lo-trinh" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all">
+                            Xem Lộ Trình 4 Bước
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">98.4%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Đỗ NV1 Đại Học Top</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">+2.5</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Điểm TB Tăng Sau 2 Tháng</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Giảng Viên Sư Phạm & Thủ Khoa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column / Hero Preview Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl text-slate-800 border border-slate-100">
+                        <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            Khai giảng khóa mới
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-600 font-black text-2xl border border-brand-100">
+                                1:1
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900 leading-snug">Chương Trình Gia Sư Tinh Hoa</h2>
+                                <p class="text-xs text-slate-500 font-medium">Toán • Lý • Hóa • Văn • Anh • IELTS</p>
+                            </div>
+                        </div>
+
+                        <!-- Highlights List -->
+                        <div class="space-y-3.5 mb-6 text-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="mt-0.5 text-emerald-600">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <span class="text-slate-700"><strong>Giáo trình "may đo":</strong> 1 Thầy kèm 1 Trò, bám sát học lực thực tế</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="mt-0.5 text-emerald-600">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <span class="text-slate-700"><strong>Linh hoạt thời gian:</strong> Học Offline tại nhà hoặc Online chất lượng cao</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="mt-0.5 text-emerald-600">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <span class="text-slate-700"><strong>Báo cáo định kỳ:</strong> Phụ huynh nắm rõ tiến độ sau từng buổi học</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60 mb-6">
+                            <div class="flex justify-between items-center text-xs font-semibold text-slate-500 mb-1.5">
+                                <span>Chỉ tiêu tuyển sinh tháng này</span>
+                                <span class="text-brand-600">85% Đã đăng ký</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-600 to-blue-400 h-2.5 rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+
+                        <a href="#dang-ky" class="w-full block py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-center transition-colors">
+                            Giữ Chỗ Học Thử Ngay Hôm Nay
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE ADVANTAGES -->
+    <section id="loi-ich" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 font-bold uppercase tracking-wider text-xs bg-brand-50 px-3 py-1.5 rounded-md">Vì sao chọn Apex Academy</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Sự Khác Biệt Giữa Học Đỗ & Thủ Khoa</h2>
+                <p class="text-slate-600 mt-4 text-base">Chúng tôi không áp dụng đại trà một phương pháp cho mọi học sinh. Mỗi cá nhân là một tài năng cần bản đồ tư duy riêng.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Advantage 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:shadow-xl hover:border-brand-200 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Cam Kết Điểm Chuẩn Bằng Hợp Đồng</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Minh bạch và trách nhiệm: nếu học viên nghiêm túc tuân thủ lộ trình mà không đạt mức điểm mục tiêu đề ra, hoàn 100% học phí hoặc kèm bổ trợ miễn phí.
+                    </p>
+                </div>
+
+                <!-- Advantage 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:shadow-xl hover:border-brand-200 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-amber-100 text-gold-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Phương Pháp Active Recall & Kèm 1-1</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Loại bỏ cách học vẹt thụ động. Gia sư trực tiếp chất vấn - giải đáp - phản biện giúp người học khắc sâu nguyên lý bài toán, tư duy giải nhanh thần tốc.
+                    </p>
+                </div>
+
+                <!-- Advantage 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:shadow-xl hover:border-brand-200 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Đội Ngũ Gia Sư Sàng Lọc Khắt Khe (Top 5%)</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Chỉ tuyển chọn Cử nhân, Thạc sĩ ĐH Sư Phạm, Ngoại Thương, Bách Khoa, Y Dược và Thủ khoa các kỳ thi quốc gia với tối thiểu 3 năm kinh nghiệm sư phạm.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLEAR ROADMAP (LỘ TRÌNH HỌC RÕ RÀNG) -->
+    <section id="lo-trinh" class="py-20 bg-slate-100/70 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 font-bold uppercase tracking-wider text-xs bg-white px-3 py-1.5 rounded-md border border-slate-200 shadow-sm">Quy trình chuẩn hóa 4 bước</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Lộ Trình Bứt Phá Mục Tiêu Điểm 9+</h2>
+                <p class="text-slate-600 mt-4 text-base">Từ mất gốc đến làm chủ chuyên đề nâng cao, từng giai đoạn đều có chỉ số đo lường hiệu quả rõ ràng.</p>
+            </div>
+
+            <!-- Steps Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                <!-- Step 1 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-2.5 py-1 rounded">Bước 01</span>
+                            <span class="text-3xl font-black text-slate-300">01</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Test Năng Lực 1:1 & Bắt Bệnh Kiến Thức</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Bài kiểm tra chuẩn hóa 60 phút đánh giá tư duy, tốc độ phản xạ và xác định chính xác các mảng kiến thức đang bị khuyết tật.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-brand-700 flex items-center gap-1">
+                        <span>Thời gian:</span> Buổi đầu tiên (Miễn phí)
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-2.5 py-1 rounded">Bước 02</span>
+                            <span class="text-3xl font-black text-slate-300">02</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Gia Cố Nền Tảng & Lấp Lỗ Hổng Cấp Tốc</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Tập trung 100% vào việc củng cố lý thuyết nền tảng cốt lõi, xóa bỏ tâm lý sợ bài khó, nâng điểm kiểm tra trên lớp lên 7.5 - 8.0+.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-brand-700 flex items-center gap-1">
+                        <span>Thời gian:</span> Tuần 1 - Tuần 6
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-2.5 py-1 rounded">Bước 03</span>
+                            <span class="text-3xl font-black text-slate-300">03</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Rèn Kỹ Năng Giải Đề & Bẫy Đề Thi Thật</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Thực chiến bộ đề thi chuẩn ma trận Bộ GD&ĐT / ĐHQG. Rèn luyện tư duy bấm máy Casio, loại trừ đáp án nhiễu và làm chủ áp lực thời gian.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-brand-700 flex items-center gap-1">
+                        <span>Thời gian:</span> Tuần 7 - Tuần 14
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border-2 border-brand-500/40 relative flex flex-col justify-between hover:-translate-y-1 transition duration-300 shadow-brand-500/10">
+                    <div class="absolute -top-3 right-4 bg-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Đích đến 9+</div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-2.5 py-1 rounded">Bước 04</span>
+                            <span class="text-3xl font-black text-brand-600">04</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Chinh Phục Câu Phân Hóa Vận Dụng Cao</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Tối ưu tốc độ lấy trọn 8 câu phân loại cuối. Thi thử bấm giờ như thi thật hàng tuần, tâm lý vững vàng tự tin bước vào phòng thi.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-emerald-600 flex items-center gap-1">
+                        <span>Mục tiêu:</span> Đạt 9.0+ & Chạm NV1
+                    </div>
+                </div>
+            </div>
+
+            <!-- Callout Note -->
+            <div class="mt-12 bg-white rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base">Học sinh được đổi giáo viên không giới hạn</h4>
+                        <p class="text-xs sm:text-sm text-slate-500">Nếu sau 02 buổi học chưa tìm thấy sự ăn ý và phù hợp về phương pháp truyền đạt.</p>
+                    </div>
+                </div>
+                <a href="#dang-ky" class="shrink-0 px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors">
+                    Đăng Ký Tư Vấn Lộ Trình
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS TABLE / BẢNG THÀNH TÍCH HỌC VIÊN -->
+    <section id="thanh-tich" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-gold-600 font-bold uppercase tracking-wider text-xs bg-amber-50 px-3 py-1.5 rounded-md">Bảng Vàng Danh Dự</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Thành Tích Học Viên Khóa 2023 - 2024</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">Những con số biết nói khẳng định chất lượng đào tạo vượt trội của phương pháp 1 kèm 1.</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-sm font-medium text-slate-500">
+                    Cập nhật kết quả tuyển sinh kỳ thi Quốc Gia & Tuyển Sinh 10
+                </div>
+            </div>
+
+            <!-- Responsive Table Container -->
+            <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                                <th class="py-4 px-6">Học Viên</th>
+                                <th class="py-4 px-6">Lớp / Mục Tiêu</th>
+                                <th class="py-4 px-6">Điểm Đầu Vào</th>
+                                <th class="py-4 px-6">Điểm Thi Chính Thức</th>
+                                <th class="py-4 px-6">Kết Quả Đạt Được</th>
+                                <th class="py-4 px-6 text-center">Gia Sư Phụ Trách</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center shrink-0">
+                                            HN
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-slate-900">Hoàng Nhật Nam</p>
+                                            <p class="text-xs text-slate-400">THPT Chu Văn An</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 font-medium text-slate-600">Khối A00 (Toán - Lý - Hóa)</td>
+                                <td class="py-4 px-6 text-slate-500 font-semibold">19.5đ</td>
+                                <td class="py-4 px-6 font-extrabold text-brand-600 text-base">29.15đ (T: 9.6, L: 9.75, H: 9.8)</td>
+                                <td class="py-4 px-6">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                                        Thủ khoa Khoa học Máy tính - BKHN
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-center font-medium text-slate-600 text-xs">ThS. Lê Quang Huy (ĐHBK)</td>
+                            </tr>
+
+                            <!-- Row 2 -->
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">
+                                            QT
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-slate-900">Nguyễn Quỳnh Trang</p>
+                                            <p class="text-xs text-slate-400">THPT Chuyên Hà Nội - Amsterdam</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 font-medium text-slate-600">Luyện Thi IELTS Cấp Tốc</td>
+                                <td class="py-4 px-6 text-slate-500 font-semibold">5.5 Overall</td>
+                                <td class="py-4 px-6 font-extrabold text-emerald-600 text-base">8.0 Overall (R: 8.5, L: 8.5)</td>
+                                <td class="py-4 px-6">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                        Học bổng 80% Du học Úc (Monash)
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-center font-medium text-slate-600 text-xs">Cô Minh Châu (8.5 IELTS)</td>
+                            </tr>
+
+                            <!-- Row 3 -->
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold flex items-center justify-center shrink-0">
+                                            DA
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-slate-900">Trần Đức Anh</p>
+                                            <p class="text-xs text-slate-400">THPT Lê Quý Đôn</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 font-medium text-slate-600">Khối D01 (Toán - Văn - Anh)</td>
+                                <td class="py-4 px-6 text-slate-500 font-semibold">21.0đ</td>
+                                <td class="py-4 px-6 font-extrabold text-brand-600 text-base">28.40đ (Toán 9.4, Văn 9.25)</td>
+                                <td class="py-4 px-6">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-brand-800">
+                                        Trúng tuyển Kinh Tế Đối Ngoại - FTU
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-center font-medium text-slate-600 text-xs">ThS. Vũ Hoàng Nam (ĐHSPHN)</td>
+                            </tr>
+
+                            <!-- Row 4 -->
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 font-bold flex items-center justify-center shrink-0">
+                                            BA
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-slate-900">Phạm Bảo An</p>
+                                            <p class="text-xs text-slate-400">THCS Cầu Giấy</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 font-medium text-slate-600">Luyện Thi Vào 10 Chuyên Toán</td>
+                                <td class="py-4 px-6 text-slate-500 font-semibold">6.5đ Toán Chuyên</td>
+                                <td class="py-4 px-6 font-extrabold text-purple-600 text-base">45.75đ Tổng Điểm Vào 10</td>
+                                <td class="py-4 px-6">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                                        Đỗ Chuyên Toán KHTN & Sư Phạm
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-center font-medium text-slate-600 text-xs">Thầy Đỗ Văn Tuấn (KHTN)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Footer note in table -->
+                <div class="p-4 bg-slate-50 border-t border-slate-200 text-center text-xs text-slate-500">
+                    * Danh sách công khai có văn bản ủy quyền đồng thuận từ phụ huynh và học sinh.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS / PHỤ HUYNH CHIA SẺ -->
+    <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4 italic">
+                        "Cháu nhà tôi trước đây rất sợ môn Hóa, học trên lớp chỉ được 5-6 điểm. Nhờ thầy Minh kèm 1-1 chỉ sau 3 tháng mà thi tốt nghiệp đạt 9.25đ. Phương pháp rất ân cần, giải thích kỹ bản chất chứ không ép làm máy móc."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600 text-xs">PH</div>
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Cô Nguyễn Lan Hương</h5>
+                            <p class="text-xs text-slate-400">Phụ huynh em Nhật Nam (Ba Đình, HN)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4 italic">
+                        "Gia đình rất bận rộn nên điều mình thích nhất là mỗi buổi học đều có sổ liên lạc điện tử báo cáo con làm bài được bao nhiêu %, thái độ học thế nào. Rất minh bạch và an tâm tuyệt đối."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600 text-xs">PH</div>
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Anh Trần Quốc Thái</h5>
+                            <p class="text-xs text-slate-400">Phụ huynh em Đức Anh (Q.1, TP.HCM)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4 italic">
+                        "Học trực tuyến nhưng trải nghiệm bảng tương tác vẽ hình không gian rất mượt. Thầy giáo giảng cuốn hút, chỉ ra các lỗi sai mà đề thi Đại học hay gài bẫy. Con tự giác học hơn hẳn."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600 text-xs">PH</div>
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Chị Đỗ Thu Thảo</h5>
+                            <p class="text-xs text-slate-400">Phụ huynh em Minh Khuê (Cầu Giấy, HN)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTRATION FORM SECTION (FORM ĐĂNG KÝ HỌC THỬ) -->
+    <section id="dang-ky" class="py-20 bg-gradient-to-b from-white to-slate-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    
+                    <!-- Left Sidebar Info -->
+                    <div class="md:col-span-5 bg-slate-900 text-white p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded mb-4">
+                                Ưu Đãi Tháng Tuyển Sinh
+                            </span>
+                            <h3 class="text-2xl font-extrabold text-white leading-tight mb-4">
+                                Đăng Ký Kiểm Tra Năng Lực & 01 Buổi Học Thử Miễn Phí
+                            </h3>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
+                                Sau khi hoàn tất đăng ký, Chuyên gia Học thuật của chúng tôi sẽ liên hệ trong 30 phút để sắp xếp lịch hẹn theo nguyện vọng của quý gia đình.
+                            </p>
+
+                            <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                    Đánh giá đúng thực lực hiện tại
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                    Tặng bộ tài liệu tổng hợp công thức độc quyền
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                    Tư vấn chiến lược chọn ngành & trường ĐH
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-8 border-t border-white/10 mt-6">
+                            <p class="text-xs text-slate-400">Hotline hỗ trợ trực tiếp 24/7:</p>
+                            <a href="tel:1900888999" class="text-lg font-bold text-amber-400 tracking-wide hover:underline">1900 888 999</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Elements -->
+                    <div class="md:col-span-7 p-8 sm:p-10 bg-white">
+                        <form id="trialForm" class="space-y-4" onsubmit="event.preventDefault(); handleFormSubmit();">
+                            <div>
+                                <label for="fullName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Họ và tên Phụ huynh / Học sinh *</label>
+                                <input type="text" id="fullName" required placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm placeholder:text-slate-400 transition">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Số điện thoại liên hệ *</label>
+                                    <input type="tel" id="phone" required placeholder="09xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm placeholder:text-slate-400 transition">
+                                </div>
+                                <div>
+                                    <label for="grade" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Lớp / Mục tiêu hiện tại *</label>
+                                    <select id="grade" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm bg-white transition">
+                                        <option value="12">Lớp 12 - Ôn Thi Tốt Nghiệp / ĐH</option>
+                                        <option value="11">Lớp 11 - Xây dựng nền tảng</option>
+                                        <option value="10">Lớp 10 - Chuyển cấp</option>
+                                        <option value="9">Lớp 9 - Ôn Thi Vào 10 / Chuyên</option>
+                                        <option value="ielts">Luyện Thi IELTS / SAT</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="subject" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Môn học cần hỗ trợ *</label>
+                                    <select id="subject" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm bg-white transition">
+                                        <option value="toan">Môn Toán</option>
+                                        <option value="ly">Môn Vật Lý</option>
+                                        <option value="hoa">Môn Hóa Học</option>
+                                        <option value="van">Môn Ngữ Văn</option>
+                                        <option value="anh">Tiếng Anh / IELTS</option>
+                                        <option value="combo">Combo Khối A / A1 / D</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="learningMode" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Hình thức học mong muốn</label>
+                                    <select id="learningMode" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm bg-white transition">
+                                        <option value="offline">Gia sư 1-1 tại nhà</option>
+                                        <option value="online">Học 1-1 Online Tương Tác</option>
+                                        <option value="center">Học tại Trung tâm Apex</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="note" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Học lực hiện tại hoặc yêu cầu đặc biệt</label>
+                                <textarea id="note" rows="2" placeholder="Ví dụ: Mất gốc hình học không gian, mục tiêu 8.5+..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm placeholder:text-slate-400 transition"></textarea>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-brand-600 to-blue-700 hover:from-brand-700 hover:to-blue-800 text-white font-bold text-base shadow-lg shadow-brand-600/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                                Xác Nhận Đăng Ký Học Thử Miễn Phí
+                            </button>
+
+                            <p class="text-center text-[11px] text-slate-400 pt-2">
+                                🔒 Thông tin được bảo mật 100%. Trung tâm cam kết không gọi làm phiền ngoài giờ hành chính.
+                            </p>
+                        </form>
+
+                        <!-- Success Alert Box (Initially Hidden) -->
+                        <div id="successBox" class="hidden mt-4 p-5 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
+                            <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h4 class="font-bold text-emerald-900 text-base">Đăng Ký Thành Công!</h4>
+                            <p class="text-xs sm:text-sm text-emerald-700 mt-1">
+                                Cảm ơn Quý phụ huynh & Học sinh. Cố vấn học tập của Apex sẽ liên hệ qua số điện thoại đăng ký trong vòng 30 phút.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (CÂU HỎI THƯỜNG GẶP) -->
+    <section id="faq" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-600 font-bold uppercase tracking-wider text-xs bg-brand-50 px-3 py-1.5 rounded-md">Giải đáp thắc mắc</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Câu Hỏi Thường Gặp</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Item 1 -->
+                <div class="border border-slate-200 rounded-xl p-5 hover:border-brand-300 transition-colors">
+                    <h3 class="font-bold text-base text-slate-800 mb-2">Buổi học thử có thực sự miễn phí không?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Hoàn toàn miễn phí. Buổi học thử bao gồm 45 phút kiểm tra năng lực và 45 phút học tương tác trực tiếp với thầy cô. Sau buổi học, phụ huynh và học sinh hoàn toàn tự do quyết định có tiếp tục theo học hay không mà không chịu bất cứ ràng buộc nào.
+                    </p>
+                </div>
+                <!-- Item 2 -->
+                <div class="border border-slate-200 rounded-xl p-5 hover:border-brand-300 transition-colors">
+                    <h3 class="font-bold text-base text-slate-800 mb-2">Nếu học sinh bận đột xuất có được dời lịch không?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Có. Với mô hình kèm 1:1, học viên được chủ động điều chỉnh lịch học nếu báo trước ít nhất 4 tiếng để Gia sư và bộ phận đào tạo kịp sắp xếp học bù, đảm bảo không mất buổi học.
+                    </p>
+                </div>
+                <!-- Item 3 -->
+                <div class="border border-slate-200 rounded-xl p-5 hover:border-brand-300 transition-colors">
+                    <h3 class="font-bold text-base text-slate-800 mb-2">Học phí được tính như thế nào?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Học phí được tính theo số buổi thực học hàng tháng hoặc theo gói lộ trình cam kết (tùy mục tiêu ôn thi). Mức phí minh bạch, không phát sinh chi phí tài liệu hay kiểm tra định kỳ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-14 text-sm border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Col 1 -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2 text-white font-extrabold text-xl">
+                        <span class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-sm font-bold">A</span>
+                        APEX ACADEMY
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Hệ thống đào tạo gia sư & luyện thi chuyên sâu hàng đầu. Tự hào đồng hành cùng hơn 5,000+ sĩ tử đỗ vào các trường đại học và THPT chuyên mơ ước.
+                    </p>
+                    <div class="text-xs text-slate-500 pt-2">
+                        Giấy phép đào tạo giáo dục số: 4529/QĐ-GDĐT cấp bởi Sở Giáo Dục & Đào Tạo.
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-sm tracking-wider uppercase">Cơ Sở Đào Tạo</h4>
+                    <p class="text-xs leading-relaxed"><strong>Hà Nội:</strong> Tòa Nhà Apex Building, 182 Cầu Giấy, Hà Nội</p>
+                    <p class="text-xs leading-relaxed"><strong>TP.HCM:</strong> Số 68 Nguyễn Huệ, Phường Bến Nghé, Quận 1</p>
+                    <p class="text-xs leading-relaxed"><strong>Đà Nẵng:</strong> 45 Nguyễn Văn Linh, Hải Châu</p>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-sm tracking-wider uppercase">Liên Hệ Tuyển Sinh</h4>
+                    <p class="text-xs">Hotline: <strong class="text-white">1900 888 999</strong></p>
+                    <p class="text-xs">Zalo Hỗ Trợ: <strong class="text-white">0988 123 456</strong></p>
+                    <p class="text-xs">Email: <span class="text-white">tuyensinh@apexacademy.edu.vn</span></p>
+                    <p class="text-xs">Giờ làm việc: 08:00 - 21:30 (Thứ 2 - CN)</p>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2024 Apex Tutoring Academy. Bản quyền thuộc về tổ chức đào tạo Apex.</p>
+                <div class="flex gap-4 mt-3 sm:mt-0">
+                    <a href="#" class="hover:text-slate-300">Chính sách bảo mật</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-slate-300">Điều khoản dịch vụ</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-slate-300">Cam kết đầu ra</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION LOGIC JAVASCRIPT -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form Submit Simulation
+        function handleFormSubmit() {
+            const btn = document.getElementById('submitBtn');
+            const form = document.getElementById('trialForm');
+            const successBox = document.getElementById('successBox');
+
+            // Button loading animation state
+            btn.disabled = true;
+            btn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Đang Tiếp Nhận Hồ Sơ...
+            `;
+
+            setTimeout(() => {
+                form.classList.add('hidden');
+                successBox.classList.remove('hidden');
+            }, 900);
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
