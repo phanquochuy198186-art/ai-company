@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITAN FITNESS & GYM - Đánh Thức Bản Lĩnh</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                            glow: '#FFD700',
+                        },
+                        dark: {
+                            900: '#0A0A0A',
+                            800: '#121212',
+                            700: '#1A1A1A',
+                            600: '#262626',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF5C0 0%, #FACC15 50%, #B45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #FACC15 0%, #EAB308 50%, #CA8A04 100%);
+        }
+        .gold-border-glow {
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.25);
+        }
+        .gold-border-glow:hover {
+            box-shadow: 0 0 25px rgba(234, 179, 8, 0.5);
+        }
+        .glass-card {
+            background: rgba(18, 18, 18, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(234, 179, 8, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-200 font-sans antialiased selection:bg-gold-500 selection:text-black">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-900/90 backdrop-blur-md border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 gold-gradient-bg rounded-lg flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                    <i class="fa-solid font-black fa-dumbbell text-dark-900 text-xl"></i>
+                </div>
+                <span class="font-heading font-black text-2xl tracking-wider text-white">TITAN<span class="gold-gradient-text">GYM</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm tracking-wide">
+                <a href="#about" class="hover:text-gold-400 transition-colors duration-200">GIỚI THIỆU</a>
+                <a href="#services" class="hover:text-gold-400 transition-colors duration-200">DỊCH VỤ</a>
+                <a href="#packages" class="hover:text-gold-400 transition-colors duration-200">GÓI TẬP</a>
+                <a href="#trainers" class="hover:text-gold-400 transition-colors duration-200">HLV CHUYÊN NGHIỆP</a>
+            </nav>
+
+            <!-- CTA Button Header -->
+            <div class="hidden md:block">
+                <a href="#register" class="gold-gradient-bg text-dark-900 font-heading font-bold px-5 py-2.5 rounded-full hover:brightness-110 transition-all duration-300 shadow-lg shadow-gold-500/20 text-sm tracking-wide inline-block">
+                    TẬP THỬ 3 NGÀY
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-gold-400 focus:outline-none p-2" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-gold-500/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-base font-medium hover:text-gold-400">GIỚI THIỆU</a>
+            <a href="#services" class="block py-2 text-base font-medium hover:text-gold-400">DỊCH VỤ</a>
+            <a href="#packages" class="block py-2 text-base font-medium hover:text-gold-400">GÓI TẬP</a>
+            <a href="#trainers" class="block py-2 text-base font-medium hover:text-gold-400">HLV CHUYÊN NGHIỆP</a>
+            <a href="#register" class="block text-center gold-gradient-bg text-dark-900 font-heading font-bold py-3 rounded-xl mt-4">
+                TẬP THỬ 3 NGÀY MIỄN PHÍ
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Overlay & Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" alt="Gym Interior" class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-900 via-dark-900/90 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                    Phòng Tập Đẳng Cấp 5 Sao
+                </div>
+                <h1 class="font-heading text-4xl sm:text-6xl font-black text-white leading-tight uppercase mb-6">
+                    Bứt phá <span class="gold-gradient-text">giới hạn</span><br>
+                    Đánh thức <span class="gold-gradient-text">bản lĩnh</span>
+                </h1>
+                <p class="text-gray-400 text-base sm:text-lg mb-8 leading-relaxed">
+                    Trải nghiệm không gian luyện tập đỉnh cao với trang thiết bị nhập khẩu Châu Âu 100%, lộ trình cá nhân hóa và đội ngũ HLV đồng hành 1:1 chuyên nghiệp.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#register" class="gold-gradient-bg text-dark-900 font-heading font-bold text-center px-8 py-4 rounded-xl hover:brightness-110 transition-all duration-300 shadow-xl shadow-gold-500/20 text-base tracking-wide">
+                        ĐĂNG KÝ TẬP THỬ 3 NGÀY
+                    </a>
+                    <a href="#packages" class="border border-gold-500/50 text-gold-400 font-heading font-semibold text-center px-8 py-4 rounded-xl hover:bg-gold-500/10 transition-all duration-300 text-base">
+                        KHÁM PHÁ GÓI TẬP
+                    </a>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-gray-800">
+                    <div>
+                        <p class="font-heading text-2xl sm:text-3xl font-bold text-white">2000m²+</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Diện tích sàn</p>
+                    </div>
+                    <div>
+                        <p class="font-heading text-2xl sm:text-3xl font-bold text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Máy nhập Châu Âu</p>
+                    </div>
+                    <div>
+                        <p class="font-heading text-2xl sm:text-3xl font-bold text-white">15+</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">HLV Chuyên Nghiệp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & FEATURES SECTION -->
+    <section id="about" class="py-20 bg-dark-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-gold-400 font-semibold tracking-widest text-sm uppercase mb-2">TẠI SAO CHỌN TITAN FITNESS</h2>
+                <p class="font-heading text-3xl sm:text-4xl font-extrabold text-white uppercase">TRẢI NGHIỆM TẬP LƯỢNG KHÁC BIỆT</p>
+                <div class="w-20 h-1 gold-gradient-bg mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-2xl gold-border-glow transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Thiết Bị Đẳng Cấp</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Hệ thống máy tập Technogym & Life Fitness thế hệ mới nhất, tối ưu cho từng nhóm cơ và đảm bảo an toàn tuyệt đối.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-2xl gold-border-glow transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">HLV Cá Nhân 1:1</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Đội ngũ HLV có chứng chỉ quốc tế NASM/ACE, thiết kế giáo án riêng biệt phù hợp với thể trạng từng hội viên.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-2xl gold-border-glow transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Tiện Ích 5 Sao Miễn Phí</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Phòng xông hơi Đá Muối Himalaya, Locker thông minh, phòng tắm nóng lạnh sang trọng và khu vực Lounge thư giãn.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBERSHIP PACKAGES -->
+    <section id="packages" class="py-20 bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-gold-400 font-semibold tracking-widest text-sm uppercase mb-2">BẢNG GIÁ MINH BẠCH</h2>
+                <p class="font-heading text-3xl sm:text-4xl font-extrabold text-white uppercase">CÁC GÓI HỘI VIÊN</p>
+                <div class="w-20 h-1 gold-gradient-bg mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <!-- Package 1: Silver -->
+                <div class="bg-dark-800 border border-gray-800 rounded-3xl p-8 flex flex-col justify-between hover:border-gold-500/40 transition-all duration-300">
+                    <div>
+                        <div class="text-center pb-8 border-b border-gray-800">
+                            <h3 class="font-heading text-xl font-bold text-gray-300 uppercase">Gói 1 Tháng</h3>
+                            <p class="text-xs text-gray-400 mt-1">Trải nghiệm ngắn hạn</p>
+                            <div class="mt-6">
+                                <span class="font-heading text-4xl font-black text-white">890.000</span>
+                                <span class="text-gray-400 text-sm"> VNĐ/Tháng</span>
+                            </div>
+                        </div>
+                        <ul class="py-8 space-y-4 text-sm text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Tập luyện không giới hạn khung giờ
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Sử dụng full máy tập Gym & Cardio
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Tủ đồ Locker an toàn
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fa-solid fa-xmark"></i> Không bao gồm Xông hơi
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fa-solid fa-xmark"></i> Không bao gồm PT định hướng
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#register" class="w-full py-3.5 px-6 rounded-xl border border-gold-500/50 text-gold-400 font-heading font-bold text-center hover:bg-gold-500 hover:text-dark-900 transition-all duration-300">
+                        ĐĂNG KÝ NGAY
+                    </a>
+                </div>
+
+                <!-- Package 2: GOLD (Popular) -->
+                <div class="glass-card rounded-3xl p-8 flex flex-col justify-between relative gold-border-glow border-2 border-gold-500 transform md:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 gold-gradient-bg text-dark-900 font-heading font-black text-xs px-4 py-1.5 rounded-full uppercase tracking-wider">
+                        PHỔ BIẾN NHẤT
+                    </div>
+                    <div>
+                        <div class="text-center pb-8 border-b border-gold-500/20">
+                            <h3 class="font-heading text-2xl font-bold text-gold-400 uppercase">Gói 6 Tháng</h3>
+                            <p class="text-xs text-gray-400 mt-1">Lựa chọn tối ưu chi phí</p>
+                            <div class="mt-6">
+                                <span class="font-heading text-5xl font-black text-white">590.000</span>
+                                <span class="text-gray-400 text-sm"> VNĐ/Tháng</span>
+                            </div>
+                            <p class="text-xs text-gold-400 mt-2 font-semibold">Thanh toán 6 tháng: 3.540.000 VNĐ</p>
+                        </div>
+                        <ul class="py-8 space-y-4 text-sm text-gray-200">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Tập luyện 24/7 tất cả các ngày
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Sử dụng dịch vụ Xông hơi Đá Muối
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Tặng 02 buổi tập cùng HLV Cá Nhận
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Đo chỉ số InBody định kỳ hàng tháng
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Dẫn theo 1 người bạn (2 lần/tháng)
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#register" class="w-full py-4 px-6 rounded-xl gold-gradient-bg text-dark-900 font-heading font-black text-center hover:brightness-110 shadow-lg shadow-gold-500/30 transition-all duration-300">
+                        ĐĂNG KÝ NGAY
+                    </a>
+                </div>
+
+                <!-- Package 3: VIP -->
+                <div class="bg-dark-800 border border-gray-800 rounded-3xl p-8 flex flex-col justify-between hover:border-gold-500/40 transition-all duration-300">
+                    <div>
+                        <div class="text-center pb-8 border-b border-gray-800">
+                            <h3 class="font-heading text-xl font-bold text-gray-300 uppercase">Gói 12 Tháng VIP</h3>
+                            <p class="text-xs text-gray-400 mt-1">Cam kết thay đổi vóc dáng</p>
+                            <div class="mt-6">
+                                <span class="font-heading text-4xl font-black text-white">450.000</span>
+                                <span class="text-gray-400 text-sm"> VNĐ/Tháng</span>
+                            </div>
+                            <p class="text-xs text-gold-400 mt-2 font-semibold">Thanh toán 12 tháng: 5.400.000 VNĐ</p>
+                        </div>
+                        <ul class="py-8 space-y-4 text-sm text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Toàn bộ quyền lợi gói 6 tháng
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Tặng 05 buổi tập cùng HLV Cá Nhân
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Tặng khăn tập & Bình nước TITAN VIP
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Bảo lưu thẻ lên đến 60 ngày
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-gold-400"></i> Miễn phí sử dụng tủ đồ riêng VIP
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#register" class="w-full py-3.5 px-6 rounded-xl border border-gold-500/50 text-gold-400 font-heading font-bold text-center hover:bg-gold-500 hover:text-dark-900 transition-all duration-300">
+                        ĐĂNG KÝ NGAY
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINERS PROFILES -->
+    <section id="trainers" class="py-20 bg-dark-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-gold-400 font-semibold tracking-widest text-sm uppercase mb-2">ĐỘI NGŨ CHUYÊN GIA</h2>
+                <p class="font-heading text-3xl sm:text-4xl font-extrabold text-white uppercase">HUẤN LUYỆN VIÊN TIÊU BIỂU</p>
+                <div class="w-20 h-1 gold-gradient-bg mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Trainer 1 -->
+                <div class="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 group hover:border-gold-500/50 transition-all duration-300">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=800&auto=format&fit=crop" alt="Trainer Alex Tran" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-xs font-semibold text-gold-400 bg-gold-500/10 px-2.5 py-1 rounded border border-gold-500/30">Master PT</span>
+                            <h3 class="font-heading text-xl font-bold text-white mt-2">Alex Trần</h3>
+                            <p class="text-xs text-gray-400">8 năm kinh nghiệm Bodybuilding</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trainer 2 -->
+                <div class="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 group hover:border-gold-500/50 transition-all duration-300">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=800&auto=format&fit=crop" alt="Trainer Elena Nguyen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-xs font-semibold text-gold-400 bg-gold-500/10 px-2.5 py-1 rounded border border-gold-500/30">Fitness & Nutrition</span>
+                            <h3 class="font-heading text-xl font-bold text-white mt-2">Elena Nguyễn</h3>
+                            <p class="text-xs text-gray-400">Chuyên gia giảm mỡ & Siết cơ nữ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trainer 3 -->
+                <div class="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 group hover:border-gold-500/50 transition-all duration-300">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop" alt="Trainer Marcus Pham" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-xs font-semibold text-gold-400 bg-gold-500/10 px-2.5 py-1 rounded border border-gold-500/30">Strength & Conditioning</span>
+                            <h3 class="font-heading text-xl font-bold text-white mt-2">Marcus Phạm</h3>
+                            <p class="text-xs text-gray-400">Cựu VĐV Thể Hình Quốc Gia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trainer 4 -->
+                <div class="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 group hover:border-gold-500/50 transition-all duration-300">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop" alt="Trainer Sarah Le" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-xs font-semibold text-gold-400 bg-gold-500/10 px-2.5 py-1 rounded border border-gold-500/30">Yoga & Pilates Coach</span>
+                            <h3 class="font-heading text-xl font-bold text-white mt-2">Sarah Lê</h3>
+                            <p class="text-xs text-gray-400">HLV Phục hồi & Cải thiện tư thế</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FREE TRIAL REGISTRATION FORM -->
+    <section id="register" class="py-20 bg-dark-900 relative overflow-hidden">
+        <!-- Decorative Glow Background -->
+        <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Info -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-4">
+                        Ưu Đãi Đặc Biệt Tháng Này
+                    </div>
+                    <h2 class="font-heading text-3xl sm:text-5xl font-black text-white uppercase leading-tight mb-6">
+                        ĐĂNG KÝ TẬP THỬ <br><span class="gold-gradient-text">3 NGÀY MIỄN PHÍ</span>
+                    </h2>
+                    <p class="text-gray-300 text-base mb-8 leading-relaxed">
+                        Hãy bắt đầu hành trình biến đổi vóc dáng ngay hôm nay! Đăng ký để trải nghiệm toàn bộ tiện ích 5 sao và nhận tư vấn chỉ số cơ thể InBody hoàn toàn miễn phí.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0 mt-1">1</div>
+                            <div>
+                                <h4 class="font-bold text-white">Miễn phí 100% sử dụng tất cả dịch vụ</h4>
+                                <p class="text-xs text-gray-400">Gym, Yoga, GroupX, Xông hơi không giới hạn trong 3 ngày.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0 mt-1">2</div>
+                            <div>
+                                <h4 class="font-bold text-white">Đo InBody & Tư vấn dinh dưỡng</h4>
+                                <p class="text-xs text-gray-400">Phân tích chi tiết lượng cơ, mỡ và nhận lộ trình phù hợp.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0 mt-1">3</div>
+                            <div>
+                                <h4 class="font-bold text-white">1 Buổi tập cùng HLV Chuyên Nghiệp</h4>
+                                <p class="text-xs text-gray-400">Hướng dẫn chuẩn form các bài tập cơ bản tránh chấn thương.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="glass-card p-8 sm:p-10 rounded-3xl border border-gold-500/30 gold-border-glow">
+                    <h3 class="font-heading text-2xl font-bold text-white mb-2 text-center">NHẬN VOUCHER TẬP THỬ</h3>
+                    <p class="text-xs text-gray-400 text-center mb-6">Vui lòng điền thông tin chính xác để nhận mã xác nhận SMS</p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Đăng ký thành công! Titan Gym sẽ liên hệ với bạn trong vòng 15 phút.');" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Họ và tên *</label>
+                            <input type="text" required placeholder="Nguyễn Văn A" class="w-full bg-dark-900/80 border border-gray-700 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Số điện thoại *</label>
+                            <input type="tel" required placeholder="0901 234 567" class="w-full bg-dark-900/80 border border-gray-700 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Chọn Chi Nhánh *</label>
+                            <select class="w-full bg-dark-900/80 border border-gray-700 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-gold-500 transition-colors">
+                                <option value="1">TITAN Quận 1 - 99 Nguyễn Huệ, P. Bến Nghé</option>
+                                <option value="2">TITAN Quận 7 - 101 Nguyễn Thị Thập, P. Tân Phong</option>
+                                <option value="3">TITAN Cầu Giấy - 253 Cầu Giấy, Hà Nội</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Mục tiêu tập luyện</label>
+                            <select class="w-full bg-dark-900/80 border border-gray-700 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-gold-500 transition-colors">
+                                <option>Giảm cân / Giảm mỡ</option>
+                                <option>Tăng cơ / Cải thiện vóc dáng</option>
+                                <option>Tăng sức bền / Dẻo dai</option>
+                                <option>Tập luyện phục hồi</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full gold-gradient-bg text-dark-900 font-heading font-black py-4 rounded-xl text-base tracking-wider hover:brightness-110 shadow-lg shadow-gold-500/30 transition-all duration-300 mt-6 uppercase">
+                            ĐĂNG KÝ NGAY NÀO
+                        </button>
+                    </form>
+                    <p class="text-[10px] text-gray-500 text-center mt-4">Cam kết bảo mật thông tin khách hàng tuyệt đối.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark-800 border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Col 1 -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 gold-gradient-bg rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-dumbbell text-dark-900 text-lg"></i>
+                        </div>
+                        <span class="font-heading font-black text-xl text-white">TITAN<span class="gold-gradient-text">GYM</span></span>
+                    </a>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        Hệ thống phòng tập thể hình cao cấp leading thương hiệu tại Việt Nam. Mang lại sức khỏe, vóc dáng và năng lượng tích cực cho cộng đồng.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-dark-700 text-gray-400 hover:text-gold-400 hover:bg-dark-600 flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-dark-700 text-gray-400 hover:text-gold-400 hover:bg-dark-600 flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-dark-700 text-gray-400 hover:text-gold-400 hover:bg-dark-600 flex items-center justify-center transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-dark-700 text-gray-400 hover:text-gold-400 hover:bg-dark-600 flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="#about" class="hover:text-gold-400 transition-colors">Về chúng tôi</a></li>
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">Lớp học GroupX</a></li>
+                        <li><a href="#packages" class="hover:text-gold-400 transition-colors">Gói hội viên</a></li>
+                        <li><a href="#trainers" class="hover:text-gold-400 transition-colors">Đội ngũ HLV</a></li>
+                        <li><a href="#register" class="hover:text-gold-400 transition-colors">Đăng ký tập thử</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Giờ hoạt động</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li class="flex justify-between"><span class="text-gray-300">Thứ 2 - Thứ 6:</span> <span>06:00 - 22:30</span></li>
+                        <li class="flex justify-between"><span class="text-gray-300">Thứ 7 - Chủ Nhật:</span> <span>07:00 - 21:30</span></li>
+                        <li class="mt-4 text-gold-400 font-medium">* Khu vực VIP phục vụ 24/7</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Liên hệ</h4>
+                    <ul class="space-y-3 text-xs text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-gold-400"></i> Hotline: 1900 8888</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-gold-400"></i> Email: contact@titangym.vn</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-gold-400"></i> HQ: 99 Nguyễn Huệ, Quận 1, TP.HCM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
+                <p>&copy; 2024 TITAN FITNESS & GYM. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
