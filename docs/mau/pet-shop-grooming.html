@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Glow - Spa Thú Cưng & Khách Sạn Chó Mèo</title>
+    
+    <!-- Google Fonts: Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#FFF8F5',
+                            100: '#FFEFE6',
+                            200: '#FFDCCE',
+                            300: '#FFBEA3',
+                            400: '#FF9E75',
+                            500: '#FF7D47', // Main pastel orange
+                            600: '#E85B23',
+                            accent: '#FFF0D4',
+                            mint: '#E4F1EE',
+                            text: '#4A3E3D'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #4A3E3D;
+            background-color: #FFF8F5;
+        }
+        .bg-pattern {
+            background-image: radial-gradient(#FF9E75 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            background-color: #FFF8F5;
+            opacity: 0.4;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 220, 206, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-300 selection:text-brand-600">
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-brand-400 text-white flex items-center justify-center text-2xl shadow-lg shadow-brand-400/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <div>
+                    <span class="text-2xl font-black text-brand-500 tracking-tight block leading-none">Paws&Glow</span>
+                    <span class="text-xs font-bold text-brand-400 tracking-wider uppercase">Pet Spa & Hotel</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-base font-bold text-brand-text">
+                <a href="#trang-chu" class="hover:text-brand-500 transition-colors">Trang Chủ</a>
+                <a href="#dich-vu" class="hover:text-brand-500 transition-colors">Dịch Vụ</a>
+                <a href="#bang-gia" class="hover:text-brand-500 transition-colors">Bảng Giá</a>
+                <a href="#khach-san" class="hover:text-brand-500 transition-colors">Khách Sạn Pet</a>
+                <a href="#danh-gia" class="hover:text-brand-500 transition-colors">Đánh Giá</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#dat-lich" class="px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-extrabold shadow-md shadow-brand-500/20 hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Đặt Lịch Ngay
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden p-2 text-brand-500 focus:outline-none text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-100 px-6 py-4 space-y-3 font-bold">
+            <a href="#trang-chu" class="block text-brand-text hover:text-brand-500">Trang Chủ</a>
+            <a href="#dich-vu" class="block text-brand-text hover:text-brand-500">Dịch Vụ</a>
+            <a href="#bang-gia" class="block text-brand-text hover:text-brand-500">Bảng Giá Spa</a>
+            <a href="#khach-san" class="block text-brand-text hover:text-brand-500">Khách Sạn Pet</a>
+            <a href="#dat-lich" class="block text-center w-full py-3 rounded-full bg-brand-500 text-white font-extrabold">Đặt Lịch Ngay</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="trang-chu" class="relative overflow-hidden py-12 lg:py-20">
+        <div class="absolute inset-0 bg-pattern -z-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Content Left -->
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-100 text-brand-600 font-extrabold text-sm border border-brand-200">
+                        <span class="animate-pulse">✨</span> Dịch Vụ Grooming 5 Sao Tại TP.HCM
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-text leading-tight">
+                        Nuông chiều <span class="text-brand-500 relative">Thượng Đế
+                            <svg class="absolute w-full h-3 -bottom-1 left-0 text-brand-300 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 15 Q 50 0 100 15" stroke="currentColor" stroke-width="8" fill="none"/></svg>
+                        </span><br>Bằng Tất Cả Tình Yêu 🐾
+                    </h1>
+                    
+                    <p class="text-lg text-gray-600 font-semibold max-w-xl mx-auto lg:mx-0">
+                        Paws & Glow mang đến trải nghiệm Spa chuẩn 5 sao và Khách sạn nghỉ dưỡng ấm cúng cho chó mèo. Giúp bé yêu luôn sạch đẹp, thơm tho và hạnh phúc!
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#dat-lich" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-black text-lg shadow-xl shadow-brand-500/30 hover:scale-105 transition-all">
+                            Đặt Lịch Làm Đẹp ✨
+                        </a>
+                        <a href="#bang-gia" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-brand-50 text-brand-500 font-black text-lg border-2 border-brand-300 transition-all">
+                            Xem Bảng Giá
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-8 border-t border-brand-200 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-black text-brand-500">5.000+</p>
+                            <p class="text-xs sm:text-sm font-bold text-gray-500">Bé Pet Đã Chăm Sóc</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-black text-brand-500">100%</p>
+                            <p class="text-xs sm:text-sm font-bold text-gray-500">Thảo Dược Tự Nhiên</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-black text-brand-500">5 ★★★★★</p>
+                            <p class="text-xs sm:text-sm font-bold text-gray-500">Đánh Giá Yêu Thích</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Right -->
+                <div class="relative flex justify-center">
+                    <div class="w-72 h-72 sm:w-96 sm:h-96 lg:w-[480px] lg:h-[480px] bg-brand-200 rounded-full absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -z-10 blur-2xl opacity-60"></div>
+                    
+                    <div class="relative">
+                        <!-- Main Cute Pet Image -->
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=800" 
+                             alt="Paws & Glow Dog Grooming" 
+                             class="w-full max-w-md lg:max-w-lg rounded-5xl shadow-2xl border-8 border-white object-cover aspect-[4/5] hover:rotate-1 transition-transform duration-500">
+                        
+                        <!-- Floating Cute Badges -->
+                        <div class="absolute -top-4 -left-4 sm:top-6 sm:-left-8 bg-white p-4 rounded-3xl shadow-xl flex items-center gap-3 border border-brand-100 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-500 flex items-center justify-center text-xl">✂️</div>
+                            <div>
+                                <p class="font-extrabold text-xs text-gray-500 uppercase">Groomer Professional</p>
+                                <p class="font-black text-sm text-brand-text">Cắt Tỉa Đỉnh Cao</p>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-6 -right-2 sm:bottom-8 sm:-right-6 bg-white p-4 rounded-3xl shadow-xl flex items-center gap-3 border border-brand-100">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center text-xl">🧼</div>
+                            <div>
+                                <p class="font-extrabold text-xs text-gray-500 uppercase">Spa Thủy Liệu</p>
+                                <p class="font-black text-sm text-brand-text">Sạch Sẽ & Thư Giãn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES HIGHLIGHT -->
+    <section id="dich-vu" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-500 font-black text-sm tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Dịch Vụ Của Chúng Tôi</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-text mt-3">Trải Nghiệm Đẳng Cấp Cho Thú Cưng</h2>
+                <p class="text-gray-500 font-bold mt-2">Được thiết kế tỉ mỉ mang lại sự an toàn và thoải mái nhất cho các bé</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-brand-50 rounded-4xl p-8 border border-brand-100 hover:shadow-xl hover:-translate-y-2 transition-all group">
+                    <div class="w-16 h-16 bg-brand-400 text-white rounded-3xl flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-400/30 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shower"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-text mb-2">Tắm Vệ Sinh 7 Bước</h3>
+                    <p class="text-gray-600 text-sm font-semibold leading-relaxed">Tắm sấy khô, vắt tuyến hôi, vệ sinh tai, cắt mài móng, cạo đệm chân và chải lông rối.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-50 rounded-4xl p-8 border border-brand-100 hover:shadow-xl hover:-translate-y-2 transition-all group">
+                    <div class="w-16 h-16 bg-brand-400 text-white rounded-3xl flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-400/30 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-text mb-2">Cắt Tỉa & Tạo Kiểu</h3>
+                    <p class="text-gray-600 text-sm font-semibold leading-relaxed">Tạo kiểu tóc Hàn Quốc, cắt tỉa tròn xinh xắn theo yêu cầu bởi stylist tay nghề cao.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-brand-50 rounded-4xl p-8 border border-brand-100 hover:shadow-xl hover:-translate-y-2 transition-all group">
+                    <div class="w-16 h-16 bg-brand-400 text-white rounded-3xl flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-400/30 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hotel"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-text mb-2">Khách Sạn Thú Cưng</h3>
+                    <p class="text-gray-600 text-sm font-semibold leading-relaxed">Phòng máy lạnh 24/7, camera quan sát, chế độ ăn dinh dưỡng & khu vui chơi riêng biệt.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-brand-50 rounded-4xl p-8 border border-brand-100 hover:shadow-xl hover:-translate-y-2 transition-all group">
+                    <div class="w-16 h-16 bg-brand-400 text-white rounded-3xl flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-400/30 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-text mb-2">Spa Dưỡng Lông</h3>
+                    <p class="text-gray-600 text-sm font-semibold leading-relaxed">Ngâm bồn sục O3, ủ phục hồi lông xơ rối, nhuộm lông an toàn hữu cơ cho chó mèo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION - GROOMING BY WEIGHT -->
+    <section id="bang-gia" class="py-16 bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 font-black text-sm tracking-widest uppercase bg-white px-4 py-1.5 rounded-full border border-brand-200">Minh Bạch & Rõ Ràng</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-text mt-3">Bảng Giá Dịch Vụ Tắm & Cắt Tỉa</h2>
+                <p class="text-gray-500 font-bold mt-2">Bảng giá áp dụng cho cả Chó và Mèo theo từng phân khúc cân nặng</p>
+            </div>
+
+            <!-- Price Table Card -->
+            <div class="glass-card rounded-5xl p-6 sm:p-10 shadow-xl border border-brand-200">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b-2 border-brand-200">
+                                <th class="py-4 px-4 sm:px-6 font-black text-brand-text text-base sm:text-lg">Cân Nặng Thú Cưng</th>
+                                <th class="py-4 px-4 sm:px-6 font-black text-brand-500 text-base sm:text-lg">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-soap text-brand-400"></i> Gói Tắm Vệ Sinh
+                                    </div>
+                                </th>
+                                <th class="py-4 px-4 sm:px-6 font-black text-brand-600 text-base sm:text-lg">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-scissors text-brand-500"></i> Trọn Gói Cắt Tỉa
+                                    </div>
+                                </th>
+                                <th class="py-4 px-4 sm:px-6 font-black text-gray-600 text-base sm:text-lg hidden md:table-cell">Bao Gồm</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-brand-100 font-bold">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-white/60 transition-colors">
+                                <td class="py-5 px-4 sm:px-6">
+                                    <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-sm font-black mr-2">Dưới 5kg</span>
+                                    <span class="text-gray-500 text-xs sm:text-sm font-semibold block sm:inline">(Poodle, Corgi nhỏ, Mèo...)</span>
+                                </td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-text text-lg">150.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-500 text-xl font-black">280.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-gray-500 text-sm font-normal hidden md:table-cell">Tắm + Vệ sinh 7 bước + Tạo kiểu cơ bản</td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="hover:bg-white/60 transition-colors">
+                                <td class="py-5 px-4 sm:px-6">
+                                    <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-sm font-black mr-2">5kg - 10kg</span>
+                                    <span class="text-gray-500 text-xs sm:text-sm font-semibold block sm:inline">(Phốc Sóc, Pug, Mèo béo...)</span>
+                                </td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-text text-lg">200.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-500 text-xl font-black">350.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-gray-500 text-sm font-normal hidden md:table-cell">Tắm thảo dược + Vắt tuyến hôi + Cắt tỉa theo mẫu</td>
+                            </tr>
+                            <!-- Row 3 -->
+                            <tr class="hover:bg-white/60 transition-colors">
+                                <td class="py-5 px-4 sm:px-6">
+                                    <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-sm font-black mr-2">10kg - 15kg</span>
+                                    <span class="text-gray-500 text-xs sm:text-sm font-semibold block sm:inline">(Shiba, Corgi lớn, Shiba...)</span>
+                                </td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-text text-lg">270.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-500 text-xl font-black">450.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-gray-500 text-sm font-normal hidden md:table-cell">Gói full spa + Dưỡng mượt lông + Cắt tỉa đẹp</td>
+                            </tr>
+                            <!-- Row 4 -->
+                            <tr class="hover:bg-white/60 transition-colors">
+                                <td class="py-5 px-4 sm:px-6">
+                                    <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-sm font-black mr-2">15kg - 25kg</span>
+                                    <span class="text-gray-500 text-xs sm:text-sm font-semibold block sm:inline">(Golden, Husky, Samoyed...)</span>
+                                </td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-text text-lg">350.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-500 text-xl font-black">580.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-gray-500 text-sm font-normal hidden md:table-cell">Sấy gỡ rối chuyên sâu + Cắt tỉa toàn thân</td>
+                            </tr>
+                            <!-- Row 5 -->
+                            <tr class="hover:bg-white/60 transition-colors">
+                                <td class="py-5 px-4 sm:px-6">
+                                    <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-sm font-black mr-2">Trên 25kg</span>
+                                    <span class="text-gray-500 text-xs sm:text-sm font-semibold block sm:inline">(Alaska, Doberman, Great Dane...)</span>
+                                </td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-text text-lg">450.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-brand-500 text-xl font-black">750.000đ</td>
+                                <td class="py-5 px-4 sm:px-6 text-gray-500 text-sm font-normal hidden md:table-cell">Grooming đặc biệt + Spa bồn sục khử mùi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold flex items-center gap-3">
+                    <i class="fa-solid fa-lightbulb text-xl text-amber-500"></i>
+                    <span><strong>Lưu ý:</strong> Đối với các bé bị rối lông nặng hoặc hung dữ, cửa hàng có thể phụ thu thêm 30.000đ - 50.000đ phí gỡ rối hoặc chăm sóc đặc biệt.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PET HOTEL SECTION -->
+    <section id="khach-san" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 font-black text-sm tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Ngôi Nhà Thứ Hai</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-text mt-3">Khách Sạn Thú Cưng 5 Sao</h2>
+                <p class="text-gray-500 font-bold mt-2">An tâm gửi gắm bé yêu khi bạn đi du lịch hoặc công tác</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Standard Room -->
+                <div class="bg-brand-50 rounded-4xl p-8 border-2 border-transparent hover:border-brand-300 transition-all flex flex-col justify-between relative overflow-hidden group">
+                    <div>
+                        <div class="text-xs font-black uppercase tracking-wider text-brand-400 bg-white px-3 py-1 rounded-full inline-block mb-4">Phòng Standard</div>
+                        <h3 class="text-2xl font-black text-brand-text mb-2">Phòng Tiêu Chuẩn</h3>
+                        <p class="text-gray-500 text-sm font-bold mb-6">Thích hợp cho Mèo & Chó nhỏ (&lt; 8kg)</p>
+                        
+                        <div class="text-4xl font-black text-brand-500 mb-6">150.000đ <span class="text-sm font-bold text-gray-400">/ đêm</span></div>
+                        
+                        <ul class="space-y-3 font-semibold text-gray-600 text-sm mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Máy lạnh điều hòa 24/7</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Ăn 2 bữa chính + 1 bữa phụ</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Vệ sinh thay cát/tấm lót hàng ngày</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Thả chơi tự do 2 lần/ngày</li>
+                        </ul>
+                    </div>
+                    <a href="#dat-lich" class="w-full py-3 rounded-full bg-white hover:bg-brand-500 text-brand-500 hover:text-white font-extrabold text-center border-2 border-brand-300 transition-all">Đặt Phòng</a>
+                </div>
+
+                <!-- VIP Room (Featured) -->
+                <div class="bg-brand-100 rounded-4xl p-8 border-2 border-brand-400 shadow-xl flex flex-col justify-between relative overflow-hidden transform md:-translate-y-4">
+                    <div class="absolute top-4 right-4 bg-brand-500 text-white text-xs font-black uppercase px-3 py-1 rounded-full">Yêu Thích Nhất</div>
+                    <div>
+                        <div class="text-xs font-black uppercase tracking-wider text-brand-600 bg-white px-3 py-1 rounded-full inline-block mb-4">Phòng VIP Luxury</div>
+                        <h3 class="text-2xl font-black text-brand-text mb-2">Phòng Hoàng Gia</h3>
+                        <p class="text-gray-500 text-sm font-bold mb-6">Dành cho Chó Mèo trung bình (&lt; 15kg)</p>
+                        
+                        <div class="text-4xl font-black text-brand-500 mb-6">250.000đ <span class="text-sm font-bold text-gray-400">/ đêm</span></div>
+                        
+                        <ul class="space-y-3 font-semibold text-gray-600 text-sm mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> Camera theo dõi riêng 24/7 cho chủ</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> Đồ ăn Pate cao cấp + Hạt nhập khẩu</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> Nệm ngủ memory foam êm ái</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> Chơi sân vườn 4 lần/ngày</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> Tặng 1 lần tắm miễn phí khi ở &gt;3 ngày</li>
+                        </ul>
+                    </div>
+                    <a href="#dat-lich" class="w-full py-3.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-center shadow-lg shadow-brand-500/30 transition-all">Đặt Phòng VIP</a>
+                </div>
+
+                <!-- Suite Room -->
+                <div class="bg-brand-50 rounded-4xl p-8 border-2 border-transparent hover:border-brand-300 transition-all flex flex-col justify-between relative overflow-hidden group">
+                    <div>
+                        <div class="text-xs font-black uppercase tracking-wider text-brand-400 bg-white px-3 py-1 rounded-full inline-block mb-4">Phòng Presidential</div>
+                        <h3 class="text-2xl font-black text-brand-text mb-2">Phòng Biệt Thự</h3>
+                        <p class="text-gray-500 text-sm font-bold mb-6">Dành cho Chó lớn hoặc Gia đình Pet</p>
+                        
+                        <div class="text-4xl font-black text-brand-500 mb-6">400.000đ <span class="text-sm font-bold text-gray-400">/ đêm</span></div>
+                        
+                        <ul class="space-y-3 font-semibold text-gray-600 text-sm mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Không gian siêu rộng 6m²</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Thực đơn thiết kế riêng theo yêu cầu</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Groomer dắt đi dạo công viên hàng ngày</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-400"></i> Cập nhật video/hình ảnh liên tục qua Zalo</li>
+                        </ul>
+                    </div>
+                    <a href="#dat-lich" class="w-full py-3 rounded-full bg-white hover:bg-brand-500 text-brand-500 hover:text-white font-extrabold text-center border-2 border-brand-300 transition-all">Đặt Phòng Biệt Thự</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY / HAPPY PETS -->
+    <section class="py-16 bg-brand-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-500 font-black text-sm tracking-widest uppercase bg-white px-4 py-1.5 rounded-full border border-brand-200">Hình Ảnh Thực Tế</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-text mt-3">Khách Hàng Nhí Đáng Yêu</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <div class="rounded-3xl overflow-hidden shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=600" alt="Pet 1" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 text-white font-bold text-sm">Bé Corgi "Bơ" sau khi cắt tỉa 🐾</div>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=600" alt="Pet 2" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 text-white font-bold text-sm">Mèo Chinchilla "Simba" Spa thảo dược 🐱</div>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&q=80&w=600" alt="Pet 3" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 text-white font-bold text-sm">Bé Poodle "Đậu" nhuộm tai hồng 💖</div>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=600" alt="Pet 4" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 text-white font-bold text-sm">Bé Phốc Sóc nghỉ ngơi phòng VIP 🏨</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="danh-gia" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-500 font-black text-sm tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Phản Hồi Từ Sen</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-text mt-3">Chủ Nhân Nói Gì Về Paws & Glow?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-brand-50 p-8 rounded-4xl border border-brand-100 space-y-4">
+                    <div class="flex text-amber-400 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 font-semibold italic">"Bé Poodle nhà mình tắm ở đây về thơm lắm, lông mềm mượt mà cắt tỉa tròn xoe cưng dã dũng. Nhân viên nhiệt tình, nhẹ nhàng với bé."</p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-300 flex items-center justify-center font-bold text-white">N</div>
+                        <div>
+                            <h4 class="font-black text-sm text-brand-text">Chị Ngọc Anh</h4>
+                            <p class="text-xs text-gray-400 font-bold">Chủ bé Poodle Đậu Đậu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-brand-50 p-8 rounded-4xl border border-brand-100 space-y-4">
+                    <div class="flex text-amber-400 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 font-semibold italic">"Gửi 2 bé mèo ở Khách sạn Pet 4 ngày du lịch rất yên tâm. Phòng máy lạnh sạch sẽ, có camera xem bé 24/24. Lần sau nhất định sẽ quay lại!"</p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-300 flex items-center justify-center font-bold text-white">M</div>
+                        <div>
+                            <h4 class="font-black text-sm text-brand-text">Anh Minh Trí</h4>
+                            <p class="text-xs text-gray-400 font-bold">Chủ 2 bé Mèo Anh Lông Thẳng</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-brand-50 p-8 rounded-4xl border border-brand-100 space-y-4">
+                    <div class="flex text-amber-400 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 font-semibold italic">"Giá cả rất hợp lý so với chất lượng. Bé Golden nhà mình 22kg rất ngại tắm nhưng các bạn Groomer tắm rất kiên nhẫn và cẩn thận."</p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-300 flex items-center justify-center font-bold text-white">T</div>
+                        <div>
+                            <h4 class="font-black text-sm text-brand-text">Chị Thanh Thảo</h4>
+                            <p class="text-xs text-gray-400 font-bold">Chủ bé Golden Max</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING APPOINTMENT FORM -->
+    <section id="dat-lich" class="py-16 bg-brand-100 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-5xl p-8 sm:p-12 shadow-2xl border border-brand-200">
+                <div class="text-center mb-8">
+                    <span class="text-brand-500 font-black text-xs uppercase tracking-widest bg-brand-50 px-4 py-1.5 rounded-full">Đặt Nhanh Giữ Chỗ</span>
+                    <h2 class="text-3xl font-black text-brand-text mt-2">Đặt Lịch Hẹn Chăm Sóc Bé</h2>
+                    <p class="text-gray-500 font-bold text-sm mt-1">Chúng tôi sẽ liên hệ xác nhận trong vòng 15 phút!</p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Paws & Glow đã nhận thông tin và sẽ gọi xác nhận ngay.');" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Owner Info -->
+                        <div>
+                            <label class="block font-black text-sm text-brand-text mb-2">Tên Chủ Nhân</label>
+                            <input type="text" required placeholder="Ví dụ: Nguyễn Văn A" class="w-full px-5 py-3.5 rounded-2xl bg-brand-50 border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-400 font-bold text-brand-text placeholder-gray-400">
+                        </div>
+
+                        <div>
+                            <label class="block font-black text-sm text-brand-text mb-2">Số Điện Thoại Zalo</label>
+                            <input type="tel" required placeholder="0901 234 567" class="w-full px-5 py-3.5 rounded-2xl bg-brand-50 border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-400 font-bold text-brand-text placeholder-gray-400">
+                        </div>
+
+                        <!-- Pet Info -->
+                        <div>
+                            <label class="block font-black text-sm text-brand-text mb-2">Loại Thú Cưng & Cân Nặng</label>
+                            <input type="text" placeholder="Ví dụ: Chó Poodle 6kg" class="w-full px-5 py-3.5 rounded-2xl bg-brand-50 border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-400 font-bold text-brand-text placeholder-gray-400">
+                        </div>
+
+                        <div>
+                            <label class="block font-black text-sm text-brand-text mb-2">Dịch Vụ Mong Muốn</label>
+                            <select class="w-full px-5 py-3.5 rounded-2xl bg-brand-50 border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-400 font-bold text-brand-text">
+                                <option>Tắm Vệ Sinh 7 Bước</option>
+                                <option>Trọn Gói Cắt Tỉa Tạo Kiểu</option>
+                                <option>Khách Sạn Thú Cưng (Gửi Đêm)</option>
+                                <option>Spa Dưỡng Lông Thủy Liệu</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block font-black text-sm text-brand-text mb-2">Ngày Đến Spa</label>
+                            <input type="date" required class="w-full px-5 py-3.5 rounded-2xl bg-brand-50 border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-400 font-bold text-brand-text">
+                        </div>
+
+                        <div>
+                            <label class="block font-black text-sm text-brand-text mb-2">Giờ Dự Kiến</label>
+                            <input type="time" required class="w-full px-5 py-3.5 rounded-2xl bg-brand-50 border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-400 font-bold text-brand-text">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-black text-sm text-brand-text mb-2">Ghi Chú Đặc Biệt (Nếu có)</label>
+                        <textarea rows="3" placeholder="Bé dị ứng gì, lông đang bị rối, bé nhút nhát..." class="w-full px-5 py-3.5 rounded-2xl bg-brand-50 border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-400 font-bold text-brand-text placeholder-gray-400"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-black text-lg shadow-xl shadow-brand-500/30 hover:scale-[1.01] transition-all">
+                        Xác Nhận Đặt Lịch Hẹn 🐾
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-text text-white pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-700">
+                <!-- Brand Info -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-paw"></i>
+                        </div>
+                        <span class="text-2xl font-black text-white tracking-tight">Paws&Glow</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-semibold leading-relaxed">
+                        Thiên đường làm đẹp và chăm sóc thú cưng uy tín hàng đầu. Nơi trao gửi niềm tin của hàng ngàn con tim yêu cún mèo.
+                    </p>
+                    <div class="flex gap-4 pt-2 text-xl">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-brand-400 hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-brand-400 hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-brand-400 hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-black text-brand-300 mb-4">Liên Kết Nhanh</h4>
+                    <ul class="space-y-2.5 font-bold text-sm text-gray-300">
+                        <li><a href="#trang-chu" class="hover:text-brand-400 transition-colors">Trang Chủ</a></li>
+                        <li><a href="#dich-vu" class="hover:text-brand-400 transition-colors">Dịch Vụ Spa</a></li>
+                        <li><a href="#bang-gia" class="hover:text-brand-400 transition-colors">Bảng Giá Theo Cân Nặng</a></li>
+                        <li><a href="#khach-san" class="hover:text-brand-400 transition-colors">Khách Sạn Thú Cưng</a></li>
+                        <li><a href="#dat-lich" class="hover:text-brand-400 transition-colors">Đặt Lịch Ngay</a></li>
+                    </ul>
+                </div>
+
+                <!-- Open Hours -->
+                <div>
+                    <h4 class="text-lg font-black text-brand-300 mb-4">Giờ Mở Cửa</h4>
+                    <ul class="space-y-2.5 font-bold text-sm text-gray-300">
+                        <li class="flex justify-between"><span>Thứ 2 - Thứ 6:</span> <span class="text-brand-400">08:00 - 20:00</span></li>
+                        <li class="flex justify-between"><span>Thứ 7 - Chủ Nhật:</span> <span class="text-brand-400">08:00 - 21:00</span></li>
+                        <li class="pt-2 text-xs text-gray-400 font-semibold">* Khách sạn nhận/trả bé 24/7 (Có hẹn trước)</li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-black text-brand-300 mb-4">Liên Hệ & Địa Chỉ</h4>
+                    <ul class="space-y-3 font-semibold text-sm text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-400 mt-1"></i>
+                            <span>123 Đường Nguyễn Thị Minh Khai, Quận 1, TP. Hồ Chí Minh</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-400"></i>
+                            <span class="font-bold text-white text-base">Hotline: 0988.123.456</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-400"></i>
+                            <span>goboop@pawsandglow.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center text-xs font-bold text-gray-500">
+                © 2024 Paws & Glow Pet Shop & Grooming. Designed with 🧡 for Pets.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE MENU TOGGLE SCRIPT -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
