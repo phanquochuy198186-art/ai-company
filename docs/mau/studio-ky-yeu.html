@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THANH XUÂN STUDIO - Kỷ Yếu & Chân Dung Nghệ Thuật</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            dark: '#0f172a',
+                            gold: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #fb923c 0%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fef08a 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-orange-500 selection:text-white antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-orange-500 to-rose-500 flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-orange-500/30 group-hover:scale-105 transition-transform">
+                        TX
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-wider text-white block leading-none">THANH XUÂN</span>
+                        <span class="text-[10px] tracking-[0.2em] text-orange-400 font-semibold uppercase">Studio & Academy</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#about" class="text-slate-300 hover:text-orange-400 transition-colors">Giới Thiệu</a>
+                    <a href="#packages" class="text-slate-300 hover:text-orange-400 transition-colors">Gói Combo</a>
+                    <a href="#gallery" class="text-slate-300 hover:text-orange-400 transition-colors">Bộ Thư Viện</a>
+                    <a href="#schedule" class="text-slate-300 hover:text-orange-400 transition-colors">Lịch Trống</a>
+                    <a href="#reviews" class="text-slate-300 hover:text-orange-400 transition-colors">Đánh Giá</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#booking" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white font-semibold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid font-bold fa-calendar-check"></i>
+                        <span>Đặt Lịch Ngay</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-orange-400 font-medium">Giới Thiệu</a>
+            <a href="#packages" class="block py-2 text-slate-300 hover:text-orange-400 font-medium">Gói Combo</a>
+            <a href="#gallery" class="block py-2 text-slate-300 hover:text-orange-400 font-medium">Bộ Thư Viện</a>
+            <a href="#schedule" class="block py-2 text-slate-300 hover:text-orange-400 font-medium">Lịch Trống</a>
+            <a href="#reviews" class="block py-2 text-slate-300 hover:text-orange-400 font-medium">Đánh Giá</a>
+            <a href="#booking" class="block w-full text-center py-3 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-semibold shadow-lg">
+                Đặt Lịch Ngay
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-slate-950">
+        <!-- Background Decoration Glows -->
+        <div class="absolute top-1/4 left-10 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-orange-400 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        Đang mở nhận lịch chụp Season 2024 - 2025
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+                        Gói Trọn <span class="font-serif italic font-normal text-gradient">Thanh Xuân</span> <br class="hidden sm:inline"/>
+                        Trong Từng Khung Hình
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 font-light">
+                        Studio hàng đầu chuyên chụp ảnh kỷ yếu concept độc lạ cho tập thể lớp & chân dung nghệ thuật cá nhân cho học sinh, sinh viên. Tạo dựng ký ức đẹp nhất tuổi học trò.
+                    </p>
+
+                    <!-- Features Highlights -->
+                    <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-6 text-sm text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-orange-500"></i> Trang phục & Make-up VIP
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-orange-500"></i> Photoshop màu độc quyền
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-orange-500"></i> Cam kết không phát sinh
+                        </div>
+                    </div>
+
+                    <!-- Call To Action -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white font-bold text-base shadow-xl shadow-orange-500/25 transition-all transform hover:-translate-y-1 text-center">
+                            Nhận Báo Giá & Đặt Lịch
+                        </a>
+                        <a href="#packages" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-medium text-base transition-all text-center">
+                            Xem Các Gói Combo
+                        </a>
+                    </div>
+
+                    <!-- Social Proof Stats -->
+                    <div class="pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">1,200+</p>
+                            <p class="text-xs text-slate-400">Lớp học đã chụp</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">99.8%</p>
+                            <p class="text-xs text-slate-400">Khách hàng hài lòng</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">50+</p>
+                            <p class="text-xs text-slate-400">Concept độc quyền</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Grid -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Frame -->
+                        <div class="relative z-10 rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl group">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800" alt="Kỷ yếu tốt nghiệp" class="w-full h-[450px] object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <span class="bg-orange-500/90 text-white text-xs font-semibold px-2.5 py-1 rounded">HOT CONCEPT</span>
+                                <h3 class="text-xl font-bold text-white mt-2">Thanh Xuân Năm Ấy</h3>
+                                <p class="text-xs text-slate-300">Phong cách Hàn Quốc nhẹ nhàng & Cổ điển</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card 1 -->
+                        <div class="absolute -top-6 -left-6 z-20 bg-slate-900/90 backdrop-blur-md p-3.5 rounded-2xl border border-slate-700/80 shadow-2xl hidden sm:flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                                <i class="fa-solid fa-camera text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Thiết bị chụp</p>
+                                <p class="text-sm font-bold text-white">Sony A7IV / Canon R6</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card 2 -->
+                        <div class="absolute -bottom-6 -right-6 z-20 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-slate-700/80 shadow-2xl hidden sm:flex items-center gap-3">
+                            <div class="flex -space-x-2">
+                                <img class="w-8 h-8 rounded-full border-2 border-slate-900" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Avatar">
+                                <img class="w-8 h-8 rounded-full border-2 border-slate-900" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Avatar">
+                                <img class="w-8 h-8 rounded-full border-2 border-slate-900" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Avatar">
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Ekip Makeup Chuyên Nghiệp</p>
+                                <p class="text-[10px] text-emerald-400">★ 5.0 (480+ Đánh giá)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-slate-900/50 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-orange-400 uppercase mb-2">Tại Sao Chọn Thanh Xuân Studio?</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Nơi Lưu Giữ Cảm Xúc Chân Thật Nhất</p>
+                <div class="w-16 h-1 bg-gradient-to-r from-orange-500 to-rose-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-orange-500/10 text-orange-400 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Concept Đa Dạng & Trend</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Cập nhật liên tục các concept HOT nhất: Vintage, Retro, Hàn Quốc, Y2K, Dạ Hội Night Party, Thanh Xuân Học Đường, Concept Chấn Động...
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-rose-500/10 text-rose-400 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Trang Phục Mới 100%</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Kho trang phục đồ sộ từ Áo cử nhân, Áo dài, Suit cao cấp đến trang phục concept theo chủ đề. Luôn được giặt ủi sạch sẽ, thơm tho.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Ekip Trẻ Trung, Tận Tâm</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Photographer & Stylist vui tính, tràn đầy năng lượng, biết cách bắt góc mặt đẹp nhất và hướng dẫn tạo dáng tự nhiên cho người ngại ống kính.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section id="packages" class="py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-xs font-bold tracking-widest text-orange-400 uppercase mb-2">Bảng Giá Dịch Vụ</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Gói Combo Kỷ Yếu & Chân Dung</p>
+                <p class="text-slate-400 mt-2">Thiết kế tối ưu chi phí cho Học Sinh - Sinh Viên</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-slate-900 p-1.5 rounded-xl border border-slate-800 inline-flex">
+                    <button id="tab-class" onclick="switchTab('class')" class="px-6 py-2.5 rounded-lg font-semibold text-sm transition-all bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-md">
+                        <i class="fa-solid fa-users mr-2"></i>Combo Tập Thể Lớp
+                    </button>
+                    <button id="tab-portrait" onclick="switchTab('portrait')" class="px-6 py-2.5 rounded-lg font-semibold text-sm transition-all text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-user mr-2"></i>Chân Dung Cá Nhân
+                    </button>
+                </div>
+            </div>
+
+            <!-- CLASS PACKAGES CONTENT -->
+            <div id="content-class" class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Package 1: Tiết Kiệm -->
+                <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all">
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Gói Cơ Bản</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">THANH XUÂN 1</h3>
+                        <div class="my-4">
+                            <span class="text-4xl font-extrabold text-white">199.000₫</span>
+                            <span class="text-xs text-slate-400">/ học sinh</span>
+                        </div>
+                        <p class="text-xs text-slate-400 pb-6 border-b border-slate-800">Dành cho các lớp muốn tiết kiệm chi phí mà vẫn có ảnh đẹp.</p>
+                        
+                        <ul class="py-6 space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Áo cử nhân + Bằng tốt nghiệp</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Trang phục tự chọn 01 Concept</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Chụp không giới hạn số file</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Chỉnh sửa 100% file chọn</li>
+                            <li class="flex items-center gap-3 text-slate-500"><i class="fa-solid fa-xmark"></i> Không bao gồm Make-up</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3.5 rounded-xl border border-orange-500/50 text-orange-400 font-bold hover:bg-orange-500 hover:text-white transition-all text-center">Đăng Ký Gói Này</a>
+                </div>
+
+                <!-- Package 2: BEST SELLER -->
+                <div class="bg-slate-900 rounded-3xl p-8 border-2 border-orange-500 flex flex-col justify-between relative shadow-2xl shadow-orange-500/10 transform lg:-translate-y-2">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider">
+                        ★ Phổ Biến Nhất
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Gói Đầy Đủ</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">RỰC RỠ VIP</h3>
+                        <div class="my-4">
+                            <span class="text-4xl font-extrabold text-white">349.000₫</span>
+                            <span class="text-xs text-slate-400">/ học sinh</span>
+                        </div>
+                        <p class="text-xs text-slate-400 pb-6 border-b border-slate-800">Trải nghiệm hoàn hảo trọn gói không lo chuẩn bị.</p>
+                        
+                        <ul class="py-6 space-y-3.5 text-sm text-slate-200">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400 font-bold"></i> Tất cả của gói THANH XUÂN 1</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400 font-bold"></i> <strong>02 Concept trang phục</strong> tự chọn</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400 font-bold"></i> <strong>Make-up & Làm tóc</strong> tận nơi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400 font-bold"></i> Tặng 01 Ảnh in 13x18 cho mỗi bạn</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400 font-bold"></i> Miễn phí Flycam quay video lớp</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400 font-bold"></i> Tặng Giáo Viên Chủ Nhiệm 100%</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold hover:shadow-lg hover:shadow-orange-500/30 transition-all text-center">Đăng Ký Gói Này</a>
+                </div>
+
+                <!-- Package 3: Luxury -->
+                <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all">
+                    <div>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Gói Đẳng Cấp</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">HOÀNG GIA VVIP</h3>
+                        <div class="my-4">
+                            <span class="text-4xl font-extrabold text-white">499.000₫</span>
+                            <span class="text-xs text-slate-400">/ học sinh</span>
+                        </div>
+                        <p class="text-xs text-slate-400 pb-6 border-b border-slate-800">Dành cho các lớp muốn đầu tư Album Photobook cao cấp.</p>
+                        
+                        <ul class="py-6 space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Tất cả đặc quyền gói RỰC RỠ VIP</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> <strong>03 Concept trang phục</strong> cao cấp</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> <strong>Tặng Cuốn Photobook 30 trang</strong> /bạn</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Party Night / Pháo hoa / Bột màu</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Video Highlight Teaser Lớp 4K</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3.5 rounded-xl border border-orange-500/50 text-orange-400 font-bold hover:bg-orange-500 hover:text-white transition-all text-center">Đăng Ký Gói Này</a>
+                </div>
+
+            </div>
+
+            <!-- PORTRAIT PACKAGES CONTENT (Hidden by default) -->
+            <div id="content-portrait" class="hidden grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Single Portrait 1 -->
+                <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">Chân Dung Cá Nhân</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">PORTRAIT VINTAGE / MODERN</h3>
+                        <div class="my-4">
+                            <span class="text-4xl font-extrabold text-white">599.000₫</span>
+                            <span class="text-xs text-slate-400">/ buổi</span>
+                        </div>
+                        <ul class="py-6 space-y-3 text-sm text-slate-300 border-t border-slate-800">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Chụp Studio hoặc Ngoại cảnh (1 địa điểm)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Hỗ trợ 02 bộ trang phục studio</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Đã bao gồm Make-up & Làm tóc cá nhân</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Edit 15 ảnh Photoshop kĩ lưỡng</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Giao toàn bộ file gốc</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold text-center">Đặt Lịch Chụp Chân Dung</a>
+                </div>
+
+                <!-- Single Portrait 2 -->
+                <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Gói Nàng Thơ / Muse Art</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">CONCEPT ART PORTRAIT</h3>
+                        <div class="my-4">
+                            <span class="text-4xl font-extrabold text-white">990.000₫</span>
+                            <span class="text-xs text-slate-400">/ buổi</span>
+                        </div>
+                        <ul class="py-6 space-y-3 text-sm text-slate-300 border-t border-slate-800">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Setup Concept nghệ thuật riêng theo yêu cầu</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Makeup Artist cao cấp theo concept</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Edit 25 ảnh chất lượng cao + Blend màu độc bản</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Tặng 01 ảnh ép gỗ để bàn 20x30</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3.5 rounded-xl border border-orange-500 text-orange-400 font-bold hover:bg-orange-500 hover:text-white transition-all text-center">Đặt Lịch Art Portrait</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY PORTFOLIO -->
+    <section id="gallery" class="py-20 bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold tracking-widest text-orange-400 uppercase mb-2">Góc Sáng Tạo</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Hình Ảnh Thực Tế Từ Ekip</p>
+                </div>
+                <p class="text-slate-400 text-sm mt-4 md:mt-0 max-w-md">Những khoảnh khắc tự nhiên, cảm xúc nhất của học sinh - sinh viên qua ống kính Thanh Xuân Studio.</p>
+            </div>
+
+            <!-- Grid Photo Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="space-y-4">
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600" alt="Gallery photo">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600" alt="Gallery photo">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600" alt="Gallery photo">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=600" alt="Gallery photo">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600" alt="Gallery photo">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600" alt="Gallery photo">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600" alt="Gallery photo">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-slate-800 group">
+                        <img class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=600" alt="Gallery photo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE SCHEDULE CALENDAR SECTION -->
+    <section id="schedule" class="py-20 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-rose-400 text-xs font-semibold">
+                        <i class="fa-solid fa-clock"></i> Cập nhật thời gian thực
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Kiểm Tra Lịch Chụp Còn Trống</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Mùa kỷ yếu các lịch cuối tuần (Thứ 7, Chủ Nhật) rất mau kín slot. Hãy tham khảo lịch bên cạnh và nhanh tay giữ ngày cho lớp của bạn!
+                    </p>
+
+                    <!-- Status Legend -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                            <span class="text-sm text-slate-300">Còn trống (Sẵn sàng nhận lịch)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-500"></span>
+                            <span class="text-sm text-slate-300">Sắp kín (Còn 1 slot duy nhất)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-3.5 h-3.5 rounded-full bg-rose-500"></span>
+                            <span class="text-sm text-slate-300">Đã kín (Fully Booked)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs flex items-start gap-3">
+                        <i class="fa-solid fa-lightbulb text-base mt-0.5"></i>
+                        <span>Lưu ý: Đặt cọc giữ lịch trước ít nhất 10 ngày để Ekip chuẩn bị trang phục & concept tốt nhất.</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Calendar Card -->
+                <div class="lg:col-span-7 bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-days text-orange-500"></i>
+                            <span>Tháng 5 / 2024</span>
+                        </h3>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Weekdays Header -->
+                    <div class="grid grid-cols-7 text-center text-xs font-semibold text-slate-400 mb-4">
+                        <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span class="text-orange-400">T7</span><span class="text-rose-400">CN</span>
+                    </div>
+
+                    <!-- Calendar Grid Days -->
+                    <div class="grid grid-cols-7 gap-2 text-center text-sm font-medium">
+                        <!-- Empty previous month days -->
+                        <div class="p-3 text-slate-700">29</div>
+                        <div class="p-3 text-slate-700">30</div>
+                        
+                        <!-- Days -->
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">1</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">2</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">3</div>
+                        <!-- Weekend booked -->
+                        <div class="p-3 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 line-through">4</div>
+                        <div class="p-3 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 line-through">5</div>
+
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">6</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">7</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">8</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">9</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">10</div>
+                        <div class="p-3 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">11</div>
+                        <div class="p-3 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 line-through">12</div>
+
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">13</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">14</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">15</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">16</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">17</div>
+                        <div class="p-3 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 line-through">18</div>
+                        <div class="p-3 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 line-through">19</div>
+
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">20</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">21</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">22</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">23</div>
+                        <div class="p-3 rounded-xl bg-slate-800/40 text-slate-300 border border-emerald-500/30">24</div>
+                        <div class="p-3 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">25</div>
+                        <div class="p-3 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">26</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS / REVIEWS -->
+    <section id="reviews" class="py-20 bg-slate-900/40 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-orange-400 uppercase mb-2">Ý Kiến Khách Hàng</h2>
+                <p class="text-3xl font-extrabold text-white">Lớp Trưởng Nói Gì Về Chúng Tôi?</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 relative">
+                    <div class="text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm italic mb-6">"Ekip siêu nhiệt tình luôn ạ! Lớp mình bựa lắm mà mấy anh nhiếp ảnh quậy chung luôn. Ảnh nhận về ai cũng khen nước màu trong và sáng."</p>
+                    <div class="flex items-center gap-3">
+                        <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Avatar">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Bạn Khánh Linh</h4>
+                            <p class="text-xs text-slate-400">Lớp trưởng 12A1 - THPT Chuyên Hà Nội - Amsterdam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 relative">
+                    <div class="text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm italic mb-6">"Make up đỉnh xuất sắc! Mấy bạn nữ lớp mình ai cũng thích. Chụp từ sáng tới chiều mà ekip vẫn tràn đầy năng lượng."</p>
+                    <div class="flex items-center gap-3">
+                        <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Avatar">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Minh Quân</h4>
+                            <p class="text-xs text-slate-400">Bí thư K62 Kế Toán - ĐH Kinh Tế Quốc Dân</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 relative">
+                    <div class="text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm italic mb-6">"Giá cả cực kỳ hợp lý cho sinh viên. Khâu chọn ảnh và in Photobook nhanh gọn, đóng gói cẩn thận. 100 điểm cho Thanh Xuân Studio!"</p>
+                    <div class="flex items-center gap-3">
+                        <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Avatar">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Thảo Vân</h4>
+                            <p class="text-xs text-slate-400">Chụp chân dung Muse Concept</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING FORM SECTION -->
+    <section id="booking" class="py-24 bg-slate-950 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-b from-slate-900 to-slate-900/90 rounded-3xl border border-slate-800 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                
+                <!-- Background Accent -->
+                <div class="absolute -top-24 -right-24 w-60 h-60 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <h2 class="text-3xl font-extrabold text-white">Giữ Lịch Chụp Ngay</h2>
+                    <p class="text-slate-400 text-sm mt-2">Điền thông tin bên dưới, tư vấn viên của Thanh Xuân Studio sẽ liên hệ lại ngay trong 15 phút!</p>
+                </div>
+
+                <form id="bookingForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Họ và Tên người đại diện *</label>
+                            <input type="text" required placeholder="Ví dụ: Nguyễn Văn A" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Số Điện Thoại / Zalo *</label>
+                            <input type="tel" required placeholder="0987 654 321" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- School / Class -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Trường / Lớp (Nếu chụp kỷ yếu)</label>
+                            <input type="text" placeholder="Ví dụ: Lớp 12A1 - THPT Nguyễn Du" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        </div>
+
+                        <!-- Package Select -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Gói Dịch Vụ Quan Tâm *</label>
+                            <select required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                                <option value="" disabled selected>-- Chọn gói dịch vụ --</option>
+                                <option value="ky-yeu-1">Kỷ Yếu: Gói Thanh Xuân 1 (199k)</option>
+                                <option value="ky-yeu-2">Kỷ Yếu: Gói Rực Rỡ VIP (349k)</option>
+                                <option value="ky-yeu-3">Kỷ Yếu: Gói Hoàng Gia VVIP (499k)</option>
+                                <option value="chan-dung-1">Chân Dung: Vintage / Modern (599k)</option>
+                                <option value="chan-dung-2">Chân Dung: Art Concept (990k)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Expected Date -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Ngày Dự Kiến Chụp</label>
+                            <input type="date" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        </div>
+
+                        <!-- Expected Quantity -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Số lượng sĩ số (Khoảng)</label>
+                            <input type="number" placeholder="Ví dụ: 40 bạn" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Note -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Ghi Chú Yêu Cầu ĐẶC BIỆT (Nếu có)</label>
+                        <textarea rows="3" placeholder="Mong muốn về địa điểm chụp, concept riêng..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition-colors text-sm"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white font-bold text-base shadow-xl shadow-orange-500/25 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Gửi Yêu Cầu Tư Vấn & Đặt Lịch
+                    </button>
+
+                    <p class="text-center text-xs text-slate-500 mt-4">Cam kết giữ mật khẩu thông tin & không làm phiền ngoài giờ làm việc.</p>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 pt-16 pb-12 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Col 1: Studio info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-500 to-rose-500 flex items-center justify-center font-bold text-sm text-white">TX</div>
+                        <span class="text-lg font-bold text-white tracking-wider">THANH XUÂN STUDIO</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        Chuyên dịch vụ chụp ảnh kỷ yếu, ảnh tốt nghiệp, chân dung cá nhân nghệ thuật đỉnh cao cho học sinh sinh viên trên toàn quốc.
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-orange-400 hover:border-orange-400 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-rose-400 hover:border-rose-400 transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-amber-400 hover:border-amber-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick links -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Dịch Vụ Chụp</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Chụp Kỷ Yếu Cấp 3 (THPT)</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Chụp Kỷ Yếu Đại Học</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Chụp Chân Dung Profile / CV</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Concept Muse / Nàng Thơ</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Cho Thuê Trang Phục Kỷ Yếu</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Thông Tin Liên Hệ</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-orange-500 mt-0.5"></i>
+                            <span>123 Đường Cầu Giấy, Q. Cầu Giấy, Hà Nội</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-orange-500"></i>
+                            <span>Hotline: 0968.888.999</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-orange-500"></i>
+                            <span>Email: contact@thanhxuanstudio.vn</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-orange-500"></i>
+                            <span>Giờ làm việc: 08:00 - 21:00 (Hàng ngày)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Map / Fanpage Embed placeholder -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Cơ Sở Studio</h4>
+                    <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-900 p-2">
+                        <img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=400" alt="Studio Studio" class="w-full h-28 object-cover rounded-lg mb-2">
+                        <p class="text-[11px] text-slate-400 text-center">Ghé thăm Studio rộng 300m² tại Hà Nội</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>© 2024 THANH XUÂN STUDIO. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0">Designed for perfectionists.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTIVITY -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tab Switching function (Tập thể vs Cá nhân)
+        function switchTab(tab) {
+            const btnClass = document.getElementById('tab-class');
+            const btnPortrait = document.getElementById('tab-portrait');
+            const contentClass = document.getElementById('content-class');
+            const contentPortrait = document.getElementById('content-portrait');
+
+            if (tab === 'class') {
+                // Active Class
+                btnClass.className = 'px-6 py-2.5 rounded-lg font-semibold text-sm transition-all bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-md';
+                btnPortrait.className = 'px-6 py-2.5 rounded-lg font-semibold text-sm transition-all text-slate-400 hover:text-white';
+                
+                contentClass.classList.remove('hidden');
+                contentPortrait.classList.add('hidden');
+            } else {
+                // Active Portrait
+                btnPortrait.className = 'px-6 py-2.5 rounded-lg font-semibold text-sm transition-all bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-md';
+                btnClass.className = 'px-6 py-2.5 rounded-lg font-semibold text-sm transition-all text-slate-400 hover:text-white';
+
+                contentPortrait.classList.remove('hidden');
+                contentClass.classList.add('hidden');
+            }
+        }
+
+        // Form Submit Handler Notification
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Cảm ơn bạn! Thanh Xuân Studio đã nhận được thông tin. Ekip sẽ liên hệ tư vấn và gửi báo giá chi tiết qua Zalo ngay nhé!');
+            document.getElementById('bookingForm').reset();
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
