@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân | UI/UX Designer & Frontend Developer</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                            accent: '#06b6d4'
+                        },
+                        dark: {
+                            bg: '#0b0f17',
+                            card: '#111827',
+                            border: '#1f2937'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        
+        /* Glassmorphism effects */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-nav {
+            background: rgba(11, 15, 23, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(6, 182, 212, 0.1));
+            padding: 1px;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-slate-300 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav border-b border-slate-800/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-brand-accent flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    N
+                </div>
+                <span class="text-white font-bold text-lg tracking-wide group-hover:text-brand-500 transition-colors">
+                    NhatMinh<span class="text-brand-500">.dev</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-slate-400 hover:text-white transition-colors">Giới thiệu</a>
+                <a href="#skills" class="text-slate-400 hover:text-white transition-colors">Kỹ năng</a>
+                <a href="#projects" class="text-slate-400 hover:text-white transition-colors">Dự án</a>
+                <a href="#certificates" class="text-slate-400 hover:text-white transition-colors">Chứng chỉ</a>
+                <a href="#contact" class="text-slate-400 hover:text-white transition-colors">Liên hệ</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contact" class="px-5 py-2.5 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700 transition-all duration-300">
+                    Liên Hệ
+                </a>
+                <a href="#cv" class="px-5 py-2.5 text-sm font-semibold text-dark-bg bg-gradient-to-r from-brand-500 to-brand-accent hover:opacity-90 rounded-xl shadow-lg shadow-brand-500/20 transition-all duration-300 hover:scale-[1.02]">
+                    <i class="fa-solid fa-download mr-2"></i>Tải CV
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-dark-card/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4">
+            <a href="#about" class="block text-slate-300 hover:text-brand-500 font-medium py-2">Giới thiệu</a>
+            <a href="#skills" class="block text-slate-300 hover:text-brand-500 font-medium py-2">Kỹ năng</a>
+            <a href="#projects" class="block text-slate-300 hover:text-brand-500 font-medium py-2">Dự án</a>
+            <a href="#certificates" class="block text-slate-300 hover:text-brand-500 font-medium py-2">Chứng chỉ</a>
+            <a href="#contact" class="block text-slate-300 hover:text-brand-500 font-medium py-2">Liên hệ</a>
+            <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
+                <a href="#contact" class="w-full text-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-800 rounded-xl">
+                    Liên Hệ
+                </a>
+                <a href="#cv" class="w-full text-center px-5 py-2.5 text-sm font-semibold text-dark-bg bg-gradient-to-r from-brand-500 to-brand-accent rounded-xl">
+                    <i class="fa-solid fa-download mr-2"></i>Tải CV (PDF)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+
+        <!-- Hero Section -->
+        <section id="about" class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-20 overflow-hidden">
+            <!-- Background Decorative Glows -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-brand-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left Content -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <!-- Status Badge -->
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs font-semibold text-brand-500 shadow-inner">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+                            Sẵn sàng nhận dự án Freelance & Thực tập
+                        </div>
+
+                        <!-- Main Heading -->
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                            Xin chào, tôi là <br>
+                            <span class="gradient-text">Nguyễn Nhật Minh</span>
+                        </h1>
+
+                        <!-- Role & Description -->
+                        <p class="text-lg sm:text-xl font-medium text-slate-400 max-w-2xl mx-auto lg:mx-0">
+                            Sinh viên năm cuối ngành CNTT & <span class="text-white">Frontend Developer / UI/UX Designer</span> tự do. Đam mê tạo ra các sản phẩm web hiện đại, tối ưu trải nghiệm người dùng và sắc nét đến từng pixel.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#projects" class="px-7 py-3.5 text-base font-semibold text-dark-bg bg-gradient-to-r from-brand-500 to-brand-accent hover:shadow-lg hover:shadow-brand-500/25 rounded-xl transition-all duration-300 hover:-translate-y-0.5">
+                                Xem Dự Án <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                            <a href="#cv" class="px-7 py-3.5 text-base font-semibold text-white bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-xl transition-all duration-300 hover:-translate-y-0.5 backdrop-blur-md">
+                                <i class="fa-solid fa-file-arrow-down mr-2 text-brand-500"></i>Tải CV Cá Nhận
+                            </a>
+                        </div>
+
+                        <!-- Social Links & Quick Stats -->
+                        <div class="pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center">
+                            <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-800">
+                                <div class="text-2xl font-bold text-white">2+</div>
+                                <div class="text-xs text-slate-400 mt-1">Năm kinh nghiệm</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-800">
+                                <div class="text-2xl font-bold text-white">15+</div>
+                                <div class="text-xs text-slate-400 mt-1">Dự án hoàn thành</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-800">
+                                <div class="text-2xl font-bold text-white">100%</div>
+                                <div class="text-xs text-slate-400 mt-1">Đúng tiến độ</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Avatar / Visual Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                            <!-- Glowing Aura -->
+                            <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-brand-500 to-brand-accent blur-2xl opacity-40 animate-pulse-slow"></div>
+                            
+                            <!-- Main Image Container -->
+                            <div class="relative w-full h-full rounded-3xl p-2 bg-gradient-to-b from-slate-700 to-slate-900 border border-slate-700/50 shadow-2xl overflow-hidden group">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" 
+                                     alt="Nguyễn Nhật Minh" 
+                                     class="w-full h-full object-cover rounded-2xl grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                
+                                <!-- Floating Badge -->
+                                <div class="absolute bottom-4 left-4 right-4 p-3 glass-card rounded-xl border border-white/10 flex items-center justify-between animate-float">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-white">Đang tìm vị trí Frontend</p>
+                                            <p class="text-[10px] text-slate-400">HCM City & Remote</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-500 bg-brand-500/10 px-2.5 py-1 rounded-lg">Full-time</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 relative bg-slate-900/40 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Năng lực cốt lõi</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Kỹ Năng & Công Nghệ</h3>
+                    <p class="mt-4 text-slate-400">Tôi không ngừng học hỏi và cập nhật các công nghệ mới nhất để xây dựng sản phẩm chất lượng cao.</p>
+                </div>
+
+                <!-- Skills Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Skill Card 1: Frontend Development -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-brand-500/50 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">Frontend Development</h4>
+                        <p class="text-slate-400 text-sm mb-6">Xây dựng giao diện web phản hồi nhanh, tối ưu trải nghiệm và hiệu năng cao.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">HTML5/CSS3</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">JavaScript (ES6+)</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">TypeScript</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">React.js</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-brand-500 font-semibold rounded-lg">Tailwind CSS</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Next.js</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 2: UI/UX Design -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-brand-accent/50 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">UI/UX Design</h4>
+                        <p class="text-slate-400 text-sm mb-6">Thiết kế giao diện hiện đại, Wireframing, Prototyping và xây dựng Design System.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Figma</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Wireframing</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">User Research</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Design System</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Prototyping</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 3: Tools & Backend Basics -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-purple-500/50 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">Công Cụ & Khác</h4>
+                        <p class="text-slate-400 text-sm mb-6">Quản lý mã nguồn, quy trình làm việc Agile và kết nối API Backend.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Git / GitHub</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">RESTful API</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Node.js (Basic)</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Postman</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded-lg">Vercel / Netlify</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Sản phẩm thực tế</h2>
+                        <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Dự Án Nổi Bật</h3>
+                    </div>
+                    <p class="text-slate-400 max-w-md mt-4 md:mt-0 text-sm">
+                        Các dự án tôi đã thực hiện trong quá trình học tập và làm việc Freelance cho khách hàng.
+                    </p>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1 -->
+                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-slate-700 transition-all duration-300 flex flex-col group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=800" 
+                                 alt="E-Commerce Dashboard" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark-bg flex items-center justify-center font-bold hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-500 mb-2">
+                                    <span>Web App</span> • <span>Freelance</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-white group-hover:text-brand-500 transition-colors mb-2">Sàn Thương Mại Điện Tử EcoShop</h4>
+                                <p class="text-slate-400 text-sm mb-4 line-clamp-2">Nền tảng mua sắm thời trang tích hợp thanh toán trực tuyến, bộ lọc sản phẩm thông minh và giao diện Dark Mode.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">React</span>
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">TailwindCSS</span>
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">Redux Toolkit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-slate-700 transition-all duration-300 flex flex-col group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Task Management App" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark-bg flex items-center justify-center font-bold hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-accent mb-2">
+                                    <span>UI/UX Design</span> • <span>Personal Project</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-white group-hover:text-brand-accent transition-colors mb-2">Ứng Dụng Quản Lý Công Việc TaskFlow</h4>
+                                <p class="text-slate-400 text-sm mb-4 line-clamp-2">Thiết kế UI/UX toàn bộ hệ thống quản lý công việc cá nhân và nhóm, hỗ trợ kéo thả Kanban Board tiện lợi.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">Figma</span>
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">Design System</span>
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">Prototype</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-slate-700 transition-all duration-300 flex flex-col group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Crypto & Stock Dashboard" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark-bg flex items-center justify-center font-bold hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-semibold text-purple-400 mb-2">
+                                    <span>Web App</span> • <span>Đồ Án Môn Học</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors mb-2">Bảng Theo Dõi Tài Chính Realtime</h4>
+                                <p class="text-slate-400 text-sm mb-4 line-clamp-2">Hiển thị biểu đồ giá cổ phiếu và tiền điện tử theo thời gian thực sử dụng WebSocket và Chart.js.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">Next.js</span>
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">Chart.js</span>
+                                <span class="text-[11px] font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded">REST API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates & Education Section -->
+        <section id="certificates" class="py-20 bg-slate-900/40 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Học tập & Bằng cấp</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Chứng Chỉ & Học Vấn</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    
+                    <!-- Education Item -->
+                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-xl shrink-0">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-brand-500">2020 - 2024 (Dự kiến)</span>
+                            <h4 class="text-lg font-bold text-white mt-1">Cử Nhân Công Nghệ Thông Tin</h4>
+                            <p class="text-sm text-slate-400 mt-1">Trường Đại Học Khoa Học Tự Nhiên</p>
+                            <p class="text-xs text-slate-500 mt-2">GPA: 3.4/4.0 • Chuyên ngành: Công nghệ phần mềm</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 1 -->
+                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl shrink-0">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-amber-400">Meta Certified</span>
+                            <h4 class="text-lg font-bold text-white mt-1">Meta Front-End Developer Specialization</h4>
+                            <p class="text-sm text-slate-400 mt-1">Coursera Credential</p>
+                            <p class="text-xs text-slate-500 mt-2">Cấp tháng 08/2023 • Mã: MFED-8921</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 2 -->
+                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-emerald-400">Google UX Design</span>
+                            <h4 class="text-lg font-bold text-white mt-1">Google UX Design Professional Certificate</h4>
+                            <p class="text-sm text-slate-400 mt-1">Coursera Credential</p>
+                            <p class="text-xs text-slate-500 mt-2">Cấp tháng 02/2023 • Hoàn thành 7 khóa học</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 3 -->
+                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-cyan-400">Năng Lực Ngoại Ngữ</span>
+                            <h4 class="text-lg font-bold text-white mt-1">TOEIC Listening & Reading 825</h4>
+                            <p class="text-sm text-slate-400 mt-1">IIG Vietnam</p>
+                            <p class="text-xs text-slate-500 mt-2">Đọc hiểu tài liệu chuyên ngành & Giao tiếp tự tin</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CV Banner Download Section -->
+        <section id="cv" class="py-16 relative">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="gradient-border overflow-hidden p-8 sm:p-12 relative flex flex-col md:flex-row items-center justify-between gap-8 bg-slate-900/90 rounded-3xl">
+                    <div class="space-y-3 text-center md:text-left">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Bạn đang tìm ứng viên tiềm năng?</h3>
+                        <p class="text-slate-400 text-sm max-w-lg">Tải xuống CV đầy đủ chi tiết về lộ trình học tập, kinh nghiệm và danh mục các dự án của tôi.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="#" download class="px-8 py-4 text-dark-bg font-bold bg-gradient-to-r from-brand-500 to-brand-accent hover:opacity-95 rounded-xl shadow-xl shadow-brand-500/20 transition-all duration-300 flex items-center gap-3 hover:scale-105">
+                            <i class="fa-solid fa-file-pdf text-xl"></i> Tải CV PDF (2.4MB)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Kết nối với tôi</h2>
+                            <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Bắt Đầu Một Dự Án Mới</h3>
+                            <p class="mt-4 text-slate-400 text-sm leading-relaxed">
+                                Tôi luôn rộng mở đón nhận các cơ hội hợp tác Freelance, vị trí thực tập hoặc làm việc Full-time. Đừng ngần ngại liên hệ!
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass-card border border-slate-800">
+                                <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500">
+                                    <i class="fa-solid fa-envelope text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Email cá nhân</div>
+                                    <a href="mailto:nhatminh.dev@gmail.com" class="text-white font-semibold hover:text-brand-500 transition-colors">nhatminh.dev@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass-card border border-slate-800">
+                                <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent">
+                                    <i class="fa-solid fa-phone text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Số điện thoại / Zalo</div>
+                                    <a href="tel:0987654321" class="text-white font-semibold hover:text-brand-accent transition-colors">+84 (0)987 654 321</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass-card border border-slate-800">
+                                <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                                    <i class="fa-solid fa-location-dot text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Địa điểm</div>
+                                    <span class="text-white font-semibold">Quận 1, TP. Hồ Chí Minh, Việt Nam</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Buttons -->
+                        <div class="flex items-center gap-3 pt-4">
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-brand-500 hover:text-dark-bg text-slate-300 flex items-center justify-center transition-all duration-300">
+                                <i class="fa-brands fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-brand-500 hover:text-dark-bg text-slate-300 flex items-center justify-center transition-all duration-300">
+                                <i class="fa-brands fa-linkedin-in text-xl"></i>
+                            </a>
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-brand-500 hover:text-dark-bg text-slate-300 flex items-center justify-center transition-all duration-300">
+                                <i class="fa-brands fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-brand-500 hover:text-dark-bg text-slate-300 flex items-center justify-center transition-all duration-300">
+                                <i class="fa-brands fa-behance text-xl"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7">
+                        <div class="glass-card p-8 rounded-3xl border border-slate-800 relative">
+                            <h4 class="text-xl font-bold text-white mb-6">Gửi tin nhắn trực tiếp</h4>
+                            
+                            <form action="#" method="POST" class="space-y-5" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã gửi tin nhắn! Tôi sẽ phản hồi sớm nhất.');">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-2">Họ và tên *</label>
+                                        <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 text-sm transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-2">Địa chỉ Email *</label>
+                                        <input type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 text-sm transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-2">Chủ đề</label>
+                                    <input type="text" placeholder="Tư vấn dự án / Tuyển dụng..." class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 text-sm transition-colors">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-2">Nội dung tin nhắn *</label>
+                                    <textarea rows="4" required placeholder="Hãy chia sẻ chi tiết về nhu cầu hoặc công việc của bạn..." class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 text-sm transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 text-base font-bold text-dark-bg bg-gradient-to-r from-brand-500 to-brand-accent hover:opacity-90 rounded-xl transition-all duration-300 shadow-lg shadow-brand-500/20">
+                                    Gửi Tin Nhắn <i class="fa-solid fa-paper-plane ml-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500 text-center sm:text-left">
+                © 2024 Nguyễn Nhật Minh. Thiết kế & phát triển với Tailwind CSS.
+            </p>
+            <div class="flex items-center gap-6 text-xs text-slate-400">
+                <a href="#about" class="hover:text-white transition-colors">Đầu trang</a>
+                <a href="#skills" class="hover:text-white transition-colors">Kỹ năng</a>
+                <a href="#projects" class="hover:text-white transition-colors">Dự án</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
