@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Nhà Mây - Menu Trà Sữa & Trà Trái Cây</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Alpine.js CDN for reactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FDFBF7',
+                            200: '#F7F0E8',
+                            300: '#EFE3D3',
+                            400: '#E3CEB5',
+                        },
+                        brand: {
+                            brown: '#6B4F3A',
+                            accent: '#C88A58',
+                            dark: '#3D2B1F',
+                            soft: '#8C6D53',
+                            pink: '#E8B4B8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for horizontal sub-nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Soft cloud animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-cream-100 text-brand-dark font-sans antialiased selection:bg-brand-pink selection:text-white"
+      x-data="menuApp()">
+
+    <!-- HEADER SECTION -->
+    <header class="relative bg-gradient-to-b from-cream-300 via-cream-200 to-cream-100 pt-8 pb-6 px-4 border-b border-cream-300 shadow-sm">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Floating Cloud Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md shadow-sm border border-white mb-3 animate-float">
+                <i class="fa-solid font-bold fa-cloud text-brand-accent text-sm"></i>
+                <span class="text-xs font-semibold tracking-wider uppercase text-brand-brown">Trà Ngon Nhà Mây Làm</span>
+            </div>
+
+            <!-- Shop Title -->
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-brand-dark tracking-tight mb-2">
+                Tiệm Nhà Mây <span class="text-brand-accent">.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-brand-soft font-medium max-w-md mx-auto italic">
+                "Một chút ngọt ngào cho ngày êm ả như mây"
+            </p>
+
+            <!-- Store Info Quick Badges -->
+            <div class="mt-4 flex flex-wrap justify-center items-center gap-3 text-xs sm:text-sm text-brand-brown">
+                <span class="flex items-center gap-1.5 bg-white/60 px-3 py-1 rounded-full shadow-2xs">
+                    <i class="fa-regular fa-clock text-brand-accent"></i> 08:00 - 22:00
+                </span>
+                <span class="flex items-center gap-1.5 bg-white/60 px-3 py-1 rounded-full shadow-2xs">
+                    <i class="fa-solid fa-location-dot text-brand-accent"></i> 123 Đường Mây Trắng, Q.1
+                </span>
+                <a href="tel:0901234567" class="flex items-center gap-1.5 bg-brand-brown text-cream-50 px-3 py-1 rounded-full shadow-2xs hover:bg-brand-dark transition">
+                    <i class="fa-solid fa-phone text-xs"></i> 0901.234.567
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH & CATEGORY NAVBAR (STICKY) -->
+    <div class="sticky top-0 z-30 bg-cream-100/90 backdrop-blur-md border-b border-cream-300 shadow-xs py-3">
+        <div class="max-w-4xl mx-auto px-4 space-y-3">
+            <!-- Search Input -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-soft/60"></i>
+                <input type="text" 
+                       x-model="searchQuery" 
+                       placeholder="Tìm món trà sữa, trà trái cây yêu thích..." 
+                       class="w-full pl-10 pr-4 py-2 bg-white rounded-full text-sm border border-cream-300 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 transition-all placeholder:text-brand-soft/50 shadow-2xs">
+                <button x-show="searchQuery.length > 0" @click="searchQuery = ''" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-brand-soft">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                <template x-for="cat in categories" :key="cat.id">
+                    <button @click="activeCategory = cat.id"
+                            :class="activeCategory === cat.id ? 'bg-brand-brown text-cream-50 shadow-md font-semibold' : 'bg-white text-brand-brown border border-cream-300 hover:bg-cream-200'"
+                            class="px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2">
+                        <i :class="cat.icon"></i>
+                        <span x-text="cat.name"></span>
+                    </button>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN MENU CONTENT -->
+    <main class="max-w-4xl mx-auto px-4 py-6 pb-28">
+        
+        <!-- Category Titles & Grid -->
+        <template x-for="cat in filteredCategories" :key="cat.id">
+            <section class="mb-8" x-show="getCategoryItems(cat.id).length > 0">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-cream-300 flex items-center justify-center text-brand-brown">
+                        <i :class="cat.icon"></i>
+                    </div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-dark" x-text="cat.name"></h2>
+                    <div class="h-px bg-cream-300 flex-1 ml-2"></div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <template x-for="item in getCategoryItems(cat.id)" :key="item.id">
+                        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-cream-200 shadow-xs hover:shadow-md transition duration-300 flex gap-3.5 relative group">
+                            <!-- Image -->
+                            <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-cream-200 shrink-0">
+                                <img :src="item.image" :alt="item.name" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <template x-if="item.badge">
+                                    <span class="absolute top-1 left-1 bg-brand-accent text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs uppercase tracking-wider" x-text="item.badge"></span>
+                                </template>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="flex flex-col justify-between flex-1">
+                                <div>
+                                    <h3 class="font-bold text-brand-dark text-base sm:text-lg leading-snug" x-text="item.name"></h3>
+                                    <p class="text-xs text-brand-soft line-clamp-2 mt-1" x-text="item.description"></p>
+                                </div>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="font-bold text-brand-accent text-base sm:text-lg" x-text="formatMoney(item.price)"></span>
+                                    <button @click="openCustomModal(item)" 
+                                            class="w-8 h-8 sm:w-9 sm:h-9 bg-cream-200 hover:bg-brand-brown hover:text-white text-brand-brown rounded-full flex items-center justify-center transition active:scale-95 shadow-2xs">
+                                        <i class="fa-solid fa-plus text-sm"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </section>
+        </template>
+
+        <!-- Empty State -->
+        <div x-show="filteredCategories.every(cat => getCategoryItems(cat.id).length === 0)" class="text-center py-12">
+            <i class="fa-solid fa-cloud-rain text-4xl text-brand-soft/40 mb-3"></i>
+            <p class="text-brand-soft font-medium">Không tìm thấy món nào phù hợp rồi bạn ơi!</p>
+            <button @click="searchQuery = ''; activeCategory = 'all'" class="mt-3 text-xs bg-brand-brown text-cream-50 px-4 py-2 rounded-full font-semibold">Xem tất cả menu</button>
+        </div>
+    </main>
+
+    <!-- FLOATING QUICK ORDER BAR / CART BOTTOM -->
+    <div x-show="cart.length > 0" 
+         x-transition:enter="transition ease-out duration-300 transform translate-y-full"
+         x-transition:enter-start="translate-y-full"
+         x-transition:enter-end="translate-y-0"
+         x-transition:leave="transition ease-in duration-200 transform"
+         x-transition:leave-start="translate-y-0"
+         x-transition:leave-end="translate-y-full"
+         class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-cream-300 shadow-2xl p-3 sm:p-4">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+            <!-- Left Info -->
+            <div class="flex items-center gap-3">
+                <div class="relative cursor-pointer" @click="isCartOpen = true">
+                    <div class="w-12 h-12 bg-cream-200 text-brand-brown rounded-2xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center" x-text="cartTotalCount"></span>
+                </div>
+                <div>
+                    <div class="text-xs text-brand-soft">Tổng cộng (<span x-text="cartTotalCount"></span> món)</div>
+                    <div class="text-lg font-bold text-brand-accent" x-text="formatMoney(cartTotalPrice)"></div>
+                </div>
+            </div>
+
+            <!-- Quick Checkout Button -->
+            <button @click="isCartOpen = true" class="bg-brand-brown hover:bg-brand-dark text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg transition active:scale-95">
+                <span>Xem Giỏ Hàng</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 1: CUSTOMIZE ITEM (SIZE, SUGAR, ICE, TOPPING) -->
+    <div x-show="selectedItem !== null" 
+         class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4"
+         x-cloak>
+        <div @click.away="selectedItem = null" 
+             class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
+            
+            <!-- Modal Header Image -->
+            <div class="relative h-48 bg-cream-200 shrink-0">
+                <img :src="selectedItem?.image" class="w-full h-full object-cover">
+                <button @click="selectedItem = null" class="absolute top-3 right-3 w-8 h-8 bg-black/40 text-white rounded-full flex items-center justify-center hover:bg-black/60 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
+                <div>
+                    <h3 class="text-xl font-bold text-brand-dark" x-text="selectedItem?.name"></h3>
+                    <p class="text-xs sm:text-sm text-brand-soft mt-1" x-text="selectedItem?.description"></p>
+                    <div class="text-lg font-bold text-brand-accent mt-2" x-text="formatMoney(selectedItem?.price)"></div>
+                </div>
+
+                <!-- Size Options (If not topping) -->
+                <template x-if="selectedItem?.category !== 'topping'">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-brand-brown uppercase tracking-wider">Chọn Size</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="border p-2.5 rounded-xl flex items-center justify-between cursor-pointer transition"
+                                   :class="customOptions.size === 'M' ? 'border-brand-accent bg-cream-200 font-semibold' : 'border-cream-300'">
+                                <input type="radio" value="M" x-model="customOptions.size" class="hidden">
+                                <span class="text-sm">Size M (Vừa)</span>
+                                <span class="text-xs text-brand-soft">+0đ</span>
+                            </label>
+                            <label class="border p-2.5 rounded-xl flex items-center justify-between cursor-pointer transition"
+                                   :class="customOptions.size === 'L' ? 'border-brand-accent bg-cream-200 font-semibold' : 'border-cream-300'">
+                                <input type="radio" value="L" x-model="customOptions.size" class="hidden">
+                                <span class="text-sm">Size L (Lớn)</span>
+                                <span class="text-xs text-brand-soft">+6.000đ</span>
+                            </label>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Sugar Level (If not topping) -->
+                <template x-if="selectedItem?.category !== 'topping'">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-brand-brown uppercase tracking-wider">Mức Đường</label>
+                        <div class="grid grid-cols-4 gap-1.5 text-center">
+                            <template x-for="sugar in ['100%', '70%', '50%', '0%']" :key="sugar">
+                                <button type="button" @click="customOptions.sugar = sugar"
+                                        :class="customOptions.sugar === sugar ? 'bg-brand-brown text-white' : 'bg-cream-200 text-brand-dark'"
+                                        class="py-2 rounded-lg text-xs font-medium transition" x-text="sugar">
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Ice Level (If not topping) -->
+                <template x-if="selectedItem?.category !== 'topping'">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-brand-brown uppercase tracking-wider">Mức Đá</label>
+                        <div class="grid grid-cols-4 gap-1.5 text-center">
+                            <template x-for="ice in ['100%', '70%', '50%', 'Không đá']" :key="ice">
+                                <button type="button" @click="customOptions.ice = ice"
+                                        :class="customOptions.ice === ice ? 'bg-brand-brown text-white' : 'bg-cream-200 text-brand-dark'"
+                                        class="py-2 rounded-lg text-xs font-medium transition" x-text="ice">
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Extra Toppings -->
+                <template x-if="selectedItem?.category !== 'topping'">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-brand-brown uppercase tracking-wider">Thêm Topping</label>
+                        <div class="space-y-1.5">
+                            <template x-for="top in toppingsList" :key="top.id">
+                                <label class="flex items-center justify-between p-2 rounded-xl bg-cream-50 border border-cream-200 text-xs sm:text-sm cursor-pointer">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" :value="top.name" x-model="customOptions.selectedToppings" class="rounded text-brand-accent focus:ring-brand-accent">
+                                        <span x-text="top.name"></span>
+                                    </div>
+                                    <span class="text-brand-soft" x-text="'+' + formatMoney(top.price)"></span>
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Quantity -->
+                <div class="flex items-center justify-between pt-2">
+                    <span class="text-xs font-bold text-brand-brown uppercase tracking-wider">Số lượng</span>
+                    <div class="flex items-center gap-3 border border-cream-300 rounded-full px-3 py-1">
+                        <button @click="if(customOptions.quantity > 1) customOptions.quantity--" class="text-brand-brown font-bold text-base px-1">-</button>
+                        <span class="font-bold text-sm" x-text="customOptions.quantity"></span>
+                        <button @click="customOptions.quantity++" class="text-brand-brown font-bold text-base px-1">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 border-t border-cream-200 bg-cream-50 shrink-0">
+                <button @click="addToCart()" class="w-full bg-brand-brown hover:bg-brand-dark text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <span>Thêm vào giỏ - </span>
+                    <span x-text="formatMoney(calculateModalPrice())"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CART DETAIL & QUICK ORDER FORM -->
+    <div x-show="isCartOpen" 
+         class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4"
+         x-cloak>
+        <div @click.away="isCartOpen = false" 
+             class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            
+            <!-- Modal Cart Header -->
+            <div class="p-4 border-b border-cream-300 flex items-center justify-between bg-cream-200">
+                <h3 class="font-serif font-bold text-lg text-brand-dark flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-brand-accent"></i> Giỏ Hàng Của Bạn
+                </h3>
+                <button @click="isCartOpen = false" class="text-brand-soft hover:text-brand-dark">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Cart Body -->
+            <div class="p-4 overflow-y-auto space-y-4 flex-1 divide-y divide-cream-200">
+                <template x-for="(cartItem, index) in cart" :key="index">
+                    <div class="pt-3 first:pt-0 flex justify-between gap-3">
+                        <div class="flex-1">
+                            <div class="font-bold text-brand-dark text-sm" x-text="cartItem.name"></div>
+                            <div class="text-xs text-brand-soft mt-0.5">
+                                <span x-show="cartItem.size">Size: <span x-text="cartItem.size"></span> | </span>
+                                <span x-show="cartItem.sugar">Đường: <span x-text="cartItem.sugar"></span> | </span>
+                                <span x-show="cartItem.ice">Đá: <span x-text="cartItem.ice"></span></span>
+                            </div>
+                            <template x-if="cartItem.toppings && cartItem.toppings.length > 0">
+                                <div class="text-[11px] text-brand-accent italic mt-0.5">
+                                    Topping: <span x-text="cartItem.toppings.join(', ')"></span>
+                                </div>
+                            </template>
+                            <div class="text-sm font-bold text-brand-brown mt-1" x-text="formatMoney(cartItem.totalPrice)"></div>
+                        </div>
+
+                        <!-- Quantity Control & Remove -->
+                        <div class="flex flex-col items-end justify-between">
+                            <button @click="removeFromCart(index)" class="text-red-400 hover:text-red-600 text-xs">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                            <div class="flex items-center gap-2 bg-cream-100 border border-cream-300 rounded-lg px-2 py-0.5">
+                                <button @click="updateCartQty(index, -1)" class="text-xs text-brand-brown font-bold">-</button>
+                                <span class="text-xs font-bold" x-text="cartItem.quantity"></span>
+                                <button @click="updateCartQty(index, 1)" class="text-xs text-brand-brown font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Order Customer Info Form -->
+                <div class="pt-4 space-y-3">
+                    <h4 class="font-bold text-xs text-brand-brown uppercase tracking-wider">Thông Tin Giao Hàng</h4>
+                    <input type="text" x-model="orderForm.name" placeholder="Họ và tên người nhận *" class="w-full px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-lg focus:outline-none focus:border-brand-accent">
+                    <input type="tel" x-model="orderForm.phone" placeholder="Số điện thoại *" class="w-full px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-lg focus:outline-none focus:border-brand-accent">
+                    <input type="text" x-model="orderForm.address" placeholder="Địa chỉ giao hàng cụ thể *" class="w-full px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-lg focus:outline-none focus:border-brand-accent">
+                    <textarea x-model="orderForm.note" placeholder="Ghi chú thêm (Ví dụ: Giao giờ hành chính, ít ngọt...)" class="w-full px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-lg focus:outline-none focus:border-brand-accent h-16"></textarea>
+                </div>
+            </div>
+
+            <!-- Modal Cart Footer -->
+            <div class="p-4 border-t border-cream-300 bg-cream-50 space-y-3 shrink-0">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-brand-soft">Tổng tiền thanh toán:</span>
+                    <span class="text-xl font-bold text-brand-accent" x-text="formatMoney(cartTotalPrice)"></span>
+                </div>
+                <button @click="submitOrder()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Gửi Đặt Hàng Ngay (Zalo/SĐT)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-cream-300 text-brand-dark pt-8 pb-16 border-t border-cream-300">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-4">
+            <div class="font-serif font-bold text-2xl text-brand-brown">Tiệm Nhà Mây</div>
+            <p class="text-xs text-brand-soft max-w-sm mx-auto">Trà sữa nấu thủ công mỗi ngày với nguyên liệu sạch, thơm ngon nguyên bản.</p>
+            
+            <div class="flex justify-center gap-4 text-brand-brown text-lg pt-2">
+                <a href="#" class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-xs hover:bg-brand-brown hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-xs hover:bg-brand-brown hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-xs hover:bg-brand-brown hover:text-white transition"><i class="fa-solid fa-phone"></i></a>
+            </div>
+
+            <div class="text-[11px] text-brand-soft border-t border-cream-400/50 pt-4 mt-4">
+                © 2024 Tiệm Nhà Mây. Designed with pastel warm vibes.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ALPINE JS LOGIC -->
+    <script>
+        function menuApp() {
+            return {
+                searchQuery: '',
+                activeCategory: 'all',
+                selectedItem: null,
+                isCartOpen: false,
+
+                // Customer Order Form State
+                orderForm: {
+                    name: '',
+                    phone: '',
+                    address: '',
+                    note: ''
+                },
+
+                // Customization modal options state
+                customOptions: {
+                    size: 'M',
+                    sugar: '100%',
+                    ice: '100%',
+                    selectedToppings: [],
+                    quantity: 1
+                },
+
+                // Cart Array
+                cart: [],
+
+                // Categories Data
+                categories: [
+                    { id: 'all', name: 'Tất Cả Món', icon: 'fa-solid fa-mug-hot' },
+                    { id: 'trasua', name: 'Trà Sữa Mây', icon: 'fa-solid fa-whiskey-glass' },
+                    { id: 'tra-trai-cay', name: 'Trà Trái Cây', icon: 'fa-solid fa-lemon' },
+                    { id: 'topping', name: 'Topping Giòn Ngon', icon: 'fa-solid fa-cookie' }
+                ],
+
+                // Extra Toppings List for Modal
+                toppingsList: [
+                    { id: 't1', name: 'Trân Châu Đen Dẻo', price: 6000 },
+                    { id: 't2', name: 'Kem Cheese Macchiato', price: 10000 },
+                    { id: 't3', name: 'Pudding Trứng', price: 8000 },
+                    { id: 't4', name: 'Thạch Củ Năng', price: 8000 }
+                ],
+
+                // Menu Items
+                menuItems: [
+                    // TRÀ SỮA
+                    {
+                        id: 1,
+                        category: 'trasua',
+                        name: 'Trà Sữa Mây Cream Cheese',
+                        description: 'Trà sữa đậm vị kèm lớp kem cheese sánh mịn béo ngậy độc quyền của tiệm.',
+                        price: 35000,
+                        badge: 'Best Seller',
+                        image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=400&q=80'
+                    },
+                    {
+                        id: 2,
+                        category: 'trasua',
+                        name: 'Trà Sữa Oolong Nướng',
+                        description: 'Vị trà Oolong đậm đà rang nướng thơm lừng kết hợp sữa tươi thanh dịu.',
+                        price: 32000,
+                        badge: 'Hot',
+                        image: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=400&q=80'
+                    },
+                    {
+                        id: 3,
+                        category: 'trasua',
+                        name: 'Trà Sữa Trân Châu Hoàng Gia',
+                        description: 'Trà sữa truyền thống ngọt dịu kết hợp trân châu đen nấu đường đen dai dẻo.',
+                        price: 30000,
+                        badge: '',
+                        image: 'https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=400&q=80'
+                    },
+                    {
+                        id: 4,
+                        category: 'trasua',
+                        name: 'Trà Sữa Bánh Flan Cacao',
+                        description: 'Thêm 1 bánh flan trứng béo ngậy tan chảy cùng vị trà cacao đậm đà.',
+                        price: 38000,
+                        badge: 'Mới',
+                        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80'
+                    },
+
+                    // TRÀ TRÁI CÂY
+                    {
+                        id: 5,
+                        category: 'tra-trai-cay',
+                        name: 'Trà Lài Đào Cam Sả',
+                        description: 'Trà lài thơm mát quyện cùng đào miếng giòn ngọt, cam tươi và hương sả sảng khoái.',
+                        price: 35000,
+                        badge: 'Best Seller',
+                        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80'
+                    },
+                    {
+                        id: 6,
+                        category: 'tra-trai-cay',
+                        name: 'Trà Măng Cụt Nhà Mây',
+                        description: 'Vị ngọt thanh tự nhiên của măng cụt tươi kết hợp nền trà hoa đậu biếc mát lạnh.',
+                        price: 39000,
+                        badge: 'Mới',
+                        image: 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=400&q=80'
+                    },
+                    {
+                        id: 7,
+                        category: 'tra-trai-cay',
+                        name: 'Trà Dâu Tây Mật Ong',
+                        description: 'Dâu tây mọng nước ngâm mật ong rừng, vị chua ngọt giải nhiệt ngày hè cực đã.',
+                        price: 35000,
+                        badge: '',
+                        image: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=400&q=80'
+                    },
+
+                    // TOPPING
+                    {
+                        id: 8,
+                        category: 'topping',
+                        name: 'Trân Châu Đen Đường Đen',
+                        description: 'Nấu mới mỗi 4 tiếng, dẻo mềm thơm nức hương đường đen.',
+                        price: 6000,
+                        badge: '',
+                        image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=400&q=80'
+                    },
+                    {
+                        id: 9,
+                        category: 'topping',
+                        name: 'Kem Cream Cheese Macchiato',
+                        description: 'Lớp kem béo mặn nhẹ trứ danh làm nên thương hiệu Tiệm Nhà Mây.',
+                        price: 10000,
+                        badge: 'Must Try',
+                        image: 'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=400&q=80'
+                    }
+                ],
+
+                // Filter Categories Display
+                get filteredCategories() {
+                    if (this.activeCategory === 'all') {
+                        return this.categories.filter(c => c.id !== 'all');
+                    }
+                    return this.categories.filter(c => c.id === this.activeCategory);
+                },
+
+                // Get items by category + search filter
+                getCategoryItems(catId) {
+                    return this.menuItems.filter(item => {
+                        const matchCat = item.category === catId;
+                        const matchSearch = item.name.toLowerCase().includes(this.searchQuery.toLowerCase()) || 
+                                            item.description.toLowerCase().includes(this.searchQuery.toLowerCase());
+                        return matchCat && matchSearch;
+                    });
+                },
+
+                // Open Custom Modal
+                openCustomModal(item) {
+                    this.selectedItem = item;
+                    this.customOptions = {
+                        size: 'M',
+                        sugar: '100%',
+                        ice: '100%',
+                        selectedToppings: [],
+                        quantity: 1
+                    };
+                },
+
+                // Calculate price inside modal
+                calculateModalPrice() {
+                    if (!this.selectedItem) return 0;
+                    let basePrice = this.selectedItem.price;
+                    
+                    // Size up
+                    if (this.customOptions.size === 'L') basePrice += 6000;
+
+                    // Toppings
+                    this.customOptions.selectedToppings.forEach(topName => {
+                        const topObj = this.toppingsList.find(t => t.name === topName);
+                        if (topObj) basePrice += topObj.price;
+                    });
+
+                    return basePrice * this.customOptions.quantity;
+                },
+
+                // Add configured item to Cart
+                addToCart() {
+                    const singlePrice = this.calculateModalPrice() / this.customOptions.quantity;
+                    this.cart.push({
+                        name: this.selectedItem.name,
+                        size: this.selectedItem.category !== 'topping' ? this.customOptions.size : null,
+                        sugar: this.selectedItem.category !== 'topping' ? this.customOptions.sugar : null,
+                        ice: this.selectedItem.category !== 'topping' ? this.customOptions.ice : null,
+                        toppings: [...this.customOptions.selectedToppings],
+                        quantity: this.customOptions.quantity,
+                        unitPrice: singlePrice,
+                        totalPrice: this.calculateModalPrice()
+                    });
+                    this.selectedItem = null;
+                },
+
+                // Cart Computations
+                get cartTotalCount() {
+                    return this.cart.reduce((sum, i) => sum + i.quantity, 0);
+                },
+                get cartTotalPrice() {
+                    return this.cart.reduce((sum, i) => sum + i.totalPrice, 0);
+                },
+
+                // Cart Item Controls
+                updateCartQty(index, change) {
+                    const item = this.cart[index];
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        this.cart.splice(index, 1);
+                    } else {
+                        item.totalPrice = item.unitPrice * item.quantity;
+                    }
+                },
+                removeFromCart(index) {
+                    this.cart.splice(index, 1);
+                    if(this.cart.length === 0) this.isCartOpen = false;
+                },
+
+                // Format money VND
+                formatMoney(amount) {
+                    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+                },
+
+                // Submit Order (Simulated via Direct Zalo Link or Call)
+                submitOrder() {
+                    if(!this.orderForm.name || !this.orderForm.phone || !this.orderForm.address) {
+                        alert('Vui lòng điền đầy đủ Họ tên, SĐT và Địa chỉ để Nhà Mây giao hàng nhé!');
+                        return;
+                    }
+
+                    let orderDetails = `*ĐƠN HÀNG MỚI TỪ TIỆM NHÀ MÂY*\n`;
+                    orderDetails += `Khách hàng: ${this.orderForm.name} - ${this.orderForm.phone}\n`;
+                    orderDetails += `Địa chỉ: ${this.orderForm.address}\n`;
+                    if(this.orderForm.note) orderDetails += `Ghi chú: ${this.orderForm.note}\n`;
+                    orderDetails += `------------------------\n`;
+                    
+                    this.cart.forEach((item, idx) => {
+                        orderDetails += `${idx + 1}. ${item.name} (x${item.quantity})\n`;
+                        if(item.size) orderDetails += `   Size: ${item.size} | Đường: ${item.sugar} | Đá: ${item.ice}\n`;
+                        if(item.toppings.length) orderDetails += `   Topping: ${item.toppings.join(', ')}\n`;
+                        orderDetails += `   Giá: ${this.formatMoney(item.totalPrice)}\n`;
+                    });
+
+                    orderDetails += `------------------------\n`;
+                    orderDetails += `*TỔNG CỘNG: ${this.formatMoney(this.cartTotalPrice)}*`;
+
+                    // Encode text for URL
+                    const encodedText = encodeURIComponent(orderDetails);
+                    // Open Zalo or SMS/Call demo
+                    window.open(`https://zalo.me/0901234567?text=${encodedText}`, '_blank');
+                    
+                    alert('Cảm ơn bạn đã đặt hàng! Tiệm Nhà Mây đang chuyển đơn hàng qua Zalo để xác nhận.');
+                    this.cart = [];
+                    this.isCartOpen = false;
+                }
+            }
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
