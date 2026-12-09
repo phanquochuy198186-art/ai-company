@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mộc Acoustic Coffee & Tea - Giai Điệu Ấm Cúng</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wood: {
+                            950: '#0F0906',
+                            900: '#1C100B',
+                            800: '#2D1B12',
+                            700: '#42281D',
+                            600: '#5C3A2B',
+                            500: '#7A4E3A',
+                            400: '#9C6B52',
+                        },
+                        amber: {
+                            warm: '#D4A373',
+                            glow: '#E9C46A',
+                            soft: '#FAEDCD',
+                        },
+                        cream: '#F4EAE1',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1C100B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5C3A2B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4A373;
+        }
+        /* Custom Amber Glow */
+        .glow-effect {
+            box-shadow: 0 0 25px rgba(212, 163, 115, 0.15);
+        }
+        .wood-pattern {
+            background-color: #1C100B;
+            background-image: radial-gradient(#42281D 0.75px, transparent 0.75px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-wood-900 text-cream font-sans antialiased selection:bg-amber-warm selection:text-wood-950">
+
+    <!-- NAV BAR -->
+    <nav class="fixed w-full z-50 bg-wood-900/90 backdrop-blur-md border-b border-wood-700/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-amber-warm/10 border border-amber-warm/30 flex items-center justify-center text-amber-warm group-hover:bg-amber-warm group-hover:text-wood-950 transition-all duration-300">
+                        <i class="fa-solid fa-guitar text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-wide text-cream block leading-none">MỘC</span>
+                        <span class="text-[10px] tracking-widest text-amber-warm uppercase font-medium">Acoustic & Coffee</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm uppercase tracking-wider font-medium text-cream/80 hover:text-amber-warm transition">Về Chúng Tôi</a>
+                    <a href="#schedule" class="text-sm uppercase tracking-wider font-medium text-cream/80 hover:text-amber-warm transition">Lịch Diễn Music</a>
+                    <a href="#menu" class="text-sm uppercase tracking-wider font-medium text-cream/80 hover:text-amber-warm transition">Thực Đơn</a>
+                    <a href="#location" class="text-sm uppercase tracking-wider font-medium text-cream/80 hover:text-amber-warm transition">Vị Trí & Liên Hệ</a>
+                    <a href="#booking" class="px-5 py-2.5 rounded-full bg-amber-warm text-wood-950 font-semibold text-sm hover:bg-amber-glow transition transform hover:-translate-y-0.5 shadow-lg shadow-amber-warm/10">
+                        Đặt Bàn Ngay
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-cream hover:text-amber-warm focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-wood-800 border-b border-wood-700 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-cream hover:bg-wood-700 hover:text-amber-warm">Về Chúng Tôi</a>
+            <a href="#schedule" class="block px-3 py-2 rounded-md text-base font-medium text-cream hover:bg-wood-700 hover:text-amber-warm">Lịch Diễn Music</a>
+            <a href="#menu" class="block px-3 py-2 rounded-md text-base font-medium text-cream hover:bg-wood-700 hover:text-amber-warm">Thực Đơn</a>
+            <a href="#location" class="block px-3 py-2 rounded-md text-base font-medium text-cream hover:bg-wood-700 hover:text-amber-warm">Vị Trí & Liên Hệ</a>
+            <a href="#booking" class="block text-center mt-4 px-5 py-3 rounded-full bg-amber-warm text-wood-950 font-semibold text-sm">Đặt Bàn Ngay</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Dark Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1920" alt="Acoustic Atmosphere" class="w-full h-full object-cover object-center filter brightness-40 scale-105 transform animate-pulse duration-10000">
+            <div class="absolute inset-0 bg-gradient-to-t from-wood-900 via-wood-900/60 to-wood-950/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 py-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-wood-800/80 border border-amber-warm/30 text-amber-warm text-xs sm:text-sm font-medium tracking-wide mb-6 backdrop-blur-sm">
+                <i class="fa-solid fa-music text-xs"></i> Lịch diễn Acoustic hàng tuần T6 - T7 - CN
+            </div>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-cream tracking-tight leading-tight mb-6">
+                Chốn Dừng Chân Cho <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-warm via-amber-glow to-amber-warm italic">Những Tâm Hồn Mơ Mộng</span>
+            </h1>
+            <p class="text-base sm:text-xl text-cream/80 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                Lắng nghe tiếng guitar mộc mạc, thưởng thức tách cà phê rang xay đậm đà trong không gian gỗ ấm cúng và thơm nồng hương vị ký ức.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="#schedule" class="w-full sm:w-auto px-8 py-4 rounded-full bg-amber-warm text-wood-950 font-bold text-base hover:bg-amber-glow transition transform hover:-translate-y-1 shadow-xl shadow-amber-warm/20 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-calendar-days"></i> Xem Lịch Đêm Nhạc
+                </a>
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-wood-800/80 border border-wood-600 text-cream font-semibold text-base hover:bg-wood-700 hover:border-amber-warm/50 transition backdrop-blur-sm flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-mug-hot"></i> Khám Phá Menu
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 text-center">
+            <a href="#about" class="text-cream/50 hover:text-amber-warm transition flex flex-col items-center gap-2 text-xs uppercase tracking-widest">
+                <span>Cuộn xuống</span>
+                <i class="fa-solid fa-chevron-down animate-bounce"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-wood-900 border-b border-wood-800 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Image Grid -->
+                <div class="relative grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img class="rounded-2xl object-cover w-full h-64 sm:h-80 shadow-2xl border border-wood-700/50" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=600" alt="Không gian quán">
+                        <div class="bg-wood-800/90 p-6 rounded-2xl border border-amber-warm/20 backdrop-blur-sm">
+                            <h4 class="font-serif text-3xl font-bold text-amber-warm mb-1">100%</h4>
+                            <p class="text-xs text-cream/70 uppercase tracking-wider">Cà phê Hạt Nguyên Chất</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="bg-wood-800/90 p-6 rounded-2xl border border-amber-warm/20 backdrop-blur-sm">
+                            <h4 class="font-serif text-3xl font-bold text-amber-warm mb-1">3 Buổi</h4>
+                            <p class="text-xs text-cream/70 uppercase tracking-wider">Nhạc Live Mỗi Tuần</p>
+                        </div>
+                        <img class="rounded-2xl object-cover w-full h-64 sm:h-80 shadow-2xl border border-wood-700/50" src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=600" alt="Đêm nhạc acoustic">
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <div class="inline-flex items-center gap-2 text-amber-warm text-sm font-semibold tracking-wider uppercase mb-3">
+                        <span class="w-8 h-[1px] bg-amber-warm"></span> Về Mộc Acoustic
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream mb-6 leading-tight">
+                        Nơi âm nhạc hòa cùng hương vị gỗ ấm
+                    </h2>
+                    <p class="text-cream/80 text-base leading-relaxed mb-6">
+                        Tọa lạc trong một góc nhỏ yên bình, <strong>Mộc Acoustic Coffee</strong> được dựng xây từ tình yêu với những chất liệu tự nhiên nhất. Từng bàn gỗ mộc mạc, ánh đèn vàng cam ấm áp cùng mảng tường mộc hoài niệm tạo nên một không gian thư thái tách biệt khỏi nhịp sống hối hả.
+                    </p>
+                    <p class="text-cream/70 text-base leading-relaxed mb-8">
+                        Mỗi buổi tối cuối tuần, Mộc trở thành điểm hẹn của những giai điệu mộc mạc không sử dụng thiết bị điện tử phức tạp. Chỉ có tiếng đàn Guitar, Cajon cùng những giọng ca mộc mạc chạm đến trái tim.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 border-t border-wood-700/50 pt-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-wood-800 flex items-center justify-center text-amber-warm border border-wood-700">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <span class="text-sm text-cream/90 font-medium">Wifi Tốc Độ Cao</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-wood-800 flex items-center justify-center text-amber-warm border border-wood-700">
+                                <i class="fa-solid fa-parking"></i>
+                            </div>
+                            <span class="text-sm text-cream/90 font-medium">Chỗ Để Xe Rộng Rãi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSIC SCHEDULE SECTION -->
+    <section id="schedule" class="py-24 bg-wood-950 wood-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-warm text-sm font-semibold tracking-widest uppercase mb-2 block">Giai Điệu Cuối Tuần</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream mb-4">Lịch Diễn Acoustic</h2>
+                <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full mb-6"></div>
+                <p class="text-cream/70 text-base">
+                    Các đêm nhạc bắt đầu từ <strong>20:00 - 22:00</strong> thứ 6, thứ 7 và Chủ Nhật hàng tuần. Hãy đặt bàn trước để chọn cho mình vị trí thưởng thức tốt nhất.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Friday Card -->
+                <div class="bg-wood-900 border border-wood-700/60 rounded-2xl overflow-hidden hover:border-amber-warm/50 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=600" alt="Thứ Sáu" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 left-4 bg-amber-warm text-wood-950 px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wider">
+                                Thứ Sáu • 20:00
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-amber-warm/80 text-xs font-semibold uppercase tracking-wider">Chủ đề tuần này</span>
+                            <h3 class="font-serif text-2xl font-bold text-cream mt-1 mb-3 group-hover:text-amber-warm transition">Đêm Trịnh & Bản Tình Ca</h3>
+                            <p class="text-cream/70 text-sm leading-relaxed mb-4">
+                                Thả hồn vào những giai điệu sâu lắng của cố nhạc sĩ Trịnh Công Sơn và các bản tình ca vượt thời gian qua tiếng hát Acoustic ngọt ngào.
+                            </p>
+                            <div class="flex items-center gap-3 text-xs text-cream/60 border-t border-wood-800 pt-4">
+                                <span><i class="fa-solid fa-user-group text-amber-warm mr-1"></i> Band: Mộc Band</span>
+                                <span>•</span>
+                                <span><i class="fa-solid fa-ticket text-amber-warm mr-1"></i> Phụ thu: 30k/người</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="#booking" class="block text-center w-full py-3 rounded-xl bg-wood-800 border border-wood-700 text-amber-warm font-semibold text-sm hover:bg-amber-warm hover:text-wood-950 transition duration-300">
+                            Đặt Bàn T6
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Saturday Card (Featured) -->
+                <div class="bg-wood-800 border-2 border-amber-warm/80 rounded-2xl overflow-hidden shadow-2xl relative flex flex-col justify-between transform md:-translate-y-2">
+                    <div class="absolute top-3 right-3 z-10 bg-amber-warm text-wood-950 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-md">
+                        Hot Night
+                    </div>
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=600" alt="Thứ Bảy" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-amber-warm text-wood-950 px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wider">
+                                Thứ Bảy • 20:00
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-amber-warm text-xs font-semibold uppercase tracking-wider">Chủ đề tuần này</span>
+                            <h3 class="font-serif text-2xl font-bold text-cream mt-1 mb-3">Pop Ballad & Thanh Xuân</h3>
+                            <p class="text-cream/80 text-sm leading-relaxed mb-4">
+                                Những bản Pop Hit V-Pop hiện đại được làm mới theo phong cách Acoustic mộc mạc, nhẹ nhàng đưa bạn về lại ký ức thanh xuân.
+                            </p>
+                            <div class="flex items-center gap-3 text-xs text-cream/60 border-t border-wood-700 pt-4">
+                                <span><i class="fa-solid fa-user-group text-amber-warm mr-1"></i> Ca sĩ khách mời</span>
+                                <span>•</span>
+                                <span><i class="fa-solid fa-ticket text-amber-warm mr-1"></i> Phụ thu: 45k/người</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="#booking" class="block text-center w-full py-3 rounded-xl bg-amber-warm text-wood-950 font-bold text-sm hover:bg-amber-glow transition duration-300 shadow-lg shadow-amber-warm/20">
+                            Đặt Bàn T7 (Nên Đặt Sớm)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sunday Card -->
+                <div class="bg-wood-900 border border-wood-700/60 rounded-2xl overflow-hidden hover:border-amber-warm/50 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?q=80&w=600" alt="Chủ Nhật" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 left-4 bg-amber-warm text-wood-950 px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wider">
+                                Chủ Nhật • 20:00
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-amber-warm/80 text-xs font-semibold uppercase tracking-wider">Chủ đề tuần này</span>
+                            <h3 class="font-serif text-2xl font-bold text-cream mt-1 mb-3 group-hover:text-amber-warm transition">Indie Chill & Open Mic</h3>
+                            <p class="text-cream/70 text-sm leading-relaxed mb-4">
+                                Không gian tự do cho dòng nhạc Indie phóng khoáng. Nửa sau chương trình dành riêng thời gian cho bạn bước lên sân khấu thể hiện.
+                            </p>
+                            <div class="flex items-center gap-3 text-xs text-cream/60 border-t border-wood-800 pt-4">
+                                <span><i class="fa-solid fa-microphone text-amber-warm mr-1"></i> Giao lưu hát</span>
+                                <span>•</span>
+                                <span><i class="fa-solid fa-ticket text-amber-warm mr-1"></i> Phụ thu: 30k/người</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="#booking" class="block text-center w-full py-3 rounded-xl bg-wood-800 border border-wood-700 text-amber-warm font-semibold text-sm hover:bg-amber-warm hover:text-wood-950 transition duration-300">
+                            Đặt Bàn CN
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRINK MENU SECTION -->
+    <section id="menu" class="py-24 bg-wood-900 border-t border-wood-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-warm text-sm font-semibold tracking-widest uppercase mb-2 block">Thương Vị Ấm Nồng</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream mb-4">Thực Đơn Đồ Uống</h2>
+                <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full mb-6"></div>
+                <p class="text-cream/70 text-base">Từ những giọt cà phê đậm đà truyền thống đến các loại trà hoa quả thanh mát, mỗi thức uống tại Mộc đều được chăm chút tỉ mỉ.</p>
+            </div>
+
+            <!-- Category Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+                <!-- Column 1: Cà Phê -->
+                <div class="bg-wood-800/40 p-8 rounded-2xl border border-wood-700/50">
+                    <div class="flex items-center gap-3 mb-8 border-b border-wood-700 pb-4">
+                        <i class="fa-solid fa-mug-hot text-2xl text-amber-warm"></i>
+                        <h3 class="font-serif text-2xl font-bold text-cream">Cà Phê Mộc Nồng</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Item 1 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">Cà Phê Trứng Hà Nội</h4>
+                                    <span class="bg-amber-warm/20 text-amber-warm text-[10px] px-2 py-0.5 rounded font-bold uppercase">Best Seller</span>
+                                </div>
+                                <p class="text-cream/60 text-xs mt-1">Cà phê Robusta đậm đà hòa quyện cùng lớp kem trứng đánh bông mịn ngậy.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">45.000đ</span>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">Cà Phê Muối Xứ Huế</h4>
+                                <p class="text-cream/60 text-xs mt-1">Vị đắng dịu của cà phê phin kết hợp lớp màng kem muối biển mặn béo độc đáo.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">42.000đ</span>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">BacXiu Cốt Dừa</h4>
+                                <p class="text-cream/60 text-xs mt-1">Sự kết hợp ngọt ngào giữa sữa đặc, cốt dừa thơm béo và cà phê Robusta.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">45.000đ</span>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">Cold Brew Cam Sả</h4>
+                                <p class="text-cream/60 text-xs mt-1">Cà phê ủ lạnh 16h tươi mát thanh nhẹ hương cam tươi và sả thơm.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">50.000đ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Trà & Thức Uống Ấm -->
+                <div class="bg-wood-800/40 p-8 rounded-2xl border border-wood-700/50">
+                    <div class="flex items-center gap-3 mb-8 border-b border-wood-700 pb-4">
+                        <i class="fa-solid fa-leaf text-2xl text-amber-warm"></i>
+                        <h3 class="font-serif text-2xl font-bold text-cream">Trà Hoa & Thức Uống Ấm</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Item 1 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">Trà Đào Cam Sả Mật Ông</h4>
+                                    <span class="bg-amber-warm/20 text-amber-warm text-[10px] px-2 py-0.5 rounded font-bold uppercase">Must Try</span>
+                                </div>
+                                <p class="text-cream/60 text-xs mt-1">Trà đen đậm vị kết hợp đào giòn, cam tươi và chút sả ấm nồng.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">45.000đ</span>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">Trà Cúc Táo Đỏ Mật Ông (Nóng)</h4>
+                                <p class="text-cream/60 text-xs mt-1">Trà hoa cúc dịu thanh, bổ dưỡng với táo đỏ và kỷ tử ủ ấm thích hợp đêm nhạc.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">48.000đ</span>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">Matcha Latte Hạnh Nhân</h4>
+                                <p class="text-cream/60 text-xs mt-1">Bột Matcha Uji Nhật Bản pha cùng sữa hạnh nhân thơm ngậy.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">52.000đ</span>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="flex justify-between items-start group">
+                            <div class="pr-4">
+                                <h4 class="font-serif text-lg font-semibold text-cream group-hover:text-amber-warm transition">Ca Cao Nóng Marshmallow</h4>
+                                <p class="text-cream/60 text-xs mt-1">Ca cao Nguyên chất đắng nhẹ kết hợp kẹo kẹo bống gòn tan chảy.</p>
+                            </div>
+                            <span class="font-serif font-bold text-amber-warm text-lg">45.000đ</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Note -->
+            <div class="mt-8 text-center text-xs text-cream/50 italic">
+                * Giá menu đã bao gồm thuế VAT. Đêm nhạc Acoustic áp dụng phụ thu nhẹ tùy theo band nhạc biểu diễn.
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING & LOCATION SECTION -->
+    <section id="location" class="py-24 bg-wood-950 wood-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Left Column: Form Đặt Bàn -->
+                <div id="booking" class="lg:col-span-5 bg-wood-900 border border-wood-700/60 p-8 rounded-2xl shadow-xl">
+                    <span class="text-amber-warm text-xs font-semibold tracking-widest uppercase mb-1 block">Giữ Chỗ Đêm Nhạc</span>
+                    <h3 class="font-serif text-3xl font-bold text-cream mb-6">Đặt Bàn Trước</h3>
+
+                    <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Mộc Coffee đã nhận thông tin và sẽ gọi xác nhận trong 15 phút.');" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cream/70 font-medium mb-1.5">Họ & Tên</label>
+                            <input type="text" required placeholder="Nguyễn Văn A" class="w-full bg-wood-800 border border-wood-700 rounded-xl px-4 py-3 text-cream placeholder-cream/30 focus:outline-none focus:border-amber-warm transition text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-cream/70 font-medium mb-1.5">Số Điện Thoại</label>
+                                <input type="tel" required placeholder="0901 234 567" class="w-full bg-wood-800 border border-wood-700 rounded-xl px-4 py-3 text-cream placeholder-cream/30 focus:outline-none focus:border-amber-warm transition text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-cream/70 font-medium mb-1.5">Số Khách</label>
+                                <select class="w-full bg-wood-800 border border-wood-700 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-amber-warm transition text-sm">
+                                    <option value="1">1 người</option>
+                                    <option value="2" selected>2 người</option>
+                                    <option value="3-4">3 - 4 người</option>
+                                    <option value="5+">Nhóm trên 5 người</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-cream/70 font-medium mb-1.5">Chọn Ngày</label>
+                                <input type="date" required class="w-full bg-wood-800 border border-wood-700 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-amber-warm transition text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-cream/70 font-medium mb-1.5">Thời Gian</label>
+                                <select class="w-full bg-wood-800 border border-wood-700 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-amber-warm transition text-sm">
+                                    <option>19:30 (Chọn vị trí đẹp)</option>
+                                    <option>20:00 (Bắt đầu nhạc)</option>
+                                    <option>Khác (Giờ thường)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cream/70 font-medium mb-1.5">Ghi Chú Đặt Bàn</label>
+                            <textarea rows="3" placeholder="Ví dụ: Ghế gần sân khấu, góc riêng tư..." class="w-full bg-wood-800 border border-wood-700 rounded-xl px-4 py-3 text-cream placeholder-cream/30 focus:outline-none focus:border-amber-warm transition text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-amber-warm text-wood-950 font-bold text-base hover:bg-amber-glow transition transform hover:-translate-y-0.5 shadow-lg shadow-amber-warm/20 mt-2">
+                            Xác Nhận Đặt Bàn
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Info & Google Map -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="text-amber-warm text-xs font-semibold tracking-widest uppercase mb-1 block">Tìm Đến Mộc</span>
+                        <h3 class="font-serif text-3xl font-bold text-cream mb-6">Thông Tin & Bản Đồ Đường Đi</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-wood-800 flex items-center justify-center text-amber-warm border border-wood-700 shrink-0">
+                                    <i class="fa-solid fa-location-dot text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-cream text-base mb-1">Địa Chỉ Quán</h4>
+                                    <p class="text-cream/70 text-sm leading-relaxed">
+                                        Số 12 Ngõ Tràng Thi, Hoàn Kiếm, Hà Nội <br>
+                                        <span class="text-xs text-amber-warm/80">(Có hẻm rộng cho xe máy & ô tô gửi gần đó)</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-wood-800 flex items-center justify-center text-amber-warm border border-wood-700 shrink-0">
+                                    <i class="fa-solid fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-cream text-base mb-1">Giờ Mở Cửa</h4>
+                                    <p class="text-cream/70 text-sm leading-relaxed">
+                                        Thứ 2 - Chủ Nhật: 07:30 - 22:30 <br>
+                                        <span class="text-xs text-amber-warm/80">Live Music: 20:00 - 22:00 (T6, T7, CN)</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-wood-800 flex items-center justify-center text-amber-warm border border-wood-700 shrink-0">
+                                    <i class="fa-solid fa-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-cream text-base mb-1">Hotline / Zalo</h4>
+                                    <p class="text-cream/70 text-sm leading-relaxed">
+                                        0988 123 456 - 024 3999 8888 <br>
+                                        <span class="text-xs text-cream/50">Hỗ trợ đặt bàn nhóm 24/7</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-wood-800 flex items-center justify-center text-amber-warm border border-wood-700 shrink-0">
+                                    <i class="fa-solid fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-cream text-base mb-1">Email Liên Hệ</h4>
+                                    <p class="text-cream/70 text-sm leading-relaxed">
+                                        contact@mocacoustic.vn <br>
+                                        <span class="text-xs text-cream/50">Đăng ký biểu diễn: band@mocacoustic.vn</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div class="rounded-2xl overflow-hidden border border-wood-700 shadow-2xl h-[320px] relative">
+                        <!-- Embedded Google Map -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.096814184976!2d105.84755331533221!3d21.028811893152648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab953357c995%3A0x6b8964d84a7e6b0!2zVHLDoG5nIFRoaSwgSG_DoG4gS2nDqm0sIEjDoCBO4buZaSwgVmlldG5hbQ!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: grayscale(0.6) contrast(1.2) opacity(0.85);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-wood-950 border-t border-wood-800 text-cream/60 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <!-- Logo & Slogan -->
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-amber-warm flex items-center justify-center text-wood-950">
+                        <i class="fa-solid fa-guitar text-sm"></i>
+                    </div>
+                    <span class="font-serif text-xl font-bold text-cream">MỘC ACOUSTIC COFFEE</span>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex space-x-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-wood-900 border border-wood-700 flex items-center justify-center text-cream hover:text-amber-warm hover:border-amber-warm transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-wood-900 border border-wood-700 flex items-center justify-center text-cream hover:text-amber-warm hover:border-amber-warm transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-wood-900 border border-wood-700 flex items-center justify-center text-cream hover:text-amber-warm hover:border-amber-warm transition">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-wood-900 border border-wood-700 flex items-center justify-center text-cream hover:text-amber-warm hover:border-amber-warm transition">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+
+                <!-- Copyright -->
+                <div class="text-xs text-center md:text-right">
+                    <p>&copy; 2026 Mộc Acoustic Coffee. Tất cả quyền được bảo lưu.</p>
+                    <p class="mt-1 text-cream/40">Thiết kế bởi không gian ấm cúng & giai điệu guitar.</p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla JS for Mobile Menu Toggle -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
