@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA CLINIC & SPA - Viện Trị Mụn & Chăm Sóc Da Chuẩn Y Khoa</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        gold: {
+                            400: '#e5c158',
+                            500: '#d4af37',
+                            600: '#b89628',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(13, 148, 136, 0.08)',
+                        'card': '0 4px 25px 0 rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-mint {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e6f4f1 100%);
+        }
+        .bg-mint-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-700 antialiased selection:bg-mint-500 selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-mint-800 via-mint-700 to-mint-800 text-white text-xs md:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        <span class="inline-flex items-center gap-2">
+            <span class="animate-pulse bg-gold-400 text-mint-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">Hot Deal</span>
+            Ưu đãi tháng này: Suất soi da & Đánh giá phác đồ trị mụn 0đ cùng Bác Sĩ Chuyên Khoa!
+        </span>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 glass-header border-b border-mint-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-mint-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-mint-500/20">
+                    <i class="fa-solid font-serif">A</i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight text-mint-900 leading-tight">AURA CLINIC</span>
+                    <span class="text-[10px] tracking-widest text-mint-600 uppercase font-semibold">Medical Skincare</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#about" class="hover:text-mint-600 transition-colors">Về Aura</a>
+                <a href="#services" class="hover:text-mint-600 transition-colors">Dịch Vụ Y Khoa</a>
+                <a href="#process" class="hover:text-mint-600 transition-colors">Lộ Trình Trị Mụn</a>
+                <a href="#reviews" class="hover:text-mint-600 transition-colors">Khách Hàng Nói Gì</a>
+            </nav>
+
+            <!-- Header Action CTA -->
+            <div class="hidden sm:flex items-center space-x-4">
+                <a href="tel:19001234" class="text-mint-700 font-bold text-sm flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-mint-50 transition-all">
+                    <i class="fa-solid fa-phone-volume text-mint-600"></i> 1900 1234
+                </a>
+                <a href="#booking" class="bg-mint-600 hover:bg-mint-700 text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-mint-600/30 hover:shadow-mint-600/50 transition-all duration-300 transform hover:-translate-y-0.5">
+                    Đặt Lịch Ngay
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-mint-600 focus:outline-none p-2" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-mint-100 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-base font-medium text-slate-700 hover:text-mint-600">Về Aura</a>
+            <a href="#services" class="block py-2 text-base font-medium text-slate-700 hover:text-mint-600">Dịch Vụ Y Khoa</a>
+            <a href="#process" class="block py-2 text-base font-medium text-slate-700 hover:text-mint-600">Lộ Trình Trị Mụn</a>
+            <a href="#reviews" class="block py-2 text-base font-medium text-slate-700 hover:text-mint-600">Khách Hàng Nói Gì</a>
+            <div class="pt-4 border-t border-slate-100 flex flex-col gap-3">
+                <a href="#booking" class="w-full text-center bg-mint-600 text-white font-semibold py-3 rounded-xl shadow-md">
+                    Nhận Ưu Đãi Trải Nghiệm
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-gradient-mint pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <!-- Decorative Background Blobs -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-mint-200/40 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute -bottom-10 right-0 w-96 h-96 bg-mint-300/30 rounded-full blur-2xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-mint-200 text-mint-700 font-semibold text-xs md:text-sm shadow-sm backdrop-blur-sm">
+                        <i class="fa-solid fa-shield-halved text-mint-600"></i> Standardized Medical Dermatology
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                        Trị Mụn Y Khoa <br class="hidden sm:block"/>
+                        <span class="text-gradient">Sạch Gốc Mụn - Da Mịn Màng</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Giải pháp điều trị mụn cá nhân hóa do 100% Bác sĩ Chuyên khoa Da liễu trực tiếp thăm khám. Cam kết hết mụn, mờ thâm, an toàn vô trùng tuyệt đối.
+                    </p>
+
+                    <!-- Key highlights bullets -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0 text-left pt-2">
+                        <div class="flex items-center gap-2.5 text-slate-700 text-xs sm:text-sm font-medium">
+                            <div class="w-5 h-5 rounded-full bg-mint-100 text-mint-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            Phác đồ y khoa cá nhân
+                        </div>
+                        <div class="flex items-center gap-2.5 text-slate-700 text-xs sm:text-sm font-medium">
+                            <div class="w-5 h-5 rounded-full bg-mint-100 text-mint-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            Dụng cụ vô khuẩn 100%
+                        </div>
+                        <div class="flex items-center gap-2.5 text-slate-700 text-xs sm:text-sm font-medium">
+                            <div class="w-5 h-5 rounded-full bg-mint-100 text-mint-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            Không sẹo rỗ, mờ thâm
+                        </div>
+                        <div class="flex items-center gap-2.5 text-slate-700 text-xs sm:text-sm font-medium">
+                            <div class="w-5 h-5 rounded-full bg-mint-100 text-mint-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            Theo sát 1:1 cùng Bác sĩ
+                        </div>
+                    </div>
+
+                    <!-- Call To Actions -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#booking" class="w-full sm:w-auto bg-mint-600 hover:bg-mint-700 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg shadow-mint-600/30 hover:shadow-mint-600/50 transition-all duration-300 text-center flex items-center justify-center gap-3 group">
+                            <span>ĐẶT LỊCH TRẢI NGHIỆM 199K</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#process" class="w-full sm:w-auto bg-white/80 hover:bg-white text-slate-700 font-semibold text-base px-6 py-4 rounded-xl border border-slate-200 transition-all text-center">
+                            Xem Lộ Trình Độc Quyền
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats Footprint -->
+                    <div class="pt-6 border-t border-mint-200/60 flex items-center justify-center lg:justify-start gap-8">
+                        <div>
+                            <p class="text-2xl font-bold text-mint-900">15.000+</p>
+                            <p class="text-xs text-slate-500 font-medium">Ca điều trị thành công</p>
+                        </div>
+                        <div class="w-px h-8 bg-mint-200"></div>
+                        <div>
+                            <p class="text-2xl font-bold text-mint-900">98%</p>
+                            <p class="text-xs text-slate-500 font-medium">Khách hàng hài lòng</p>
+                        </div>
+                        <div class="w-px h-8 bg-mint-200"></div>
+                        <div>
+                            <p class="text-2xl font-bold text-mint-900">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Bác sĩ chuyên khoa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Floating Card Media -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Image frame -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Liệu trình trị mụn chuẩn y khoa" 
+                                 class="w-full h-[450px] object-cover object-center transform hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Soft Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-mint-900/40 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Floating Card Badge 1 -->
+                        <div class="absolute -top-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-mint-50 hidden sm:flex items-center gap-3.5 animate-bounce-slow">
+                            <div class="w-12 h-12 rounded-xl bg-mint-100 text-mint-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Châm ngôn</p>
+                                <p class="text-sm font-bold text-slate-800">Chuẩn Y Khoa - An Toàn</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card Badge 2 -->
+                        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-mint-50 flex items-center gap-3">
+                            <div class="flex -space-x-2">
+                                <img class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar">
+                                <img class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Avatar">
+                                <img class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Avatar">
+                            </div>
+                            <div>
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-xs font-bold text-slate-800 mt-0.5">4.9/5 (2,500+ đánh giá)</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US / MEDICAL DIFFERENCE -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-mint-600 tracking-widest uppercase mb-2">Giá Trị Cốt Lõi</h2>
+                <p class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Tại Sao Chọn Điều Trị Mụn Tại Aura Clinic?</p>
+                <div class="w-16 h-1 bg-mint-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-mint-50/50 border border-mint-100 hover:border-mint-300 transition-all duration-300 hover:shadow-soft group">
+                    <div class="w-14 h-14 rounded-2xl bg-white text-mint-600 flex items-center justify-center text-2xl shadow-md mb-6 group-hover:bg-mint-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">100% Thăm Khám Với Bác Sĩ</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Không phụ thuộc tư vấn viên. Bác sĩ Da liễu trực tiếp soi da 3D, chẩn đoán nguyên nhân mụn tận gốc và kê phác đồ cá nhân hóa.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-mint-50/50 border border-mint-100 hover:border-mint-300 transition-all duration-300 hover:shadow-soft group">
+                    <div class="w-14 h-14 rounded-2xl bg-white text-mint-600 flex items-center justify-center text-2xl shadow-md mb-6 group-hover:bg-mint-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-pump-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Quy Trình Vô Trùng Y Khoa</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Bộ dụng cụ lấy nhân mụn riêng biệt 100% cho từng khách hàng, được tiệt trùng qua nồi hấp chuẩn bệnh viện, loại bỏ hoàn toàn nguy cơ lây nhiễm chéo.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-mint-50/50 border border-mint-100 hover:border-mint-300 transition-all duration-300 hover:shadow-soft group">
+                    <div class="w-14 h-14 rounded-2xl bg-white text-mint-600 flex items-center justify-center text-2xl shadow-md mb-6 group-hover:bg-mint-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Công Nghệ Cao Hiện Đại</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Kế thừa công nghệ chiếu ánh sáng sinh học Bio-Light, Cold Plasma và IPL giúp triệt tiêu vi khuẩn mụn P.acnes, kháng viêm và phục hồi da siêu tốc.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES HIGHLIGHT -->
+    <section id="services" class="py-20 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold text-mint-600 tracking-widest uppercase mb-2">Dịch Vụ Nổi Bật</h2>
+                    <p class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Giải Pháp Cho Mọi Tình Trạng Da</p>
+                </div>
+                <p class="text-slate-500 text-sm mt-4 md:mt-0 max-w-md">
+                    Ứng dụng dược mỹ phẩm chính hãng FDA Hoa Kỳ kết hợp cùng thiết bị y tế tiên tiến.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Item 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Trị Mụn Y Khoa" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-mint-600 text-white text-xs font-bold px-3 py-1 rounded-full">Khuyên Dùng</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Trị Mụn Chuẩn Y Khoa</h3>
+                            <p class="text-slate-600 text-sm mb-4">Lấy nhân mụn sạch tận gốc, chiếu tia sinh học diệt khuẩn, lấy lại nền da khỏe mạnh không để lại thâm sẹo.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 line-through">500.000đ</span>
+                                <p class="text-lg font-bold text-mint-700">199.000đ <span class="text-xs font-normal text-slate-500">/buổi đầu</span></p>
+                            </div>
+                            <a href="#booking" class="text-mint-600 hover:text-mint-800 font-bold text-sm flex items-center gap-1">
+                                Đặt lịch <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Item 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512290900673-7002fffe935a?auto=format&fit=crop&w=600&q=80" alt="Phục Hồi Da Vi Điểm" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Phục Hồi Da Y Khoa & Mờ Thâm</h3>
+                            <p class="text-slate-600 text-sm mb-4">Đi dưỡng chất B5, HA đa tầng kết hợp điện di lạnh giúp tái tạo màng bảo vệ da, làm dịu da nhạy cảm cực nhanh.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 line-through">750.000đ</span>
+                                <p class="text-lg font-bold text-mint-700">399.000đ <span class="text-xs font-normal text-slate-500">/buổi</span></p>
+                            </div>
+                            <a href="#booking" class="text-mint-600 hover:text-mint-800 font-bold text-sm flex items-center gap-1">
+                                Đặt lịch <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Item 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Peel Da Trị Thâm Mụn" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Peel Da Sinh Học Trị Thâm</h3>
+                            <p class="text-slate-600 text-sm mb-4">Tẩy tế bào chết hóa học bằng AHA/BHA tinh khiết giúp sừng hóa cổ nang lông, mờ vết thâm mụn chỉ sau 7 ngày.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 line-through">900.000đ</span>
+                                <p class="text-lg font-bold text-mint-700">499.000đ <span class="text-xs font-normal text-slate-500">/buổi</span></p>
+                            </div>
+                            <a href="#booking" class="text-mint-600 hover:text-mint-800 font-bold text-sm flex items-center gap-1">
+                                Đặt lịch <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TREATMENT ROADMAP (LỘ TRÌNH 5 BƯỚC) -->
+    <section id="process" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-mint-600 tracking-widest uppercase mb-2">Chuẩn Quy Trình Y Khoa</h2>
+                <p class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Lộ Trình Trị Mụn 5 Bước Cá Nhân Hóa</p>
+                <p class="text-slate-600 mt-3 text-sm">Minh bạch - An toàn - Hiệu quả rõ rệt sau từng buổi</p>
+            </div>
+
+            <!-- Steps Horizontal Visual Container -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+                
+                <!-- Line Connector Desktop -->
+                <div class="hidden md:block absolute top-1/4 left-0 right-0 h-0.5 bg-mint-100 -z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="bg-mint-card border border-mint-100 rounded-2xl p-6 relative z-10 flex flex-col items-center text-center group hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-mint-600 text-white font-bold text-lg flex items-center justify-center shadow-lg shadow-mint-600/30 mb-4 ring-8 ring-mint-50">
+                        1
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base mb-2">Soi Da 3D & Khám</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed">Bác sĩ soi da vi điểm, phân tích độ ẩn của nhân mụn và xác định loại da.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-mint-card border border-mint-100 rounded-2xl p-6 relative z-10 flex flex-col items-center text-center group hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-mint-600 text-white font-bold text-lg flex items-center justify-center shadow-lg shadow-mint-600/30 mb-4 ring-8 ring-mint-50">
+                        2
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base mb-2">Làm Sạch Y Khoa</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed">Tẩy trang, rửa mặt bằng dược mỹ phẩm dịu nhẹ, xông hơi giãn nở lỗ chân lông.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-mint-card border border-mint-100 rounded-2xl p-6 relative z-10 flex flex-col items-center text-center group hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-mint-600 text-white font-bold text-lg flex items-center justify-center shadow-lg shadow-mint-600/30 mb-4 ring-8 ring-mint-50">
+                        3
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base mb-2">Lấy Nhân Mụn Y Khoa</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed">Kỹ thuật viên tay nghề cao xử lý nhân mụn 100% vô khuẩn bằng dụng cụ riêng.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-mint-card border border-mint-100 rounded-2xl p-6 relative z-10 flex flex-col items-center text-center group hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-mint-600 text-white font-bold text-lg flex items-center justify-center shadow-lg shadow-mint-600/30 mb-4 ring-8 ring-mint-50">
+                        4
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base mb-2">Chiếu Sinh Học Bio-Light</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed">Tia xanh diệt khuẩn P.acnes, tia đỏ gom cồi mụn và giảm sưng đỏ tức thì.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-mint-card border border-mint-100 rounded-2xl p-6 relative z-10 flex flex-col items-center text-center group hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-mint-600 text-white font-bold text-lg flex items-center justify-center shadow-lg shadow-mint-600/30 mb-4 ring-8 ring-mint-50">
+                        5
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base mb-2">Dưỡng Phục Hồi & Dặn Dò</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed">Đi serum làm dịu da và Bác sĩ hướng dẫn skincare tại nhà cá nhân hóa.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE / AFTER & REVIEWS -->
+    <section id="reviews" class="py-20 bg-gradient-mint">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-mint-600 tracking-widest uppercase mb-2">Cảm Nhận Thực Tế</h2>
+                <p class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Khách Hàng Nói Gì Sau Khi Điều Trị?</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-card border border-mint-100/50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic mb-6">
+                            "Mình bị mụn nội tiết dai dẳng suốt 2 năm, thử đủ nơi không bớt. Đến Aura được Bác sĩ soi da và lên phác đồ 6 buổi. Giờ da mình láng mịn hoàn toàn, không còn nhân mụn ẩn luôn!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Khách hàng" class="w-11 h-11 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Thanh Thảo</h4>
+                            <p class="text-xs text-slate-400">22 tuổi, Sinh viên (TP.HCM)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-card border border-mint-100/50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic mb-6">
+                            "Thích nhất ở Aura là lấy nhân mụn rất êm, không hề đau rát hay bị sưng đỏ nguyên mặt như mấy chỗ khác. Dụng cụ tháo seal ngay trước mặt nên cực kỳ yên tâm về vệ sinh."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80" alt="Khách hàng" class="w-11 h-11 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Quang Minh</h4>
+                            <p class="text-xs text-slate-400">27 tuổi, NV Văn Phòng</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-card border border-mint-100/50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic mb-6">
+                            "Tông màu xanh ngọc của Spa dịu mắt, thơm mùi thảo mộc relax vô cùng. Bác sĩ tư vấn rất thành thật, không ép mua combo hay chèo kéo mỹ phẩm đắt tiền."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Khách hàng" class="w-11 h-11 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Phương Anh</h4>
+                            <p class="text-xs text-slate-400">25 tuổi, Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER & BOOKING SECTION -->
+    <section id="booking" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-mint-900 via-mint-800 to-mint-900 rounded-3xl text-white p-8 md:p-14 shadow-2xl relative overflow-hidden">
+                
+                <!-- Decorative Circle Glow -->
+                <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-mint-500/20 rounded-full blur-3xl"></div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+                    
+                    <!-- Form Left Info -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="inline-block bg-gold-500 text-mint-900 font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                            Đăng Ký Hôm Nay - Nhận Ngay Voucher
+                        </span>
+                        
+                        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">
+                            Nhận Ưu Đãi Trải Nghiệm <br/>
+                            <span class="text-mint-300">Trị Mụn Y Khoa Chỉ 199.000đ</span>
+                        </h2>
+
+                        <p class="text-mint-100 text-sm leading-relaxed">
+                            Giá gốc <span class="line-through text-mint-300">650.000đ</span>. Bao gồm trọn gói 12 bước chăm sóc da chuẩn y khoa + 1 buổi Soi da vi điểm cùng Bác Sĩ Da Liễu.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-center gap-3 text-sm text-mint-100">
+                                <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                <span>Miễn phí 100% chi phí khám & tư vấn cùng Bác sĩ</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-mint-100">
+                                <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                <span>Tặng kèm suất chiếu Bio-Light diệt khuẩn sưng viêm</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-mint-100">
+                                <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                <span>Cam kết không phát sinh chi phí ẩn trong buổi trải nghiệm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form Box -->
+                    <div class="lg:col-span-6">
+                        <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Aura Clinic sẽ liên hệ xác nhận lịch hẹn trong 5 phút.');" class="bg-white rounded-2xl p-6 sm:p-8 text-slate-800 shadow-xl space-y-4">
+                            <h3 class="text-xl font-bold text-center text-mint-900 mb-2">ĐẶT LỊCH HẸN GIỮ ƯU ĐÃI</h3>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Họ và Tên *</label>
+                                <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-mint-500 text-sm bg-slate-50">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Số Điện Thoại *</label>
+                                <input type="tel" required placeholder="0901 234 567" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-mint-500 text-sm bg-slate-50">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tình Trạng Da Hiện Tại</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-mint-500 text-sm bg-slate-50 text-slate-700">
+                                    <option value="mun-viem">Mụn viêm, mụn mủ, mưng mủ</option>
+                                    <option value="mun-an">Mụn ẩn, mụn đầu đen</option>
+                                    <option value="tham-seo">Thâm mụn & Da sần sùi</option>
+                                    <option value="khac">Tư vấn tình trạng khác</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Ngày & Giờ Muốn Đến</label>
+                                <input type="datetime-local" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-mint-500 text-sm bg-slate-50 text-slate-600">
+                            </div>
+
+                            <button type="submit" class="w-full bg-mint-600 hover:bg-mint-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-mint-600/40 transition-all duration-300 transform hover:-translate-y-0.5 text-base uppercase tracking-wider mt-2">
+                                Gửi Đăng Ký Trải Nghiệm
+                            </button>
+
+                            <p class="text-[11px] text-center text-slate-400 mt-2">
+                                * Thông tin của bạn được bảo mật tuyệt đối. Nhân viên sẽ liên hệ lại để xác nhận lịch.
+                            </p>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-mint-600 flex items-center justify-center text-white font-bold text-lg">
+                            <i class="fa-solid font-serif">A</i>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight text-white">AURA CLINIC</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Viện Chăm Sóc Da & Trị Mụn Chuẩn Y Khoa. Tiên phong ứng dụng công nghệ hiện đại mang lại vẻ đẹp tự nhiên, an toàn cho làn da Việt.
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-mint-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-mint-600 hover:text-white transition-colors"><i class="fa-brands fa-tiktok text-xs"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-mint-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xs"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Liên Kết Nhanh</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-400">
+                        <li><a href="#about" class="hover:text-mint-400 transition-colors">Về Viện Thẩm Mỹ Aura</a></li>
+                        <li><a href="#services" class="hover:text-mint-400 transition-colors">Dịch Vụ Điều Trị</a></li>
+                        <li><a href="#process" class="hover:text-mint-400 transition-colors">Quy Trình 5 Bước Y Khoa</a></li>
+                        <li><a href="#reviews" class="hover:text-mint-400 transition-colors">Đánh Giá Từ Khách Hàng</a></li>
+                        <li><a href="#booking" class="hover:text-mint-400 transition-colors">Nhận Ưu Đãi Trải Nghiệm</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Working Hours -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Giờ Làm Việc</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-400">
+                        <li class="flex justify-between">
+                            <span>Thứ 2 - Thứ 6:</span>
+                            <span class="text-slate-200 font-medium">8:30 - 20:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Thứ 7 - Chủ Nhật:</span>
+                            <span class="text-slate-200 font-medium">8:00 - 20:30</span>
+                        </li>
+                        <li class="pt-2 text-mint-400 font-medium">
+                            * Vui lòng đặt lịch trước để được hỗ trợ tốt nhất.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Thông Tin Liên Hệ</h4>
+                    <ul class="space-y-3 text-xs text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-mint-500 mt-0.5"></i>
+                            <span>123 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-mint-500"></i>
+                            <span>Hotline: 1900 1234 - 090 123 4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-mint-500"></i>
+                            <span>contact@auraclinic.vn</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2024 Aura Clinic & Spa. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <a href="#" class="hover:underline">Bảo mật thông tin</a>
+                    <a href="#" class="hover:underline">Điều khoản dịch vụ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE CTA BUTTON BAR -->
+    <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 flex items-center gap-2">
+        <a href="tel:19001234" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-center font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2">
+            <i class="fa-solid fa-phone text-mint-600"></i> Gọi Hotline
+        </a>
+        <a href="#booking" class="flex-1 bg-mint-600 hover:bg-mint-700 text-white text-center font-bold py-3 rounded-xl text-xs shadow-lg shadow-mint-600/30">
+            Ưu Đãi 199K
+        </a>
+    </div>
+
+    <!-- SIMPLE JAVASCRIPT FOR MOBILE MENU TOGGLE -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
