@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Amour Flower - Tiệm Hoa Tươi Cao Cấp | Giao Hỏa Tốc 2H</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            900: '#881337',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-rose-900 via-rose-700 to-rose-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 shadow-inner">
+        <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>⚡ Cam kết giao hoa tận tay trong <strong>2 Giờ</strong> - Miễn phí thiệp chúc mừng cao cấp</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-rose-100/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-stone-700 hover:text-rose-600 p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg shadow-rose-200">
+                        <i class="fa-solid fa-spa text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 block leading-none">L'Amour</span>
+                        <span class="text-[10px] tracking-widest uppercase text-rose-600 font-semibold">Premium Floral</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                    <a href="#catalogue" class="text-rose-600 font-semibold transition">Trang Chủ</a>
+                    <a href="#catalogue" onclick="setOccasionFilter('sinh-nhat')" class="text-stone-600 hover:text-rose-600 transition">Hoa Sinh Nhật</a>
+                    <a href="#catalogue" onclick="setOccasionFilter('khai-truong')" class="text-stone-600 hover:text-rose-600 transition">Hoa Khai Trương</a>
+                    <a href="#catalogue" onclick="setOccasionFilter('tot-nghiep')" class="text-stone-600 hover:text-rose-600 transition">Hoa Tốt Nghiệp</a>
+                    <a href="#why-us" class="text-stone-600 hover:text-rose-600 transition">Về Chúng Tôi</a>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Express Call CTA -->
+                    <a href="tel:19001234" class="hidden sm:flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-200 px-3.5 py-2 rounded-full text-xs font-bold hover:bg-rose-100 transition">
+                        <i class="fa-solid fa-phone-volume text-rose-600 animate-bounce"></i>
+                        <span>Hotline: 1900 1234</span>
+                    </a>
+
+                    <!-- Express Order CTA Button -->
+                    <a href="#catalogue" class="bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-700 hover:to-rose-600 text-white px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-md shadow-rose-200 hover:shadow-lg transition flex items-center gap-2 transform active:scale-95">
+                        <i class="fa-solid fa-bolt text-amber-300"></i>
+                        <span>Đặt Hỏa Tốc 2H</span>
+                    </a>
+
+                    <!-- Cart Icon -->
+                    <button class="relative p-2 text-stone-700 hover:text-rose-600 transition">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span class="absolute top-1 right-1 w-4 h-4 bg-rose-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">3</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-b border-rose-100 bg-white/95 backdrop-blur-md px-4 pt-2 pb-6 space-y-3">
+            <a href="#catalogue" onclick="toggleMobileMenu()" class="block py-2 text-stone-800 font-semibold border-b border-stone-100">Tất Cả Sản Phẩm</a>
+            <a href="#catalogue" onclick="setOccasionFilter('sinh-nhat'); toggleMobileMenu();" class="block py-2 text-stone-600 hover:text-rose-600 border-b border-stone-100">🎂 Hoa Sinh Nhật</a>
+            <a href="#catalogue" onclick="setOccasionFilter('khai-truong'); toggleMobileMenu();" class="block py-2 text-stone-600 hover:text-rose-600 border-b border-stone-100">🏢 Hoa Khai Trương</a>
+            <a href="#catalogue" onclick="setOccasionFilter('tot-nghiep'); toggleMobileMenu();" class="block py-2 text-stone-600 hover:text-rose-600">🎓 Hoa Tốt Nghiệp</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-rose-50/50 via-stone-50 to-stone-50 py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-rose-100/80 border border-rose-200 text-rose-800 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-sparkles text-amber-500"></i> Hoa Tươi Nhập Khẩu Mới Mỗi Ngày
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-[1.15]">
+                        Trao Gửi Yêu Thương <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-rose-500 to-amber-600">Nhanh Chóng Trong 2h</span>
+                    </h1>
+                    <p class="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Thiết kế hoa tươi độc bản theo đúng từng dịp đặc biệt: Sinh nhật, Khai trương, Tốt nghiệp. Cam kết hoa tươi trên 3 ngày, giống hình 99%.
+                    </p>
+                    
+                    <!-- Quick Search / Filter Bar Header -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalogue" class="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-rose-200 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                            <span>Khám Phá Mẫu Hoa</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#express-guarantee" class="w-full sm:w-auto bg-white hover:bg-stone-100 text-stone-800 font-semibold px-6 py-4 rounded-xl border border-stone-200 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-clock text-rose-600"></i>
+                            <span>Quy Trình Giao 2H</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-6 border-t border-stone-200/60 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center">
+                        <div>
+                            <p class="font-bold text-2xl text-stone-900">100%</p>
+                            <p class="text-xs text-stone-500 font-medium">Hoa Tươi Trong Ngày</p>
+                        </div>
+                        <div class="border-x border-stone-200">
+                            <p class="font-bold text-2xl text-rose-600">2 Giờ</p>
+                            <p class="text-xs text-stone-500 font-medium">Giao Hỏa Tốc Nội Thành</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-2xl text-stone-900">4.9 ★</p>
+                            <p class="text-xs text-stone-500 font-medium">10.000+ Đánh Giá</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Image Banner -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Image -->
+                        <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=1000&auto=format&fit=crop" 
+                                 alt="Bó hoa cao cấp L'Amour" 
+                                 class="w-full h-full object-cover transform hover:scale-105 transition duration-700">
+                        </div>
+                        <!-- Floating Badge 1 -->
+                        <div class="absolute -bottom-6 -left-6 z-20 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-rose-100 flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold">
+                                ⚡
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-500 font-medium">Đảm bảo thời gian</p>
+                                <p class="text-sm font-bold text-stone-900">Giao đúng giờ hẹn</p>
+                            </div>
+                        </div>
+                        <!-- Floating Badge 2 -->
+                        <div class="absolute -top-6 -right-6 z-20 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-rose-100 hidden sm:flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs font-bold text-stone-900">Tặng Thiệp 50k</p>
+                                <p class="text-[10px] text-stone-500">Cho đơn từ 500k</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Section: Product Catalogue with Dynamic Filter -->
+    <section id="catalogue" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-rose-600 font-bold text-xs uppercase tracking-widest block mb-2">Bộ Sưu Tập Hoa Tươi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Chọn Hoa Theo Dịp & Ngân Sách</h2>
+                <div class="w-16 h-1 bg-rose-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="bg-stone-50 rounded-2xl p-4 sm:p-6 mb-10 border border-stone-200/80 shadow-sm space-y-6">
+                
+                <!-- Filter Row 1: Occasion Tabs -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">1. Chọn Dịp Tặng Hoa:</label>
+                    <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2">
+                        <button onclick="filterOccasion('all')" id="tab-all" class="filter-tab active-tab bg-rose-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap shadow-sm transition">
+                            Tất Cả Mẫu Hoa
+                        </button>
+                        <button onclick="filterOccasion('sinh-nhat')" id="tab-sinh-nhat" class="filter-tab bg-white text-stone-700 hover:bg-rose-50 border border-stone-200 px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                            🎂 Sinh Nhật
+                        </button>
+                        <button onclick="filterOccasion('khai-truong')" id="tab-khai-truong" class="filter-tab bg-white text-stone-700 hover:bg-rose-50 border border-stone-200 px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                            🏢 Khai Trương
+                        </button>
+                        <button onclick="filterOccasion('tot-nghiep')" id="tab-tot-nghiep" class="filter-tab bg-white text-stone-700 hover:bg-rose-50 border border-stone-200 px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                            🎓 Tốt Nghiệp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Row 2: Price Range Filter (300k - 1tr Focus) -->
+                <div class="pt-4 border-t border-stone-200/60 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
+                            2. Mức Giá mong muốn: <span id="price-display" class="text-rose-600 font-extrabold text-sm">300.000đ - 1.000.000đ</span>
+                        </label>
+                        <input type="range" id="price-range" min="300" max="1000" step="50" value="1000" 
+                               oninput="updatePriceFilter(this.value)"
+                               class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-rose-600">
+                        <div class="flex justify-between text-[11px] text-stone-400 mt-1 font-semibold">
+                            <span>300K</span>
+                            <span>500K</span>
+                            <span>750K</span>
+                            <span>1 Triệu+</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Price Buttons -->
+                    <div class="md:col-span-8 flex flex-wrap gap-2 items-center justify-start md:justify-end">
+                        <span class="text-xs text-stone-400 font-medium mr-1 hidden sm:inline">Lọc nhanh:</span>
+                        <button onclick="setQuickPrice(300, 500)" class="text-xs bg-white border border-stone-200 hover:border-rose-400 text-stone-700 font-medium px-3 py-1.5 rounded-lg transition">300k - 500k</button>
+                        <button onclick="setQuickPrice(500, 800)" class="text-xs bg-white border border-stone-200 hover:border-rose-400 text-stone-700 font-medium px-3 py-1.5 rounded-lg transition">500k - 800k</button>
+                        <button onclick="setQuickPrice(800, 1000)" class="text-xs bg-white border border-stone-200 hover:border-rose-400 text-stone-700 font-medium px-3 py-1.5 rounded-lg transition">800k - 1 Triệu</button>
+                        <button onclick="resetFilters()" class="text-xs text-rose-600 hover:underline font-semibold ml-2">Xóa bộ lọc</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                
+                <!-- Product 1 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="sinh-nhat" data-price="450">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=800&auto=format&fit=crop" alt="Hoa Sinh Nhật" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Sinh Nhật
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Bó Hoa "Nắng Hạ Ấm Áp"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">Hoa hồng kem, hướng dương & cúc tana</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(48)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">520.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">450.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Bó Hoa Nắng Hạ Ấm Áp', '450.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="khai-truong" data-price="850">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=800&auto=format&fit=crop" alt="Hoa Khai Trương" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Khai Trương
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Lẵng Hoa "Hồng Phát Thịnh Vượng"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">Hoa môn đỏ, đồng tiền & hồng đỏ cao cấp</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(62)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">950.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">850.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Lẵng Hoa Hồng Phát Thịnh Vượng', '850.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="tot-nghiep" data-price="380">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=800&auto=format&fit=crop" alt="Hoa Tốt Nghiệp" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Tốt Nghiệp
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Bó Hoa "Rực Rỡ Tri Thức"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">Hướng dương phối kèm hoa baby trắng</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(35)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">420.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">380.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Bó Hoa Rực Rỡ Tri Thức', '380.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="sinh-nhat" data-price="680">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=800&auto=format&fit=crop" alt="Hoa Sinh Nhật Hồng Ecu" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Sinh Nhật
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Bó Hoa "Ngọt Ngào Đam Mê"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">19 Bông hồng Ecuador đỏ & lá bắp cải</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(91)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">750.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">680.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Bó Hoa Ngọt Ngào Đam Mê', '680.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="tot-nghiep" data-price="550">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?q=80&w=800&auto=format&fit=crop" alt="Hoa Tốt Nghiệp Pastel" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Tốt Nghiệp
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Bó Hoa "Khát Vọng Tuổi Trẻ"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">Cẩm tú cầu xanh & hồng Ohara pastel</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(27)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">600.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">550.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Bó Hoa Khát Vọng Tuổi Trẻ', '550.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="khai-truong" data-price="980">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?q=80&w=800&auto=format&fit=crop" alt="Kệ Hoa Khai Trương" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Khai Trương
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Kệ Hoa "Mã Đáo Thành Công"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">Kệ hoa 2 tầng sang trọng với hoa lan & hồng</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(53)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">1.150.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">980.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Kệ Hoa Mã Đáo Thành Công', '980.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="sinh-nhat" data-price="320">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?q=80&w=800&auto=format&fit=crop" alt="Bó Hoa Tulip Tối Giản" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Sinh Nhật
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Bó Hoa Tulip "Thuần Khiết"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">5 Bông tulip Hà Lan nhập khẩu phối giấy gói Hàn Quốc</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(19)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">380.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">320.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Bó Hoa Tulip Thuần Khiết', '320.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-occasion="sinh-nhat" data-price="720">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1567696911980-2eed69a46042?q=80&w=800&auto=format&fit=crop" alt="Hộp Hoa Cao Cấp" class="w-full h-full object-cover group-hover:scale-108 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> Giao 2H
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 text-stone-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-stone-200">
+                            Sinh Nhật
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-stone-900 group-hover:text-rose-600 transition line-clamp-1">Hộp Hoa Mica "Tình Yêu Vĩnh Cửu"</h3>
+                            <p class="text-xs text-stone-500 mt-1 line-clamp-1">Hộp mica trong suốt cắm hồng Ohara thơm ngát</p>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mt-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-stone-400 text-[11px] ml-1">(42)</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stone-400 line-through">800.000đ</p>
+                                <p class="text-lg font-extrabold text-rose-600">720.000đ</p>
+                            </div>
+                            <button onclick="openOrderModal('Hộp Hoa Mica Tình Yêu Vĩnh Cửu', '720.000đ')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i> Đặt 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State (Hidden by default) -->
+            <div id="no-products" class="hidden text-center py-12">
+                <i class="fa-solid fa-flower-tulip text-4xl text-stone-300 mb-3"></i>
+                <p class="text-stone-600 font-semibold">Không tìm thấy mẫu hoa phù hợp trong khoảng giá này.</p>
+                <button onclick="resetFilters()" class="mt-3 text-sm text-rose-600 font-bold hover:underline">Xem tất cả mẫu hoa</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Express Delivery Commitment Section -->
+    <section id="express-guarantee" class="py-16 bg-gradient-to-br from-rose-900 via-rose-800 to-stone-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest block mb-2">Dịch Vụ Siêu Tốc</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Quy Trình Giao Hoa Hỏa Tốc 2 Giờ</h2>
+                <p class="text-rose-100 text-sm mt-3">Đảm bảo hoa luôn tươi mới, không bị dập nát khi đến tay người nhận</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10 relative">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 text-stone-900 font-extrabold text-xl flex items-center justify-center mb-4 shadow-lg">
+                        1
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Tiếp Nhận & Xử Lý Đơn</h3>
+                    <p class="text-rose-100/80 text-sm leading-relaxed">
+                        Ngay khi bạn chốt đơn, Florist sẽ chọn lọc những bông hoa tươi mới nhất trong ngày tại kho lạnh.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10 relative">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 text-stone-900 font-extrabold text-xl flex items-center justify-center mb-4 shadow-lg">
+                        2
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Cắm Hoa & Gửi Ảnh Duyệt</h3>
+                    <p class="text-rose-100/80 text-sm leading-relaxed">
+                        Cắm hoàn thiện theo đúng mẫu. Chụp hình sản phẩm thực tế gửi quý khách duyệt trước khi giao.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10 relative">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 text-stone-900 font-extrabold text-xl flex items-center justify-center mb-4 shadow-lg">
+                        3
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Giao Tận Tay Trong 2H</h3>
+                    <p class="text-rose-100/80 text-sm leading-relaxed">
+                        Shipper chuyên nghiệp vận chuyển bằng thùng bảo vệ chuyên dụng. Trao tận tay người nhận kèm thiệp.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Features Section -->
+    <section id="why-us" class="py-16 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone-200/60 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-stone-900 text-sm">Hoa Tươi 100%</h4>
+                        <p class="text-xs text-stone-500 mt-1">Nhập mới mỗi sáng từ Đà Lạt & Hà Lan, tươi hơn 3 ngày.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone-200/60 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-stone-900 text-sm">Chụp Ảnh Trước Khi Giao</h4>
+                        <p class="text-xs text-stone-500 mt-1">Gửi ảnh hoa thành phẩm qua Zalo/SMS cho khách hàng duyệt.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone-200/60 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-stone-900 text-sm">Tặng Thiệp & Banner</h4>
+                        <p class="text-xs text-stone-500 mt-1">Tặng kèm thiệp chúc mừng hoặc banner in thông điệp sắc nét.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone-200/60 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-stone-900 text-sm">Đổi Trả Dễ Dàng</h4>
+                        <p class="text-xs text-stone-500 mt-1">Đổi mới hoặc hoàn tiền 100% nếu hoa héo, dập nát do vận chuyển.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Carousel Section -->
+    <section class="py-16 bg-white border-t border-stone-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Khách Hàng Nói Về L'Amour</h2>
+                <p class="text-xs text-stone-500 mt-2">Hơn 10.000+ đơn hàng hoa tươi đã trao gửi thành công</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200/80">
+                    <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs text-stone-700 italic leading-relaxed">"Mình cần giao hoa gấp cho bạn tốt nghiệp mà sợ trễ. Đặt bên shop lúc 9h sáng, đúng 10h45 bạn mình đã nhận được hoa cực kỳ đẹp. Dịch vụ hỏa tốc đỉnh thật!"</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-rose-200 text-rose-800 font-bold flex items-center justify-center text-xs">NL</div>
+                        <div>
+                            <p class="text-xs font-bold text-stone-900">Nguyễn Linh</p>
+                            <p class="text-[10px] text-stone-400">Đặt hoa Tốt Nghiệp - Q.1, TP.HCM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200/80">
+                    <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs text-stone-700 italic leading-relaxed">"Lẵng hoa khai trương sang trọng hơn mong đợi. Shop có chụp ảnh hoa thực tế gửi mình xem trước khi giao. Giá 850k hợp lý cho chất lượng này."</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-200 text-blue-800 font-bold flex items-center justify-center text-xs">TH</div>
+                        <div>
+                            <p class="text-xs font-bold text-stone-900">Trần Hoàng</p>
+                            <p class="text-[10px] text-stone-400">Đặt hoa Khai Trương - Cầu Giấy, Hà Nội</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200/80">
+                    <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs text-stone-700 italic leading-relaxed">"Hoa sinh nhật tặng bà xã tươi lâu lắm, cắm bình tận 5 ngày vẫn chưa héo. Giấy gói phong cách Hàn Quốc nhìn tinh tế vô cùng."</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-emerald-200 text-emerald-800 font-bold flex items-center justify-center text-xs">VM</div>
+                        <div>
+                            <p class="text-xs font-bold text-stone-900">Vũ Minh</p>
+                            <p class="text-[10px] text-stone-400">Đặt hoa Sinh Nhật - Q.3, TP.HCM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-stone-800">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-spa text-base"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white tracking-tight">L'Amour</span>
+                    </a>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Thương hiệu hoa tươi nghệ thuật cao cấp. Dịch vụ đặt hoa online, giao hỏa tốc 2 giờ uy tín hàng đầu.
+                    </p>
+                    <div class="flex gap-3 text-stone-400">
+                        <a href="#" class="w-8 h-8 rounded-full bg-stone-800 hover:bg-rose-600 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-stone-800 hover:bg-rose-600 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-stone-800 hover:bg-rose-600 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Danh Mục Hoa</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#catalogue" onclick="setOccasionFilter('sinh-nhat')" class="hover:text-rose-400 transition">Hoa Sinh Nhật Sang Trọng</a></li>
+                        <li><a href="#catalogue" onclick="setOccasionFilter('khai-truong')" class="hover:text-rose-400 transition">Lẵng Hoa Khai Trương</a></li>
+                        <li><a href="#catalogue" onclick="setOccasionFilter('tot-nghiep')" class="hover:text-rose-400 transition">Bó Hoa Tốt Nghiệp</a></li>
+                        <li><a href="#catalogue" class="hover:text-rose-400 transition">Hoa Nhập Khẩu Mới</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h5 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Hỗ Trợ Khách Hàng</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-rose-400 transition">Hướng Dẫn Đặt Hoa Nhanh</a></li>
+                        <li><a href="#" class="hover:text-rose-400 transition">Chính Sách Giao Hỏa Tốc 2H</a></li>
+                        <li><a href="#" class="hover:text-rose-400 transition">Chính Sách Đổi Trả / Hoàn Tiền</a></li>
+                        <li><a href="#" class="hover:text-rose-400 transition">Hướng Dẫn Chăm Sóc Hoa Tươi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h5 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Liên Hệ Đặt Hoa</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-rose-500"></i> 123 Nguyễn Huệ, Quận 1, TP.HCM</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-rose-500"></i> 45 Tràng Tiền, Hoàn Kiếm, Hà Nội</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-rose-500"></i> Hotline: 1900 1234 (8:00 - 21:00)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-rose-500"></i> hotro@lamourflower.vn</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500">
+                <p>© 2023 L'Amour Flower Co., Ltd. Tất cả quyền được bảo lưu.</p>
+                <div class="flex gap-4 mt-3 sm:mt-0">
+                    <span>Thanh toán an toàn:</span>
+                    <i class="fa-brands fa-cc-visa text-base text-stone-400"></i>
+                    <i class="fa-brands fa-cc-mastercard text-base text-stone-400"></i>
+                    <i class="fa-solid fa-qrcode text-base text-stone-400"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Bottom Bar for Mobile - Instant Action -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-rose-100 p-3 sm:hidden flex items-center justify-between gap-3 shadow-2xl">
+        <a href="tel:19001234" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-800 text-center py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1">
+            <i class="fa-solid fa-phone text-rose-600"></i> Gọi Tư Vấn
+        </a>
+        <a href="#catalogue" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-center py-2.5 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-1">
+            <i class="fa-solid fa-bolt text-amber-300"></i> Đặt Giao 2H
+        </a>
+    </div>
+
+    <!-- Quick Checkout Modal Preview -->
+    <div id="order-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in duration-200">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="flex items-center gap-2 text-rose-600 font-bold text-xs uppercase mb-2">
+                <i class="fa-solid fa-bolt text-amber-500"></i> Đặt Hoa Giao Hỏa Tốc 2H
+            </div>
+            
+            <h3 id="modal-product-name" class="font-serif text-xl font-bold text-stone-900 mb-1">Tên Mẫu Hoa</h3>
+            <p id="modal-product-price" class="text-rose-600 font-extrabold text-lg mb-4">0đ</p>
+
+            <form onsubmit="handleOrderSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Số điện thoại của bạn *</label>
+                    <input type="tel" required placeholder="Nhập SĐT để shop gọi xác nhận giao 2h" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Địa chỉ nhận hoa *</label>
+                    <input type="text" required placeholder="Số nhà, tên đường, Phường/Xã..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Nội dung thiệp chúc mừng (Miễn phí)</label>
+                    <textarea rows="2" placeholder="Ví dụ: Chúc mừng sinh nhật em yêu!..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600"></textarea>
+                </div>
+                
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <span>Xác Nhận Đặt Giao Hỏa Tốc</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+                <p class="text-[10px] text-center text-stone-400">Shop sẽ gọi xác nhận & chốt hình ảnh hoa qua Zalo trước khi giao.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        let currentOccasion = 'all';
+        let currentMaxPrice = 1000;
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Filter Functionality
+        function filterOccasion(occasion) {
+            currentOccasion = occasion;
+            
+            // Update Tab UI
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('bg-rose-600', 'text-white');
+                tab.classList.add('bg-white', 'text-stone-700');
+            });
+
+            const activeTab = document.getElementById(`tab-${occasion}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-stone-700');
+                activeTab.classList.add('bg-rose-600', 'text-white');
+            }
+
+            applyFilters();
+        }
+
+        function setOccasionFilter(occasion) {
+            filterOccasion(occasion);
+        }
+
+        function updatePriceFilter(value) {
+            currentMaxPrice = parseInt(value);
+            document.getElementById('price-display').innerText = `300.000đ - ${currentMaxPrice.toLocaleString('vi-VN')}000đ`;
+            applyFilters();
+        }
+
+        function setQuickPrice(min, max) {
+            const slider = document.getElementById('price-range');
+            slider.value = max;
+            updatePriceFilter(max);
+        }
+
+        function resetFilters() {
+            currentMaxPrice = 1000;
+            document.getElementById('price-range').value = 1000;
+            document.getElementById('price-display').innerText = '300.000đ - 1.000.000đ';
+            filterOccasion('all');
+        }
+
+        function applyFilters() {
+            const products = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+
+            products.forEach(product => {
+                const productOccasion = product.getAttribute('data-occasion');
+                const productPrice = parseInt(product.getAttribute('data-price'));
+
+                const matchesOccasion = (currentOccasion === 'all') || (productOccasion === currentOccasion);
+                const matchesPrice = productPrice <= currentMaxPrice;
+
+                if (matchesOccasion && matchesPrice) {
+                    product.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+
+            const noProductsEl = document.getElementById('no-products');
+            if (visibleCount === 0) {
+                noProductsEl.classList.remove('hidden');
+            } else {
+                noProductsEl.classList.add('hidden');
+            }
+        }
+
+        // Order Modal Functions
+        function openOrderModal(title, price) {
+            document.getElementById('modal-product-name').innerText = title;
+            document.getElementById('modal-product-price').innerText = price;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn! L\'Amour đã nhận đơn đặt hoa hỏa tốc. Nhân viên sẽ gọi xác nhận trong vòng 3 phút!');
+            closeOrderModal();
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
