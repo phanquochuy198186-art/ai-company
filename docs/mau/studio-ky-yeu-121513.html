@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMOS STUDIO | Kỷ Yếu & Chân Dung Thanh Xuân</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            900: '#78350f',
+                            dark: '#0f172a',
+                            card: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-slate-200/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+                        L
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tight text-slate-900">LUMOS<span class="text-brand-500">.</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                    <a href="#about" class="text-slate-600 hover:text-brand-600 transition-colors">Giới Thiệu</a>
+                    <a href="#gallery" class="text-slate-600 hover:text-brand-600 transition-colors">Concept Hot</a>
+                    <a href="#combos" class="text-slate-600 hover:text-brand-600 transition-colors">Gói Kỷ Yếu</a>
+                    <a href="#schedule" class="text-slate-600 hover:text-brand-600 transition-colors">Lịch Trống</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:0987654321" class="text-sm font-semibold text-slate-700 hover:text-brand-600">
+                        <i class="fa-solid fa-phone text-brand-500 mr-2"></i>0987.654.321
+                    </a>
+                    <button onclick="openBookingModal()" class="bg-slate-900 hover:bg-brand-600 text-white font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                        Đặt Lịch Ngay
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-4 pb-6 space-y-3 shadow-xl">
+            <a href="#about" class="mobile-link block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Giới Thiệu</a>
+            <a href="#gallery" class="mobile-link block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Concept Hot</a>
+            <a href="#combos" class="mobile-link block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Gói Kỷ Yếu</a>
+            <a href="#schedule" class="mobile-link block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Lịch Trống</a>
+            <div class="pt-4 border-t border-slate-100 flex flex-col gap-3">
+                <a href="tel:0987654321" class="text-center py-2.5 font-semibold text-slate-800 bg-slate-100 rounded-xl">
+                    <i class="fa-solid fa-phone text-brand-500 mr-2"></i>0987.654.321
+                </a>
+                <button onclick="openBookingModal()" class="w-full bg-brand-500 text-white font-semibold py-3 rounded-xl shadow-lg shadow-brand-500/30">
+                    Đặt Lịch Chụp Ngay
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-slate-900 text-white">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=1920" alt="Students background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/30"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/30 mb-6 backdrop-blur-md">
+                    <i class="fa-solid fa-sparkles"></i> Studio Kỷ Yếu & Chân Dung Gen Z #1
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    Lưu Giữ <span class="text-gradient">Thanh Xuân</span><br>
+                    Rạng Rỡ Theo Cách Của Bạn
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed mb-8">
+                    Chuyên nghiệp, sáng tạo và trọn gói. Lumos Studio đồng hành cùng các lớp và cá nhân ghi lại những khoảnh khắc đẹp nhất thời học sinh, sinh viên với hàng trăm concept độc đáo.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openBookingModal()" class="bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transition-all text-center flex items-center justify-center gap-2">
+                        <span>Giữ Lịch Chụp Ngay</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                    <a href="#combos" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-xl backdrop-blur-md border border-white/20 transition-all text-center flex items-center justify-center">
+                        Xem Các Gói Combo
+                    </a>
+                </div>
+
+                <!-- Highlight Stats -->
+                <div class="mt-12 pt-8 border-t border-slate-800 grid grid-cols-3 gap-4">
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-brand-400">500+</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Lớp đã đồng hành</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-brand-400">99.8%</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Đánh giá 5 sao</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-brand-400">50+</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Concept Độc Quyền</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / FEATURES -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-2">Tại sao chọn Lumos?</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-slate-900">Trải nghiệm dịch vụ chụp ảnh kỷ yếu khác biệt</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Concept Trend Gen Z</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Cập nhật liên tục các concept mới nhất: Vintage, Retro, Korean Idol, Party Night, Retro Hongkong, Y2K... Không đụng hàng.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Thiết Bị & Team Pro</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Đội ngũ thợ chụp trẻ trung, nhiệt huyết, biết cách tạo dáng "chữa ngượng". Máy ảnh fullframe & thiết bị ánh sáng hiện đại.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Trọn Gói Không Phụ Phí</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Bao gồm trang phục, makeup, phụ kiện, xe đưa đón và photobook cao cấp. Cam kết không phát sinh bất kỳ chi phí ngầm nào.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY / CONCEPTS SHOWCASE -->
+    <section id="gallery" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-2">Bộ Sưu Tập</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold text-slate-900">Concept Hot Nhất Mùa Kỷ Yếu</h3>
+                </div>
+                <p class="text-slate-600 max-w-md mt-4 md:mt-0 text-sm">
+                    Đa dạng phong cách từ nhẹ nhàng học đường đến sang chảnh Prom Night.
+                </p>
+            </div>
+
+            <!-- Grid Gallery -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Item 1 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800" alt="Concept Thanh Xuân" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs font-semibold uppercase text-brand-400 tracking-wider">Học Đường</span>
+                        <h4 class="text-xl font-bold text-white mt-1">Thanh Xuân Áo Dài / Đồng Phục</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=800" alt="Concept Party Night" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs font-semibold uppercase text-brand-400 tracking-wider">Sang Chảnh</span>
+                        <h4 class="text-xl font-bold text-white mt-1">Dạ Tiệc Prom Night</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" alt="Concept Chân dung" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs font-semibold uppercase text-brand-400 tracking-wider">Cá Nhân / Group</span>
+                        <h4 class="text-xl font-bold text-white mt-1">Chân Dung Studio Fine-Art</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=800" alt="Concept Vintage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs font-semibold uppercase text-brand-400 tracking-wider">Ngoại Cảnh</span>
+                        <h4 class="text-xl font-bold text-white mt-1">Vintage Picnic & Camping</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES / PRICING SECTION -->
+    <section id="combos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-2">Bảng Giá Dịch Vụ</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Các Gói Combo Cho Lớp & Cá Nhân</h3>
+                <p class="text-slate-600 text-sm sm:text-base">Giá cực ưu đãi dành riêng cho học sinh, sinh viên khi đăng ký theo tập thể lớp.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Package 1 -->
+                <div class="rounded-3xl border border-slate-200 p-8 flex flex-col justify-between hover:border-brand-500 transition-all duration-300">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs mb-4">Cơ Bản</div>
+                        <h4 class="text-2xl font-bold text-slate-900 mb-2">Gói BASIC</h4>
+                        <p class="text-slate-500 text-sm mb-6">Thích hợp cho nhu cầu chụp kỷ yếu truyền thống nhẹ nhàng.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-slate-900">199.000đ</span>
+                            <span class="text-slate-500 text-sm">/ học sinh</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Trang phục cử nhân (Áo, Mũ)</li>
+                            <li class="flex items-center gap-3"><li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> 1 Trang phục tự chọn/concept</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Makeup & Làm tóc cho nữ</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Trả toàn bộ file ảnh gốc</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Chỉnh sửa 20 ảnh/bạn</li>
+                            <li class="flex items-center gap-3 text-slate-400 line-through"><i class="fa-solid fa-xmark text-slate-300"></i> Quay video Highlight MV</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Gói BASIC')" class="w-full py-3 px-6 rounded-xl border-2 border-slate-900 text-slate-900 font-bold hover:bg-slate-900 hover:text-white transition-colors text-center">
+                        Chọn Gói này
+                    </button>
+                </div>
+
+                <!-- Package 2 (Popular) -->
+                <div class="rounded-3xl border-2 border-brand-500 p-8 flex flex-col justify-between relative bg-slate-900 text-white shadow-2xl scale-105 z-10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-brand-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+                        Được Khuyên Dùng
+                    </div>
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-500/20 text-brand-400 font-semibold text-xs mb-4">Phổ Biến Nhất</div>
+                        <h4 class="text-2xl font-bold text-white mb-2">Gói CONCEPT PRO</h4>
+                        <p class="text-slate-400 text-sm mb-6">Trọn gói hoàn hảo với 2-3 concept tự chọn cực hot.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-brand-400">349.000đ</span>
+                            <span class="text-slate-400 text-sm">/ học sinh</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-400"></i> Bao gồm đầy đủ Gói Basic</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-400"></i> <strong>2 Concept Trending</strong> tự chọn</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-400"></i> Phụ kiện chụp ảnh chuyên nghiệp</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-400"></i> Free Flycam chụp ảnh góc rộng</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-400"></i> <strong>Tặng 01 Photobook</strong> cho Giáo viên CN</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-400"></i> Video MV Highlight 4K (2-3 phút)</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Gói CONCEPT PRO')" class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold shadow-lg shadow-brand-500/30 transition-all text-center">
+                        Đặt Gói Hot Nhất
+                    </button>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="rounded-3xl border border-slate-200 p-8 flex flex-col justify-between hover:border-brand-500 transition-all duration-300">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs mb-4">Đặc Biệt</div>
+                        <h4 class="text-2xl font-bold text-slate-900 mb-2">Gói VIP PARTY NIGHT</h4>
+                        <p class="text-slate-500 text-sm mb-6">Trải nghiệm VIP toàn diện từ ngày đến đêm quẩy hết mình.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-slate-900">499.000đ</span>
+                            <span class="text-slate-500 text-sm">/ học sinh</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Tất cả quyền lợi gói Concept Pro</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Setup TIỆC PROM NIGHT / Bột màu</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Loa kéo công suất lớn + Dj Mini</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Photobook cao cấp cho Toàn Bộ Lớp</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> Xe 45 chỗ đưa đón trọn gói ngày chụp</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Gói VIP PARTY NIGHT')" class="w-full py-3 px-6 rounded-xl border-2 border-slate-900 text-slate-900 font-bold hover:bg-slate-900 hover:text-white transition-colors text-center">
+                        Chọn Gói VIP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVAILABILITY CALENDAR SECTION (LỊCH TRỐNG) -->
+    <section id="schedule" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Text info -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest mb-2 block">Thời Gian Thực</span>
+                    <h3 class="text-3xl sm:text-4xl font-bold text-white mb-6">Kiểm Tra Lịch Trống & Giữ Ngày</h3>
+                    <p class="text-slate-300 leading-relaxed mb-6 text-sm sm:text-base">
+                        Mùa kỷ yếu đang vào cao điểm! Các ngày cuối tuần thường kín lịch rất sớm. Hãy chọn trước ngày dự kiến của lớp bạn để Lumos giữ ekip tốt nhất nhé.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8 text-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="w-4 h-4 rounded-full bg-emerald-500 inline-block"></span>
+                            <span class="text-slate-300">Màu xanh: Còn trống nhiều ekip</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-4 h-4 rounded-full bg-amber-500 inline-block"></span>
+                            <span class="text-slate-300">Màu vàng: Sắp kín (Chỉ còn 1-2 kíp)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-4 h-4 rounded-full bg-rose-500 inline-block"></span>
+                            <span class="text-slate-300">Màu đỏ: Đã hết chỗ</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+                        <div class="flex items-center gap-3 text-brand-400 font-semibold mb-1">
+                            <i class="fa-solid fa-circle-info"></i> Lời khuyên cho lớp
+                        </div>
+                        <p class="text-xs text-slate-300">Nên đặt trước tối thiểu 2-3 tuần để đảm bảo chọn được ekip chụp đẹp nhất và chuẩn bị chỉn chu trang phục!</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Mini Calendar Graphic -->
+                <div class="lg:col-span-7 bg-slate-800 border border-slate-700/60 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-brand-500"></i> Tháng 10 / 2024
+                        </h4>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-lg bg-slate-700 text-slate-300 flex items-center justify-center hover:bg-slate-600"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <button class="w-8 h-8 rounded-lg bg-slate-700 text-slate-300 flex items-center justify-center hover:bg-slate-600"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Days Grid Header -->
+                    <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-slate-400 mb-4">
+                        <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div class="text-brand-400">T7</div><div class="text-brand-400">CN</div>
+                    </div>
+
+                    <!-- Days Calendar Sample Grid -->
+                    <div class="grid grid-cols-7 gap-2 text-sm font-medium">
+                        <!-- Empty Previous Month Slots -->
+                        <div class="h-12 rounded-xl bg-slate-900/40 text-slate-600 flex items-center justify-center">30</div>
+                        
+                        <!-- Current Month Days -->
+                        <button onclick="selectDate('01/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>1</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('02/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>2</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('03/10/2024')" class="h-12 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 flex flex-col items-center justify-center hover:bg-amber-500/40 transition">
+                            <span>3</span><span class="text-[9px] text-amber-400">Còn 1</span>
+                        </button>
+                        <button onclick="selectDate('04/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>4</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <!-- Weekend Full -->
+                        <div class="h-12 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 flex flex-col items-center justify-center opacity-70 cursor-not-allowed">
+                            <span>5</span><span class="text-[9px] text-rose-400">Hết</span>
+                        </div>
+                        <div class="h-12 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 flex flex-col items-center justify-center opacity-70 cursor-not-allowed">
+                            <span>6</span><span class="text-[9px] text-rose-400">Hết</span>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <button onclick="selectDate('07/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>7</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('08/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>8</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('09/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>9</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('10/10/2024')" class="h-12 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 flex flex-col items-center justify-center hover:bg-amber-500/40 transition">
+                            <span>10</span><span class="text-[9px] text-amber-400">Còn 2</span>
+                        </button>
+                        <button onclick="selectDate('11/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>11</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('12/10/2024')" class="h-12 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 flex flex-col items-center justify-center hover:bg-amber-500/40 transition">
+                            <span>12</span><span class="text-[9px] text-amber-400">Còn 1</span>
+                        </button>
+                        <div class="h-12 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 flex flex-col items-center justify-center opacity-70 cursor-not-allowed">
+                            <span>13</span><span class="text-[9px] text-rose-400">Hết</span>
+                        </div>
+
+                        <!-- Row 3 Sample -->
+                        <button onclick="selectDate('14/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>14</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('15/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>15</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('16/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>16</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('17/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>17</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('18/10/2024')" class="h-12 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex flex-col items-center justify-center hover:bg-emerald-500/40 transition">
+                            <span>18</span><span class="text-[9px] text-emerald-400">Trống</span>
+                        </button>
+                        <button onclick="selectDate('19/10/2024')" class="h-12 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 flex flex-col items-center justify-center hover:bg-amber-500/40 transition">
+                            <span>19</span><span class="text-[9px] text-amber-400">Còn 1</span>
+                        </button>
+                        <button onclick="selectDate('20/10/2024')" class="h-12 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 flex flex-col items-center justify-center hover:bg-amber-500/40 transition">
+                            <span>20</span><span class="text-[9px] text-amber-400">Còn 2</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-700/60 flex justify-between items-center text-xs text-slate-400">
+                        <span>Nhấp vào ngày trống để giữ lịch trực tiếp</span>
+                        <button onclick="openBookingModal()" class="text-brand-400 hover:text-brand-300 font-semibold flex items-center gap-1">
+                            Xem tháng sau <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS / FEEDBACK -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-2">Review Từ Học Sinh</h2>
+                <h3 class="text-3xl font-bold text-slate-900">Các Lớp Nói Gì Về Lumos Studio?</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm mb-6">
+                        "Lớp mình chụp gói Concept Pro, các anh photo nhiệt tình dã dăm luôn! Tạo dáng từng bạn một, ảnh trả siêu nhanh mà màu đẹp đúng ý lớp mong muốn."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Avatar" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Bạn Minh Anh</h5>
+                            <span class="text-xs text-slate-500">Lớp trưởng 12A1 - THPT Chuyên Hà Nội</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm mb-6">
+                        "Make up đỉnh xịn mịn, mấy bạn nữ lớp mình ai cũng khen. Đêm Party Night quẩy cháy hết mình với dàn âm thanh ánh sáng của studio chuẩn bị!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="Avatar" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Tuấn Kiệt</h5>
+                            <span class="text-xs text-slate-500">Bí thư K62 - Đại Học Kinh Tế</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm mb-6">
+                        "Ban đầu lo chụp chân dung cá nhân sẽ đơ, nhưng anh photog nhay cực kỳ nên chụp tự nhiên lắm. Giá lại sinh viên nữa, 10/10 điểm!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Avatar" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Thu Trang</h5>
+                            <span class="text-xs text-slate-500">Chụp Chân Dung Art</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold text-lg">
+                            L
+                        </div>
+                        <span class="text-xl font-bold tracking-tight text-white">LUMOS STUDIO</span>
+                    </div>
+                    <p class="text-sm text-slate-400">
+                        Lưu giữ ký ức thanh xuân rực rỡ cùng hàng ngàn bộ ảnh kỷ yếu & chân dung độc đáo dành cho sinh viên, học sinh toàn quốc.
+                    </p>
+                    <div class="flex space-x-4 text-slate-400">
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-500 hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-500 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-500 hover:text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Dịch Vụ Chụp</h5>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Chụp Ảnh Kỷ Yếu Lớp</a></li>
+                        <li><a href="#" class="hover:text-white transition">Chụp Chân Dung Cá Nhân</a></li>
+                        <li><a href="#" class="hover:text-white transition">Concept Prom Night</a></li>
+                        <li><a href="#" class="hover:text-white transition">Cho Thuê Trang Phục Kỷ Yếu</a></li>
+                        <li><a href="#" class="hover:text-white transition">Quay Video Highlight MV</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Liên Hệ Studio</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-500 mt-1"></i>
+                            <span>123 Đường Thanh Xuân, Q. Cầu Giấy, Hà Nội</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-500"></i>
+                            <span>Hotline: 0987.654.321</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-500"></i>
+                            <span>booking@lumosstudio.vn</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Working Hours -->
+                <div>
+                    <h5 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Giờ Làm Việc</h5>
+                    <p class="text-sm mb-2">Thứ 2 - Chủ Nhật: 08:00 - 21:00</p>
+                    <p class="text-xs text-slate-500 mb-4">* Studio hỗ trợ tư vấn online 24/7 qua Zalo & Fanpage.</p>
+                    <button onclick="openBookingModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-xl border border-slate-700 text-sm transition">
+                        Gửi Yêu Cầu Báo Giá
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-900 text-center text-xs text-slate-500">
+                <p>© 2024 LUMOS STUDIO. Tất cả quyền được bảo lưu. Thiết kế cho kỷ yếu học sinh sinh viên.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL (POPUP FORM) -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl transition-all transform scale-95 opacity-0 duration-300" id="modal-card">
+            <!-- Close Button -->
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="mb-6">
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-widest">Đặt Lịch Giữ Ekip</span>
+                <h3 class="text-2xl font-bold text-slate-900 mt-1">Đăng Ký Chụp Ảnh</h3>
+                <p class="text-slate-500 text-xs mt-1">Để lại thông tin, Lumos sẽ liên hệ tư vấn gói & giữ quà tặng cho lớp trong 15 phút!</p>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="bookingForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Họ và tên người đại diện *</label>
+                    <input type="text" required placeholder="Ví dụ: Nguyễn Văn A (Lớp trưởng)" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Số điện thoại / Zalo *</label>
+                        <input type="tel" required placeholder="0987654321" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Sĩ số lớp (Dự kiến)</label>
+                        <input type="number" placeholder="VD: 35" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Tên Lớp & Trường</label>
+                    <input type="text" placeholder="Ví dụ: 12A1 - THPT Chuyên Hà Nội" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Gói Combo Quan Tâm</label>
+                        <select id="package-select" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm bg-white">
+                            <option value="Gói BASIC">Gói BASIC (199k)</option>
+                            <option value="Gói CONCEPT PRO" selected>Gói CONCEPT PRO (349k)</option>
+                            <option value="Gói VIP PARTY NIGHT">Gói VIP (499k)</option>
+                            <option value="Chụp Chân Dung">Chụp Chân Dung Cá Nhân</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Ngày chụp dự kiến</label>
+                        <input type="text" id="selected-date-input" placeholder="dd/mm/yyyy" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Ghi chú thêm (Concept mong muốn...)</label>
+                    <textarea rows="2" placeholder="Lớp mình muốn chụp concept Vintage + Prom..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/30 transition-all text-sm mt-2">
+                    XÁC NHẬN ĐẶT LỊCH NGAY
+                </button>
+
+                <p class="text-[11px] text-center text-slate-400 mt-2">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Thông tin của bạn được bảo mật tuyệt đối
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR INTERACTION -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Booking Modal Logic
+        const modal = document.getElementById('booking-modal');
+        const modalCard = document.getElementById('modal-card');
+        const packageSelect = document.getElementById('package-select');
+        const dateInput = document.getElementById('selected-date-input');
+
+        function openBookingModal(packageName = null, dateStr = null) {
+            if (packageName) {
+                packageSelect.value = packageName;
+            }
+            if (dateStr) {
+                dateInput.value = dateStr;
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalCard.classList.remove('scale-95', 'opacity-0');
+                modalCard.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            modalCard.classList.remove('scale-100', 'opacity-100');
+            modalCard.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 200);
+        }
+
+        // Close Modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeBookingModal();
+            }
+        });
+
+        // Select Date from Calendar Grid
+        function selectDate(dateStr) {
+            openBookingModal(null, dateStr);
+        }
+
+        // Handle Form Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('🎉 Chúc mừng bạn đã đăng ký giữ lịch thành công! Đội ngũ Lumos Studio sẽ liên hệ lại qua Zalo/SĐT trong vòng 15 phút.');
+            closeBookingModal();
+            document.getElementById('bookingForm').reset();
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
