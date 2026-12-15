@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghiền Ăn Vặt - Bánh Tráng, Chân Gà Sả Tắc & Trà Tắc Tươi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide flex items-center justify-center gap-2 shadow-inner">
+        <span class="inline-block animate-bounce">⚡</span>
+        <span>ƯU ĐÃI HÔM NAY: <b>FREESHIP</b> ĐƠN TỪ 149.000đ • GIAO NHANH 25 PHÚT TẬN NƠI!</span>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-white shadow-lg shadow-orange-500/25 group-hover:scale-105 transition-transform duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl sm:text-2xl font-black bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 bg-clip-text text-transparent tracking-tight">GHIỀN ĂN VẶT</span>
+                    <span class="hidden sm:block text-[11px] font-medium text-slate-400 tracking-wider uppercase">Bánh tráng phơi sương • Chân gà giòn rụm</span>
+                </div>
+            </a>
+
+            <!-- Search / Phone Support & Cart Trigger -->
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-slate-600 bg-slate-100 px-3.5 py-2 rounded-xl">
+                    <svg class="w-4 h-4 text-emerald-500 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                        <circle cx="10" cy="10" r="10"/>
+                    </svg>
+                    <span>Hotline: <a href="tel:0988123456" class="text-orange-600 hover:underline">0988.123.456</a></span>
+                </div>
+
+                <!-- Cart Button -->
+                <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2.5 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white px-4 py-2.5 rounded-2xl font-semibold shadow-md shadow-orange-500/20 transition-all cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                    </svg>
+                    <span class="hidden sm:inline text-sm">Giỏ hàng</span>
+                    <span id="headerCartCount" class="bg-white text-orange-600 text-xs font-black px-2 py-0.5 rounded-full shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- HERO BANNER -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-6">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-orange-950 to-amber-900 text-white p-6 sm:p-10 shadow-2xl">
+                <!-- Decorative Elements -->
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-0 right-1/4 w-40 h-40 bg-amber-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30 text-xs font-bold uppercase tracking-wider mb-3">
+                        🔥 Bùng nổ vị giác mỗi ngày
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-white mb-3">
+                        Thèm Là Có! <br>Bánh Tráng Cay Xé, Chân Gà Giòn Sần Sật
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                        Chế biến tươi mới mỗi ngày. Sốt Thái cay chua chuẩn vị, trà tắc xay lá dứa thơm nồng giải ngấy cực đã!
+                    </p>
+
+                    <!-- Mini Perk Pills -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 text-xs sm:text-sm">
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/10 flex items-center gap-2">
+                            <span class="text-base sm:text-lg">⚡</span>
+                            <div>
+                                <p class="font-bold">Ship 25p</p>
+                                <p class="text-[10px] sm:text-xs text-slate-300">Nóng giòn tận tay</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/10 flex items-center gap-2">
+                            <span class="text-base sm:text-lg">🍋</span>
+                            <div>
+                                <p class="font-bold">100% Tươi</p>
+                                <p class="text-[10px] sm:text-xs text-slate-300">Không chất bảo quản</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/10 flex items-center gap-2">
+                            <span class="text-base sm:text-lg">🎁</span>
+                            <div>
+                                <p class="font-bold">Freeship</p>
+                                <p class="text-[10px] sm:text-xs text-slate-300">Đơn từ 149k</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES TABS -->
+        <section class="sticky top-16 sm:top-20 z-30 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200/80 py-3 shadow-xs">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar py-1" id="categoryTabs">
+                    <button onclick="filterCategory('all')" data-cat="all" class="category-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 bg-orange-600 text-white shadow-md shadow-orange-600/30">
+                        🔥 Tất cả món ngon
+                    </button>
+                    <button onclick="filterCategory('banh-trang')" data-cat="banh-trang" class="category-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200">
+                        🌯 Bánh Tráng Tây Ninh
+                    </button>
+                    <button onclick="filterCategory('chan-ga')" data-cat="chan-ga" class="category-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200">
+                        🍗 Chân Gà Sốt Thái & Sả Tắc
+                    </button>
+                    <button onclick="filterCategory('tra-tac')" data-cat="tra-tac" class="category-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200">
+                        🥤 Trà Tắc & Giải Khát
+                    </button>
+                    <button onclick="filterCategory('combo')" data-cat="combo" class="category-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200">
+                        ✨ Combo Tiết Kiệm
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT MENU GRID -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 id="sectionTitle" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Thực Đơn Đang Mở Bán</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Món nào cũng đậm vị, được nêm nếm tỉ mỉ mỗi ngày</p>
+                </div>
+                <div class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1.5 rounded-full border border-orange-200/60 hidden sm:block">
+                    🟢 Đang nhận đơn giao hỏa tốc
+                </div>
+            </div>
+
+            <!-- Products Container -->
+            <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
+                <!-- Rendered dynamically by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- MOBILE FLOATING CART POPUP -->
+    <div id="floatingCartBar" class="fixed bottom-4 left-4 right-4 z-30 transition-transform duration-300 translate-y-28 md:hidden">
+        <button onclick="toggleCartDrawer(true)" class="w-full bg-slate-900 text-white p-3.5 rounded-2xl shadow-2xl flex items-center justify-between border border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="relative bg-orange-500 p-2 rounded-xl text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                    </svg>
+                    <span id="floatingCartBadge" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </div>
+                <div class="text-left">
+                    <p class="text-[11px] text-slate-300">Tạm tính giỏ hàng</p>
+                    <p id="floatingCartTotal" class="text-sm font-black text-amber-400">0đ</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 text-xs font-bold bg-white/10 px-3 py-1.5 rounded-xl">
+                <span>Xem giỏ hàng</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </div>
+        </button>
+    </div>
+
+    <!-- CART SLIDE-OVER DRAWER -->
+    <div id="cartModal" class="fixed inset-0 z-50 overflow-hidden pointer-events-none transition-opacity duration-300 opacity-0">
+        <!-- Backdrop -->
+        <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity cursor-pointer"></div>
+
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10 pointer-events-auto">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out translate-x-full" id="cartPanel">
+                <!-- Drawer Header -->
+                <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                    <div class="flex items-center gap-2">
+                        <div class="p-2 bg-orange-100 text-orange-600 rounded-xl">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-800 text-lg">Giỏ Hàng Ăn Vặt</h3>
+                            <p class="text-xs text-slate-500" id="cartItemSummaryCount">0 món đã chọn</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl hover:bg-slate-200/70 text-slate-500 hover:text-slate-800 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- FREESHIP PROGRESS BAR (DYNAMIC) -->
+                <div class="bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 p-4 border-b border-orange-100" id="freeshipBox">
+                    <div class="flex items-center justify-between text-xs font-semibold mb-1.5" id="freeshipStatusText">
+                        <!-- Injected by JS -->
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div id="freeshipProgressBar" class="h-full bg-gradient-to-r from-orange-500 to-amber-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Cart Items List -->
+                <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4" id="cartItemList">
+                    <!-- Dynamic Cart Items -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="cartEmptyState" class="hidden flex-1 flex flex-col items-center justify-center p-8 text-center">
+                    <div class="w-20 h-20 bg-orange-50 rounded-full flex items-center justify-center text-4xl mb-4">
+                        🥡
+                    </div>
+                    <h4 class="font-bold text-slate-700 text-lg mb-1">Giỏ hàng đang trống trơn</h4>
+                    <p class="text-slate-400 text-xs sm:text-sm max-w-xs mb-6">Đừng để bụng đói cồn cào! Chọn ngay vài cuốn bánh tráng hay hộp chân gà nhâm nhi nhé.</p>
+                    <button onclick="toggleCartDrawer(false)" class="px-5 py-2.5 rounded-xl bg-orange-500 text-white font-bold text-xs uppercase tracking-wider hover:bg-orange-600 transition-colors">
+                        Xem Menu Ngay
+                    </button>
+                </div>
+
+                <!-- Drawer Footer / Checkout -->
+                <div id="cartFooter" class="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
+                    <div class="space-y-1.5 text-sm">
+                        <div class="flex justify-between text-slate-500 text-xs">
+                            <span>Tạm tính món:</span>
+                            <span id="cartSubtotal" class="font-semibold text-slate-700">0đ</span>
+                        </div>
+                        <div class="flex justify-between text-slate-500 text-xs">
+                            <span class="flex items-center gap-1">Phí vận chuyển:</span>
+                            <span id="cartShippingFee" class="font-semibold text-slate-700">20.000đ</span>
+                        </div>
+                        <div class="border-t border-slate-200 pt-2 flex justify-between items-baseline">
+                            <span class="font-bold text-slate-800 text-base">Tổng thanh toán:</span>
+                            <div class="text-right">
+                                <span id="cartGrandTotal" class="font-black text-xl text-orange-600">0đ</span>
+                                <span class="block text-[10px] text-slate-400 font-medium">(Đã tính ưu đãi Freeship)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openCheckoutModal()" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-98 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                        <span>ĐẶT MÓN NHANH</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK CHECKOUT DIALOG -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative transform transition-all scale-95" id="checkoutDialogBox">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl mx-auto flex items-center justify-center text-xl mb-2">
+                    🚀
+                </div>
+                <h3 class="text-xl font-black text-slate-800">Thông Tin Giao Hàng Siêu Tốc</h3>
+                <p class="text-xs text-slate-500">Nhân viên sẽ gọi xác nhận và ship hỏa tốc trong 25-30 phút</p>
+            </div>
+
+            <form onsubmit="handlePlaceOrder(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Họ tên của bạn *</label>
+                    <input type="text" id="custName" required placeholder="Ví dụ: Hoàng My" class="w-full text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại nhận món *</label>
+                    <input type="tel" id="custPhone" required placeholder="Ví dụ: 0912 345 678" class="w-full text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Địa chỉ giao hàng chi tiết *</label>
+                    <input type="text" id="custAddress" required placeholder="Số nhà, ngõ/tên đường, toà nhà, phường/xã..." class="w-full text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú khẩu vị (tuỳ chọn)</label>
+                    <input type="text" id="custNote" placeholder="Ăn cay nhiều/ít cay, nhiều tắc, ít ngọt..." class="w-full text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-emerald-600/25 transition-all text-sm uppercase tracking-wide">
+                        Xác Nhận Đặt Hàng Ngay (COD)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SUCCESS TOAST/NOTIFICATION POPUP -->
+    <div id="toastSuccess" class="fixed top-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-[-100px] opacity-0 transition-all duration-300 pointer-events-none">
+        <span class="text-xl">✅</span>
+        <div>
+            <p id="toastMessage" class="text-xs font-bold">Đã thêm vào giỏ hàng!</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-slate-500 text-xs text-center">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-bold text-slate-800 text-sm">TIỆM ĂN VẶT ONLINE GHIỀN</p>
+            <p>Mở cửa: 09:30 - 23:00 mỗi ngày • Hotline: 0988.123.456</p>
+            <p class="text-slate-400">© 2025 Ghiền Ăn Vặt. Bánh tráng bơ sấy dẻo, Chân gà ngâm sả tắc thảo mộc sốt Thái thơm giòn.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Freeship threshold
+        const FREESHIP_THRESHOLD = 149000;
+        const DEFAULT_SHIPPING_FEE = 20000;
+
+        // MENU DATABASE
+        const products = [
+            {
+                id: 1,
+                name: "Bánh Tráng Phơi Sương Cuộn Sốt Bơ Béo",
+                category: "banh-trang",
+                price: 35000,
+                oldPrice: 42000,
+                tag: "Best Seller",
+                image: "https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=600&q=80",
+                desc: "Bánh tráng phơi sương Trảng Bàng dẻo dai kèm muối nhuyễn tôm, hành phi thơm lừng và sốt bơ vàng béo ngậy."
+            },
+            {
+                id: 2,
+                name: "Bánh Tráng Chấm Sốt Me Chua Cay Trứng Cút",
+                category: "banh-trang",
+                price: 32000,
+                oldPrice: 38000,
+                tag: "Gợi ý",
+                image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80",
+                desc: "Sốt me đặc quánh nấu chua ngọt cay xè, kèm 5 quả trứng cút luộc, đậu phộng rang giòn thơm phức."
+            },
+            {
+                id: 3,
+                name: "Bánh Tráng Lắc Muối Khô Bò Phô Mai",
+                category: "banh-trang",
+                price: 28000,
+                oldPrice: 32000,
+                tag: "Mới",
+                image: "https://images.unsplash.com/photo-1505253758473-96b3d55fdd6f?auto=format&fit=crop&w=600&q=80",
+                desc: "Bánh tráng vụn giòn rụm áo bột phô mai béo mặn, vụn khô bò sợi cay chuẩn loại 1."
+            },
+            {
+                id: 4,
+                name: "Chân Gà Rút Xương Sả Tắc Giòn Sần Sật",
+                category: "chan-ga",
+                price: 65000,
+                oldPrice: 75000,
+                tag: "Cực Hot",
+                image: "https://images.unsplash.com/photo-1527477378408-1bc097a911da?auto=format&fit=crop&w=600&q=80",
+                desc: "Chân gà tươi đã rút sạch xương, ngâm nước mắm thảo mộc tắc tươi, ớt hiểm, thơm nồng mùi sả cây."
+            },
+            {
+                id: 5,
+                name: "Chân Gà Sốt Thái Cay Nồng Tôm Khô Cóc Non",
+                category: "chan-ga",
+                price: 69000,
+                oldPrice: 79000,
+                tag: "Đậm Vị",
+                image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
+                desc: "Sốt cốt me Thái sánh sệt đẫm vị cùng cóc non chua giòn, xoài xanh bao tử thấm vị tới tận xương."
+            },
+            {
+                id: 6,
+                name: "Trà Tắc Khổng Lồ Mật Ong Hạt Chia (1000ml)",
+                category: "tra-tac",
+                price: 20000,
+                oldPrice: 25000,
+                tag: "Giải Nhiệt",
+                image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",
+                desc: "Ly 1 Lít uống đã khát, vị trà lài ủ lạnh dịu mát hòa quyện nước cốt tắc thanh tao, thêm hạt chia mịn."
+            },
+            {
+                id: 7,
+                name: "Trà Tắc Xí Muội Mặn Ngọt Giải Ngấy Cực Đã",
+                category: "tra-tac",
+                price: 25000,
+                oldPrice: 30000,
+                tag: "Đặc Biệt",
+                image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80",
+                desc: "Vị tắc tươi thơm lừng kết hợp xí muội thảo dược mặn mà, kèm viên xí muội dầm chua ngọt đã miệng."
+            },
+            {
+                id: 8,
+                name: "Trà Ổi Hồng Dằm Tắc & Thạch Nha Đam",
+                category: "tra-tac",
+                price: 28000,
+                oldPrice: 35000,
+                tag: "Bán Chạy",
+                image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80",
+                desc: "Hương thơm ngọt ngào từ ổi hồng hòa lẫn vị chua dịu của tắc tươi, topping thạch nha đam thanh mát."
+            },
+            {
+                id: 9,
+                name: "Combo Chill Đêm: 1 Chân Gà Rút Xương + 1 Bánh Tráng Bơ + 1 Trà Tắc",
+                category: "combo",
+                price: 109000,
+                oldPrice: 120000,
+                tag: "Tiết Kiệm 20k",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80",
+                desc: "Bữa tiệc ăn vặt hoàn hảo cho 1-2 người xem phim: Đầy đủ mặn cay, dẻo béo và trà tắc mát lạnh!"
+            },
+            {
+                id: 10,
+                name: "Combo Ghiền Tụ Tập: 2 Chân Gà Thái + 2 Bánh Tráng Phơi Sương + 2 Trà Tắc 1L",
+                category: "combo",
+                price: 199000,
+                oldPrice: 228000,
+                tag: "Freeship Luôn",
+                image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+                desc: "Thả ga tiệc tùng hội bạn 3-4 người. Tự động đạt hạn mức Miễn phí vận chuyển tận nhà!"
+            }
+        ];
+
+        // CART STATE: { productId: quantity }
+        let cart = {};
+
+        // INITIALIZE
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateCartUI();
+        });
+
+        // FORMAT MONEY
+        function formatVND(number) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(number);
+        }
+
+        // RENDER PRODUCTS
+        function renderProducts(catKey) {
+            const container = document.getElementById('productGrid');
+            const filtered = catKey === 'all' 
+                ? products 
+                : products.filter(p => p.category === catKey);
+
+            container.innerHTML = filtered.map(item => {
+                const currentQty = cart[item.id] || 0;
+                return `
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group hover:-translate-y-1">
+                    <!-- Image Wrapper -->
+                    <div class="relative w-full pt-[75%] sm:pt-[70%] bg-slate-100 overflow-hidden">
+                        <img src="${item.image}" alt="${item.name}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        ${item.tag ? `<span class="absolute top-2.5 left-2.5 bg-rose-500/90 backdrop-blur-xs text-white text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">${item.tag}</span>` : ''}
+                    </div>
+
+                    <!-- Details -->
+                    <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-snug line-clamp-2 group-hover:text-orange-600 transition-colors">
+                                ${item.name}
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                                ${item.desc}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-1">
+                            <div>
+                                <span class="font-black text-orange-600 text-sm sm:text-base block">
+                                    ${formatVND(item.price)}
+                                </span>
+                                ${item.oldPrice ? `<span class="text-[10px] sm:text-xs text-slate-400 line-through">${formatVND(item.oldPrice)}</span>` : ''}
+                            </div>
+
+                            <!-- Add Button / Counter -->
+                            <div>
+                                ${currentQty > 0 ? `
+                                    <div class="flex items-center bg-orange-50 border border-orange-200 rounded-xl p-0.5 shadow-xs">
+                                        <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center font-black text-orange-600 hover:bg-orange-200/50 rounded-lg text-sm transition-colors">−</button>
+                                        <span class="w-6 text-center text-xs font-black text-orange-700">${currentQty}</span>
+                                        <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center font-black text-orange-600 hover:bg-orange-200/50 rounded-lg text-sm transition-colors">+</button>
+                                    </div>
+                                ` : `
+                                    <button onclick="addToCart(${item.id})" class="bg-orange-50 hover:bg-orange-500 text-orange-600 hover:text-white border border-orange-200 hover:border-transparent px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1 transition-all active:scale-95 cursor-pointer">
+                                        <span>+ Thêm</span>
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // CATEGORY FILTER
+        function filterCategory(catKey) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.cat === catKey) {
+                    btn.classList.add('bg-orange-600', 'text-white', 'shadow-md', 'shadow-orange-600/30');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border');
+                } else {
+                    btn.classList.remove('bg-orange-600', 'text-white', 'shadow-md', 'shadow-orange-600/30');
+                    btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border');
+                }
+            });
+
+            const titles = {
+                'all': 'Thực Đơn Đang Mở Bán',
+                'banh-trang': 'Bánh Tráng Phơi Sương & Trộn Đậm Vị',
+                'chan-ga': 'Chân Gà Rút Xương Cay Chua Giòn Rụm',
+                'tra-tac': 'Trà Tắc & Giải Nhiệt Cấp Tốc',
+                'combo': 'Combo Ăn Vặt Tiết Kiệm Thả Ga'
+            };
+            document.getElementById('sectionTitle').innerText = titles[catKey] || 'Thực Đơn';
+            renderProducts(catKey);
+        }
+
+        // CART LOGIC
+        function addToCart(productId) {
+            cart[productId] = (cart[productId] || 0) + 1;
+            const p = products.find(i => i.id === productId);
+            showToast(`Đã thêm "${p ? p.name.substring(0, 24) + '...' : 'món'}" vào giỏ!`);
+            updateCartUI();
+            
+            // Re-render current product grid to reflect counter
+            const currentCat = document.querySelector('.category-btn.active')?.dataset?.cat || 'all';
+            renderProducts(currentCat);
+        }
+
+        function updateQty(productId, change) {
+            if (!cart[productId]) return;
+            cart[productId] += change;
+            if (cart[productId] <= 0) {
+                delete cart[productId];
+            }
+            updateCartUI();
+            
+            const currentCat = document.querySelector('.category-btn.active')?.dataset?.cat || 'all';
+            renderProducts(currentCat);
+        }
+
+        function removeItem(productId) {
+            if (cart[productId]) {
+                delete cart[productId];
+                updateCartUI();
+                const currentCat = document.querySelector('.category-btn.active')?.dataset?.cat || 'all';
+                renderProducts(currentCat);
+            }
+        }
+
+        // UPDATE CART UI & CALC TOTALS & FREESHIP
+        function updateCartUI() {
+            let totalItems = 0;
+            let subtotal = 0;
+
+            for (const [idStr, qty] of Object.entries(cart)) {
+                const id = parseInt(idStr);
+                const prod = products.find(p => p.id === id);
+                if (prod && qty > 0) {
+                    totalItems += qty;
+                    subtotal += prod.price * qty;
+                }
+            }
+
+            // Header counter
+            document.getElementById('headerCartCount').innerText = totalItems;
+            
+            // Mobile Floating bar
+            const floatingBar = document.getElementById('floatingCartBar');
+            document.getElementById('floatingCartBadge').innerText = totalItems;
+            document.getElementById('floatingCartTotal').innerText = formatVND(subtotal);
+
+            if (totalItems > 0) {
+                floatingBar.classList.remove('translate-y-28');
+            } else {
+                floatingBar.classList.add('translate-y-28');
+            }
+
+            // Drawer Summary count
+            document.getElementById('cartItemSummaryCount').innerText = `${totalItems} món đã chọn`;
+
+            // Calculate Freeship status
+            const freeshipBox = document.getElementById('freeshipBox');
+            const freeshipStatusText = document.getElementById('freeshipStatusText');
+            const freeshipProgressBar = document.getElementById('freeshipProgressBar');
+
+            let isFreeShip = subtotal >= FREESHIP_THRESHOLD;
+            let currentShipping = (totalItems === 0 || isFreeShip) ? 0 : DEFAULT_SHIPPING_FEE;
+            let grandTotal = subtotal + currentShipping;
+
+            if (isFreeShip) {
+                freeshipProgressBar.style.width = '100%';
+                freeshipProgressBar.className = 'h-full bg-emerald-500 transition-all duration-500';
+                freeshipStatusText.innerHTML = `
+                    <span class="text-emerald-700 font-bold flex items-center gap-1">
+                        🎉 Chúc mừng! Đơn hàng được <b>FREESHIP</b>
+                    </span>
+                    <span class="text-emerald-700 font-bold">100%</span>
+                `;
+            } else {
+                let remaining = FREESHIP_THRESHOLD - subtotal;
+                let progressPercent = Math.min(100, Math.round((subtotal / FREESHIP_THRESHOLD) * 100));
+                freeshipProgressBar.style.width = `${progressPercent}%`;
+                freeshipProgressBar.className = 'h-full bg-gradient-to-r from-orange-500 to-amber-500 transition-all duration-500';
+                freeshipStatusText.innerHTML = `
+                    <span class="text-slate-700">Mua thêm <b class="text-orange-600">${formatVND(remaining)}</b> để được FREESHIP</span>
+                    <span class="text-orange-600 font-bold">${progressPercent}%</span>
+                `;
+            }
+
+            // Subtotal / Fee / Grand total
+            document.getElementById('cartSubtotal').innerText = formatVND(subtotal);
+            document.getElementById('cartShippingFee').innerHTML = (totalItems === 0) 
+                ? '0đ' 
+                : (isFreeShip ? '<span class="text-emerald-600 font-bold line-through mr-1">20.000đ</span> <span class="text-emerald-600 font-black">Miễn phí</span>' : '20.000đ');
+            document.getElementById('cartGrandTotal').innerText = formatVND(grandTotal);
+
+            // Render Cart Item List
+            const itemListContainer = document.getElementById('cartItemList');
+            const emptyState = document.getElementById('cartEmptyState');
+            const cartFooter = document.getElementById('cartFooter');
+
+            if (totalItems === 0) {
+                itemListContainer.innerHTML = '';
+                itemListContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                cartFooter.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                itemListContainer.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                cartFooter.classList.remove('opacity-50', 'pointer-events-none');
+
+                itemListContainer.innerHTML = Object.entries(cart).map(([idStr, qty]) => {
+                    const id = parseInt(idStr);
+                    const prod = products.find(p => p.id === id);
+                    if (!prod || qty <= 0) return '';
+                    return `
+                    <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-slate-100 shadow-2xs">
+                        <img src="${prod.image}" class="w-16 h-16 rounded-xl object-cover" alt="${prod.name}">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-xs sm:text-sm text-slate-800 truncate">${prod.name}</h4>
+                            <p class="text-xs font-black text-orange-600 mt-0.5">${formatVND(prod.price)}</p>
+                            
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center bg-slate-100 rounded-lg p-0.5">
+                                    <button onclick="updateQty(${prod.id}, -1)" class="w-6 h-6 flex items-center justify-center font-bold text-slate-600 hover:bg-slate-200 rounded text-xs transition-colors">−</button>
+                                    <span class="w-6 text-center text-xs font-bold text-slate-800">${qty}</span>
+                                    <button onclick="updateQty(${prod.id}, 1)" class="w-6 h-6 flex items-center justify-center font-bold text-slate-600 hover:bg-slate-200 rounded text-xs transition-colors">+</button>
+                                </div>
+                                <button onclick="removeItem(${prod.id})" class="text-slate-400 hover:text-rose-500 text-xs p-1" title="Xoá món">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // DRAWER CONTROLS
+        function toggleCartDrawer(open) {
+            const modal = document.getElementById('cartModal');
+            const panel = document.getElementById('cartPanel');
+
+            if (open) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                modal.classList.add('pointer-events-auto', 'opacity-100');
+                panel.classList.remove('translate-x-full');
+            } else {
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    modal.classList.remove('pointer-events-auto', 'opacity-100');
+                    modal.classList.add('pointer-events-none', 'opacity-0');
+                }, 200);
+            }
+        }
+
+        // CHECKOUT DIALOG CONTROLS
+        function openCheckoutModal() {
+            let totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+            if (totalItems === 0) {
+                alert('Giỏ hàng chưa có món nào! Hãy chọn vài món nhé.');
+                return;
+            }
+            toggleCartDrawer(false);
+            const checkoutModal = document.getElementById('checkoutModal');
+            checkoutModal.classList.remove('hidden');
+            setTimeout(() => {
+                checkoutModal.classList.remove('opacity-0');
+                document.getElementById('checkoutDialogBox').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeCheckoutModal() {
+            const checkoutModal = document.getElementById('checkoutModal');
+            checkoutModal.classList.add('opacity-0');
+            document.getElementById('checkoutDialogBox').classList.add('scale-95');
+            setTimeout(() => {
+                checkoutModal.classList.add('hidden');
+            }, 200);
+        }
+
+        function handlePlaceOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const note = document.getElementById('custNote').value.trim();
+
+            let subtotal = 0;
+            let summaryItems = [];
+
+            for (const [idStr, qty] of Object.entries(cart)) {
+                const prod = products.find(p => p.id === parseInt(idStr));
+                if (prod && qty > 0) {
+                    subtotal += prod.price * qty;
+                    summaryItems.push(`- ${qty}x ${prod.name}`);
+                }
+            }
+
+            const isFree = subtotal >= FREESHIP_THRESHOLD;
+            const shipFee = isFree ? 0 : DEFAULT_SHIPPING_FEE;
+            const finalTotal = subtotal + shipFee;
+
+            alert(`🎉 ĐẶT HÀNG THÀNH CÔNG!\n\nCảm ơn bạn: ${name} (${phone})\nĐịa chỉ nhận: ${address}\n\nĐơn hàng:\n${summaryItems.join('\n')}\n\nTổng thanh toán: ${formatVND(finalTotal)} ${isFree ? '(Đã Freeship)' : ''}\n${note ? `Ghi chú: ${note}` : ''}\n\nTiệm sẽ liên hệ và giao ngay trong 25 phút!`);
+
+            // Reset cart
+            cart = {};
+            closeCheckoutModal();
+            updateCartUI();
+            renderProducts('all');
+        }
+
+        // TOAST NOTIFICATION
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastSuccess');
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-[-100px]', 'opacity-0');
+            }, 2200);
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
