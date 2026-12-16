@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiệm Nhà Mây - Trà Sữa & Thức Uống Tươi Mát</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6EE',
+              200: '#F4ECE1',
+              300: '#EBDDC9',
+              400: '#DEC9AE',
+            },
+            latte: {
+              300: '#C8A992',
+              400: '#B69277',
+              500: '#9E775B',
+              600: '#7F5B41',
+              700: '#5F412C',
+              800: '#442C1D',
+            },
+            pastel: {
+              pink: '#FBE8E5',
+              peach: '#FDEBD9',
+              matcha: '#EBF2E8',
+              orange: '#E37A53',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Playfair Display"', 'serif'],
+            brand: ['"Quicksand"', 'sans-serif']
+          },
+          boxShadow: {
+            'soft': '0 8px 30px rgba(138, 97, 68, 0.07)',
+            'hover': '0 15px 35px rgba(138, 97, 68, 0.12)',
+            'cart': '0 -8px 25px rgba(95, 65, 44, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Ẩn thanh cuộn nhưng vẫn cuộn được */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-latte-800 font-sans antialiased selection:bg-latte-300 selection:text-white pb-28 md:pb-20">
+
+  <!-- ================= TOP ANNOUNCEMENT ================= -->
+  <div class="bg-cream-300/60 backdrop-blur text-latte-700 text-xs sm:text-sm py-2 px-4 text-center font-medium border-b border-cream-300 flex items-center justify-center gap-2">
+    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-white text-latte-600 shadow-sm">
+      <i class="fa-solid fa-cloud text-pastel-orange mr-1"></i> Ưu đãi hôm nay
+    </span>
+    <span>Giảm 15% cho đơn hàng đầu tiên qua Menu Web • Mã: <strong>NHAMAY15</strong></span>
+  </div>
+
+  <!-- ================= HEADER / HERO ================= -->
+  <header class="max-w-6xl mx-auto px-4 pt-6 pb-4">
+    <div class="bg-cream-50 rounded-3xl p-6 sm:p-8 border border-cream-200/80 shadow-soft relative overflow-hidden">
+      <!-- Decor Cloud Shapes -->
+      <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-pastel-peach/60 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute left-1/3 -top-12 w-40 h-40 bg-pastel-pink/50 rounded-full blur-xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <!-- Logo & Story -->
+        <div class="flex flex-col sm:flex-row items-center gap-5">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-cream-300 to-cream-100 p-1 shadow-inner flex items-center justify-center">
+            <div class="w-full h-full rounded-xl bg-white flex flex-col items-center justify-center text-latte-600 border border-cream-200">
+              <i class="fa-solid fa-mug-hot text-2xl text-latte-500"></i>
+              <span class="font-brand font-bold text-[11px] tracking-wider mt-1 text-latte-700">NHÀ MÂY</span>
+            </div>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-cream-200/80 rounded-full text-xs font-medium text-latte-600 mb-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Đang mở cửa • 08:30 - 22:30
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-display font-semibold text-latte-800 tracking-tight">
+              Tiệm Trà Sữa Nhà Mây
+            </h1>
+            <p class="text-latte-500 text-sm mt-1 max-w-md">
+              Chắt chiu hương lá trà mộc nguyên bản kết hợp kem sữa béo dịu nhẹ tựa tầng mây.
+            </p>
+          </div>
+        </div>
+
+        <!-- Meta Info & Delivery Badge -->
+        <div class="flex flex-wrap md:flex-col items-center md:items-end justify-center gap-2 text-xs sm:text-sm text-latte-600">
+          <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-cream-200 shadow-sm">
+            <i class="fa-solid fa-location-dot text-pastel-orange"></i>
+            <span>124 Hoàng Cầu, Đống Đa, HN</span>
+          </div>
+          <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-cream-200 shadow-sm">
+            <i class="fa-solid fa-phone text-emerald-600"></i>
+            <span>Hotline: 0988.234.567</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-6xl mx-auto px-4 mt-2">
+
+    <!-- SEARCH & FILTER BAR -->
+    <div class="sticky top-2 z-30 mb-6 bg-cream-100/95 backdrop-blur-md py-3 transition-all">
+      <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+        
+        <!-- Category Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto no-scrollbar pb-1 sm:pb-0">
+          <button onclick="filterCategory('all')" id="tab-all" class="category-btn active px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-latte-600 text-white shadow-sm">
+            ✨ Tất cả
+          </button>
+          <button onclick="filterCategory('trasua')" id="tab-trasua" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-latte-600 border border-cream-300 hover:bg-cream-200">
+            🧋 Trà Sữa
+          </button>
+          <button onclick="filterCategory('traicay')" id="tab-traicay" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-latte-600 border border-cream-300 hover:bg-cream-200">
+            🍑 Trà Trái Cây
+          </button>
+          <button onclick="filterCategory('topping')" id="tab-topping" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-latte-600 border border-cream-300 hover:bg-cream-200">
+            🍮 Topping Thơm Béo
+          </button>
+        </div>
+
+        <!-- Quick Search Field -->
+        <div class="relative w-full sm:w-64">
+          <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Tìm món bạn thích..." class="w-full bg-white border border-cream-300 text-xs sm:text-sm rounded-2xl pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-latte-400 placeholder:text-latte-300 transition">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-latte-400 text-xs"></i>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= PRODUCTS GRID ================= -->
+    <section>
+      <!-- Section Title Dynamic -->
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="sectionTitle" class="text-lg sm:text-xl font-display font-semibold text-latte-800 flex items-center gap-2">
+          <span>Danh Sách Đồ Uống</span>
+          <span class="text-xs font-sans font-normal text-latte-400" id="itemCount">(12 món)</span>
+        </h2>
+        <span class="text-xs text-latte-400 hidden sm:inline-block">* Nhấp vào món để chọn đường, đá và topping</span>
+      </div>
+
+      <!-- Grid list -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Javascript renders cards here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16">
+        <div class="w-16 h-16 mx-auto mb-3 bg-cream-200 rounded-full flex items-center justify-center text-latte-400 text-2xl">
+          <i class="fa-solid fa-cookie-bite"></i>
+        </div>
+        <p class="text-latte-600 font-medium">Không tìm thấy món nước nào phù hợp!</p>
+        <p class="text-latte-400 text-xs mt-1">Hãy thử tìm với tên gọi khác bạn nhé.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FLOATING CART SUMMARY BAR (MOBILE & DESKTOP) ================= -->
+  <div id="floatingCart" class="fixed bottom-4 left-4 right-4 max-w-2xl mx-auto z-40 transition-all transform translate-y-32 duration-300">
+    <div class="bg-latte-700/95 backdrop-blur-md text-white rounded-2xl p-3 sm:p-4 shadow-2xl flex items-center justify-between border border-latte-600">
+      <div class="flex items-center gap-3">
+        <div class="relative w-11 h-11 rounded-xl bg-latte-600 flex items-center justify-center text-cream-100 shadow-inner">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+          <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 bg-pastel-orange text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+        </div>
+        <div>
+          <p class="text-xs text-cream-300 font-medium">Tạm tính giỏ hàng</p>
+          <p id="cartTotalSum" class="font-bold text-base sm:text-lg text-cream-50 font-sans">0đ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleCartModal(true)" class="bg-latte-500 hover:bg-latte-400 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm">
+          <span>Xem Giỏ</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CUSTOMIZE & ADD TO CART MODAL ================= -->
+  <div id="customModal" class="fixed inset-0 bg-latte-800/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden p-0 sm:p-4 opacity-0 transition-opacity duration-200">
+    <div class="bg-cream-50 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transform translate-y-10 sm:translate-y-0 transition-transform">
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 border-b border-cream-200 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-3">
+          <img id="modalImg" src="" alt="Drink" class="w-12 h-12 rounded-xl object-cover border border-cream-200">
+          <div>
+            <h3 id="modalTitle" class="font-bold text-base sm:text-lg text-latte-800 leading-tight">Tên Món</h3>
+            <p id="modalPrice" class="text-xs sm:text-sm font-bold text-latte-600">35.000đ</p>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cream-200 text-latte-600 hover:bg-cream-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1 text-sm text-latte-700">
+        
+        <!-- Size Selection (Only for drinks) -->
+        <div id="sizeSection">
+          <label class="block font-bold text-xs uppercase tracking-wider text-latte-500 mb-2">Chọn Size</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="size-option flex items-center justify-between p-3 rounded-xl border border-cream-300 cursor-pointer hover:bg-cream-100 transition">
+              <div class="flex items-center gap-2">
+                <input type="radio" name="optSize" value="M" checked class="accent-latte-600">
+                <span class="font-semibold text-xs sm:text-sm">Size Vừa (M)</span>
+              </div>
+              <span class="text-xs text-latte-400">+0đ</span>
+            </label>
+            <label class="size-option flex items-center justify-between p-3 rounded-xl border border-cream-300 cursor-pointer hover:bg-cream-100 transition">
+              <div class="flex items-center gap-2">
+                <input type="radio" name="optSize" value="L" class="accent-latte-600">
+                <span class="font-semibold text-xs sm:text-sm">Size Lớn (L)</span>
+              </div>
+              <span class="text-xs text-latte-500 font-medium">+6.000đ</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sweetness (Sugar Level) -->
+        <div id="sugarSection">
+          <label class="block font-bold text-xs uppercase tracking-wider text-latte-500 mb-2">Lượng Ngọt (Đường)</label>
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <label class="border border-cream-300 rounded-xl p-2 cursor-pointer hover:bg-cream-100 has-[:checked]:bg-latte-600 has-[:checked]:text-white has-[:checked]:border-latte-600 transition text-xs font-semibold">
+              <input type="radio" name="optSugar" value="100%" checked class="hidden"> 100%
+            </label>
+            <label class="border border-cream-300 rounded-xl p-2 cursor-pointer hover:bg-cream-100 has-[:checked]:bg-latte-600 has-[:checked]:text-white has-[:checked]:border-latte-600 transition text-xs font-semibold">
+              <input type="radio" name="optSugar" value="70%" class="hidden"> 70%
+            </label>
+            <label class="border border-cream-300 rounded-xl p-2 cursor-pointer hover:bg-cream-100 has-[:checked]:bg-latte-600 has-[:checked]:text-white has-[:checked]:border-latte-600 transition text-xs font-semibold">
+              <input type="radio" name="optSugar" value="50%" class="hidden"> 50%
+            </label>
+            <label class="border border-cream-300 rounded-xl p-2 cursor-pointer hover:bg-cream-100 has-[:checked]:bg-latte-600 has-[:checked]:text-white has-[:checked]:border-latte-600 transition text-xs font-semibold">
+              <input type="radio" name="optSugar" value="30%" class="hidden"> 30%
+            </label>
+          </div>
+        </div>
+
+        <!-- Ice Level -->
+        <div id="iceSection">
+          <label class="block font-bold text-xs uppercase tracking-wider text-latte-500 mb-2">Lượng Đá</label>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <label class="border border-cream-300 rounded-xl p-2 cursor-pointer hover:bg-cream-100 has-[:checked]:bg-latte-600 has-[:checked]:text-white has-[:checked]:border-latte-600 transition text-xs font-semibold">
+              <input type="radio" name="optIce" value="100% Đá" checked class="hidden"> Đủ đá
+            </label>
+            <label class="border border-cream-300 rounded-xl p-2 cursor-pointer hover:bg-cream-100 has-[:checked]:bg-latte-600 has-[:checked]:text-white has-[:checked]:border-latte-600 transition text-xs font-semibold">
+              <input type="radio" name="optIce" value="50% Đá" class="hidden"> 50% Đá
+            </label>
+            <label class="border border-cream-300 rounded-xl p-2 cursor-pointer hover:bg-cream-100 has-[:checked]:bg-latte-600 has-[:checked]:text-white has-[:checked]:border-latte-600 transition text-xs font-semibold">
+              <input type="radio" name="optIce" value="Không đá" class="hidden"> Không đá
+            </label>
+          </div>
+        </div>
+
+        <!-- Extra Toppings -->
+        <div id="toppingSection">
+          <label class="block font-bold text-xs uppercase tracking-wider text-latte-500 mb-2">Thêm Topping Yêu Thích</label>
+          <div class="space-y-2" id="modalToppingList">
+            <!-- Dynamic JS checkboxes -->
+          </div>
+        </div>
+
+        <!-- Ghi chú đặc biệt -->
+        <div>
+          <label class="block font-bold text-xs uppercase tracking-wider text-latte-500 mb-1">Ghi chú cho quán</label>
+          <input type="text" id="modalNote" placeholder="Ví dụ: Trà đậm vị, ít trân châu..." class="w-full bg-white border border-cream-300 rounded-xl p-2.5 text-xs focus:ring-1 focus:ring-latte-500 outline-none">
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Action -->
+      <div class="p-4 bg-white border-t border-cream-200 flex items-center justify-between gap-4">
+        <!-- Quantity counter -->
+        <div class="flex items-center border border-cream-300 rounded-xl bg-cream-50 p-1">
+          <button onclick="changeModalQty(-1)" class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center font-bold text-latte-600 hover:bg-cream-100">-</button>
+          <span id="modalQtyDisplay" class="w-10 text-center font-bold text-latte-800 text-sm">1</span>
+          <button onclick="changeModalQty(1)" class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center font-bold text-latte-600 hover:bg-cream-100">+</button>
+        </div>
+
+        <!-- Add Button -->
+        <button onclick="confirmAddToCart()" class="flex-1 bg-latte-600 hover:bg-latte-700 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center justify-between">
+          <span>Thêm vào đơn</span>
+          <span id="modalSubtotal">35.000đ</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= CART & CHECKOUT DRAWER ================= -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 bg-latte-900/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+    <div class="fixed right-0 top-0 bottom-0 w-full sm:max-w-md bg-cream-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300" id="drawerBody">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-cream-300 bg-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-cloud text-pastel-orange text-lg"></i>
+          <h2 class="font-display font-semibold text-lg text-latte-800">Đơn Hàng Của Bạn</h2>
+        </div>
+        <button onclick="toggleCartModal(false)" class="w-8 h-8 rounded-full bg-cream-100 text-latte-500 hover:bg-cream-200 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Drawer List Items -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- JS renders items here -->
+      </div>
+
+      <!-- Drawer Checkout Footer -->
+      <div class="p-5 bg-white border-t border-cream-300 space-y-3">
+        <div class="space-y-1.5 text-xs text-latte-600">
+          <div class="flex justify-between">
+            <span>Tiền nước:</span>
+            <span id="summarySubtotal" class="font-medium text-latte-800">0đ</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Phí đóng gói & giao hàng:</span>
+            <span class="text-emerald-600 font-medium">Miễn phí</span>
+          </div>
+          <div class="border-t border-cream-200 pt-2 flex justify-between text-base font-bold text-latte-800">
+            <span>Tổng cộng:</span>
+            <span id="summaryTotal" class="text-latte-700 font-bold">0đ</span>
+          </div>
+        </div>
+
+        <!-- Quick Form -->
+        <div class="space-y-2 pt-2">
+          <input type="text" id="custName" placeholder="Tên người nhận (ví dụ: Bé Mây)" class="w-full text-xs bg-cream-50 border border-cream-300 rounded-xl px-3 py-2.5 outline-none focus:border-latte-500">
+          <input type="tel" id="custPhone" placeholder="Số điện thoại nhận hàng" class="w-full text-xs bg-cream-50 border border-cream-300 rounded-xl px-3 py-2.5 outline-none focus:border-latte-500">
+          <input type="text" id="custAddress" placeholder="Địa chỉ giao hoặc ghi chú bàn ngồi" class="w-full text-xs bg-cream-50 border border-cream-300 rounded-xl px-3 py-2.5 outline-none focus:border-latte-500">
+        </div>
+
+        <!-- Button Đặt Hàng -->
+        <button onclick="submitOrder()" class="w-full bg-gradient-to-r from-latte-600 to-latte-700 hover:from-latte-700 hover:to-latte-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+          <span>Xác Nhận Đặt Hàng Nhanh</span>
+        </button>
+        <p class="text-[11px] text-center text-latte-400">Tiệm sẽ liên hệ xác nhận đơn trong 3 phút qua điện thoại/Zalo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SUCCESS TOAST ================= -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-latte-800 text-cream-50 px-5 py-3 rounded-2xl shadow-2xl z-50 flex items-center gap-3 transition-all duration-300 transform -translate-y-20 opacity-0 pointer-events-none">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toastMsg" class="text-xs sm:text-sm font-medium">Đã thêm món vào giỏ hàng!</span>
+  </div>
+
+  <!-- ================= SCRIPT LOGIC ================= -->
+  <script>
+    // --- DATABASE MẪU (Menu Data) ---
+    const MENU_DATA = [
+      // 1. Trà sữa
+      {
+        id: 1,
+        name: "Trà Sữa Mây Nướng Đậm Vị",
+        category: "trasua",
+        categoryName: "Trà Sữa",
+        price: 38000,
+        badge: "Bán chạy nhất",
+        desc: "Lá trà nướng hun khói kết hợp kem sữa béo nhẹ đặc trưng thương hiệu Nhà Mây.",
+        image: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Trà Sữa Ô Long Lài Sữa Tươi",
+        category: "trasua",
+        categoryName: "Trà Sữa",
+        price: 36000,
+        badge: "Khuyên thử",
+        desc: "Hương hoa lài thanh khiết, sữa tươi tiệt trùng dịu nhẹ không hề ngấy ngọt.",
+        image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Thiết Quan Âm Kem Cheese Phô Mai",
+        category: "trasua",
+        categoryName: "Trà Sữa",
+        price: 45000,
+        badge: "Đặc biệt",
+        desc: "Trà Thiết Quan Âm đậm hậu vị chát nhẹ đượm cùng lớp kem cheese mằn mặn bông xốp.",
+        image: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Trà Sữa Hạnh Nhân Trân Châu Sợi",
+        category: "trasua",
+        categoryName: "Trà Sữa",
+        price: 42000,
+        badge: null,
+        desc: "Bùi ngậy thơm lừng hạnh nhân nướng kèm sợi trân châu dai giòn vui miệng.",
+        image: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // 2. Trà trái cây
+      {
+        id: 5,
+        name: "Trà Đào Cam Sả Mây Bay",
+        category: "traicay",
+        categoryName: "Trà Trái Cây",
+        price: 39000,
+        badge: "Giải nhiệt",
+        desc: "Vị đào thanh mát, cam vàng mọng nước hòa quyện cùng sả tươi đập dập thơm sảng khoái.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Trà Dâu Tằm Pha Lê Tuyết",
+        category: "traicay",
+        categoryName: "Trà Trái Cây",
+        price: 42000,
+        badge: "Mới ra mắt",
+        desc: "Dâu tằm Đà Lạt rim mứt thủ công, vị chua ngọt đánh thức năng lượng tức thì.",
+        image: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "Trà Mãng Cầu Tươi Hạt Chia",
+        category: "traicay",
+        categoryName: "Trà Trái Cây",
+        price: 45000,
+        badge: "Hot Trend",
+        desc: "Từng múi mãng cầu xiêm chua dịu ngập tràn cùng hạt chia giàu dinh dưỡng.",
+        image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "Trà Ổi Hồng Chanh Leo Tuyết Trắng",
+        category: "traicay",
+        categoryName: "Trà Trái Cây",
+        price: 38000,
+        badge: null,
+        desc: "Hương ổi hồng xá lị nồng nàn quyện cùng chút cốt chanh dây mọng nước thơm mát.",
+        image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // 3. Topping
+      {
+        id: 9,
+        name: "Trân Châu Hoàng Kim Dẻo Nấu Mật",
+        category: "topping",
+        categoryName: "Topping",
+        price: 8000,
+        badge: "Yêu thích",
+        desc: "Trân châu mềm dai nấu liu riu với mật ong hoa nhãn vàng óng.",
+        image: "https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 10,
+        name: "Kem Cheese Tươi Phô Mai Béo",
+        category: "topping",
+        categoryName: "Topping",
+        price: 12000,
+        badge: "Khuyên thử",
+        desc: "Lớp milk foam kem béo bùi từ phô mai Anchor New Zealand.",
+        image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 11,
+        name: "Pudding Trứng Gà Mềm Mịn",
+        category: "topping",
+        categoryName: "Topping",
+        price: 10000,
+        badge: null,
+        desc: "Pudding nhà làm mềm mịn, thơm mùi trứng và vani tan ngay trên đầu lưỡi.",
+        image: "https://images.unsplash.com/photo-1517427294546-5aa121f68e8a?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 12,
+        name: "Thạch Củ Năng Bọc Bột Lọc Lá Dứa",
+        category: "topping",
+        categoryName: "Topping",
+        price: 9000,
+        badge: null,
+        desc: "Củ năng tươi ngọt giòn sần sật bọc lớp bột ngọc bích hương lá nếp tự nhiên.",
+        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    // TOPPING OPTIONS CHO CUSTOM MODAL
+    const AVAILABLE_TOPPINGS = [
+      { id: "tp1", name: "Trân Châu Hoàng Kim", price: 8000 },
+      { id: "tp2", name: "Kem Cheese Phô Mai", price: 12000 },
+      { id: "tp3", name: "Pudding Trứng", price: 10000 },
+      { id: "tp4", name: "Thạch Củ Năng Lá Dứa", price: 9000 }
+    ];
+
+    // --- STATE MANAGEMENT ---
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let cart = [];
+    let activeDrink = null;
+    let modalQuantity = 1;
+
+    // --- INITIALIZATION ---
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      renderModalToppingCheckboxes();
+    });
+
+    // Helper: Định dạng tiền Việt Nam
+    function formatMoney(amount) {
+      return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
+    }
+
+    // --- RENDER PRODUCTS ---
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const emptyState = document.getElementById("emptyState");
+      const countEl = document.getElementById("itemCount");
+      
+      const filtered = MENU_DATA.filter(item => {
+        const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      countEl.innerText = `(${filtered.length} món)`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-cream-200/90 shadow-soft hover:shadow-hover transition duration-300 flex flex-col justify-between group">
+          <div>
+            <!-- Image with badges -->
+            <div class="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden bg-cream-100 mb-3.5">
+              <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              
+              ${item.badge ? `
+                <span class="absolute top-2.5 left-2.5 text-[11px] font-bold px-2.5 py-1 rounded-xl shadow-sm ${
+                  item.badge.includes('Hot') || item.badge.includes('chạy') ? 'bg-amber-500 text-white' : 'bg-latte-700 text-white'
+                }">
+                  ${item.badge}
+                </span>
+              ` : ''}
+
+              <span class="absolute bottom-2.5 right-2.5 text-[11px] font-semibold bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-lg text-latte-600 shadow-sm">
+                ${item.categoryName}
+              </span>
+            </div>
+
+            <!-- Content -->
+            <h3 class="font-display font-semibold text-base sm:text-lg text-latte-800 line-clamp-1 group-hover:text-latte-600 transition">
+              ${item.name}
+            </h3>
+            <p class="text-xs text-latte-400 mt-1 line-clamp-2 leading-relaxed">
+              ${item.desc}
+            </p>
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="mt-4 pt-3 border-t border-cream-200/60 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-latte-400 block -mb-0.5">Giá chỉ từ</span>
+              <span class="text-base sm:text-lg font-bold text-latte-700 font-sans tracking-tight">${formatMoney(item.price)}</span>
+            </div>
+
+            <button onclick="openCustomizeModal(${item.id})" class="inline-flex items-center gap-1.5 bg-cream-200 hover:bg-latte-600 text-latte-700 hover:text-white px-3.5 py-2 rounded-xl text-xs font-bold transition duration-200 shadow-sm active:scale-95">
+              <span>Chọn món</span>
+              <i class="fa-solid fa-plus text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- TAB FILTERING ---
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('bg-latte-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-white', 'text-latte-600');
+      });
+
+      const activeBtn = document.getElementById(`tab-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-latte-600', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('bg-white', 'text-latte-600');
+      }
+
+      // Title change
+      const titleEl = document.getElementById('sectionTitle');
+      if (cat === 'trasua') titleEl.innerHTML = `<span>Trà Sữa Thơm Béo</span>`;
+      else if (cat === 'traicay') titleEl.innerHTML = `<span>Trà Trái Cây Tươi Mát</span>`;
+      else if (cat === 'topping') titleEl.innerHTML = `<span>Topping Thơm Ngon</span>`;
+      else titleEl.innerHTML = `<span>Danh Sách Đồ Uống</span>`;
+
+      renderProducts();
+    }
+
+    // --- SEARCH ---
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value.trim();
+      renderProducts();
+    }
+
+    // --- MODAL CUSTOMIZE LOGIC ---
+    function renderModalToppingCheckboxes() {
+      const container = document.getElementById('modalToppingList');
+      container.innerHTML = AVAILABLE_TOPPINGS.map(tp => `
+        <label class="flex items-center justify-between p-2.5 rounded-xl border border-cream-200 hover:bg-cream-100 cursor-pointer transition">
+          <div class="flex items-center gap-2">
+            <input type="checkbox" value="${tp.id}" data-name="${tp.name}" data-price="${tp.price}" onchange="calculateModalPrice()" class="topping-check accent-latte-600 rounded">
+            <span class="text-xs font-medium text-latte-700">${tp.name}</span>
+          </div>
+          <span class="text-xs text-latte-500">+${formatMoney(tp.price)}</span>
+        </label>
+      `).join('');
+    }
+
+    function openCustomizeModal(itemId) {
+      const item = MENU_DATA.find(i => i.id === itemId);
+      if (!item) return;
+
+      activeDrink = item;
+      modalQuantity = 1;
+      document.getElementById('modalQtyDisplay').innerText = modalQuantity;
+      document.getElementById('modalTitle').innerText = item.name;
+      document.getElementById('modalPrice').innerText = formatMoney(item.price);
+      document.getElementById('modalImg').src = item.image;
+      document.getElementById('modalNote').value = "";
+
+      // Ẩn bớt tuỳ chọn nếu là Topping đứng độc lập
+      const isToppingOnly = item.category === 'topping';
+      document.getElementById('sizeSection').style.display = isToppingOnly ? 'none' : 'block';
+      document.getElementById('sugarSection').style.display = isToppingOnly ? 'none' : 'block';
+      document.getElementById('iceSection').style.display = isToppingOnly ? 'none' : 'block';
+      document.getElementById('toppingSection').style.display = isToppingOnly ? 'none' : 'block';
+
+      // Reset radio buttons & checkboxes
+      document.querySelectorAll('input[name="optSize"]')[0].checked = true;
+      document.querySelectorAll('input[name="optSugar"]')[0].checked = true;
+      document.querySelectorAll('input[name="optIce"]')[0].checked = true;
+      document.querySelectorAll('.topping-check').forEach(c => c.checked = false);
+
+      calculateModalPrice();
+
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modal.firstElementChild.classList.remove('translate-y-10');
+      }, 10);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('opacity-0');
+      modal.firstElementChild.classList.add('translate-y-10');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 200);
+    }
+
+    function changeModalQty(delta) {
+      modalQuantity += delta;
+      if (modalQuantity < 1) modalQuantity = 1;
+      document.getElementById('modalQtyDisplay').innerText = modalQuantity;
+      calculateModalPrice();
+    }
+
+    function calculateModalPrice() {
+      if (!activeDrink) return;
+      let unitPrice = activeDrink.price;
+
+      if (activeDrink.category !== 'topping') {
+        const sizeSelected = document.querySelector('input[name="optSize"]:checked').value;
+        if (sizeSelected === 'L') unitPrice += 6000;
+
+        document.querySelectorAll('.topping-check:checked').forEach(tp => {
+          unitPrice += parseInt(tp.dataset.price);
+        });
+      }
+
+      const total = unitPrice * modalQuantity;
+      document.getElementById('modalSubtotal').innerText = formatMoney(total);
+      return { unitPrice, total };
+    }
+
+    // Thêm món vào Giỏ Hàng
+    function confirmAddToCart() {
+      const { unitPrice, total } = calculateModalPrice();
+      let chosenOptions = [];
+
+      if (activeDrink.category !== 'topping') {
+        const size = document.querySelector('input[name="optSize"]:checked').value;
+        const sugar = document.querySelector('input[name="optSugar"]:checked').value;
+        const ice = document.querySelector('input[name="optIce"]:checked').value;
+
+        let toppings = [];
+        document.querySelectorAll('.topping-check:checked').forEach(tp => {
+          toppings.push(tp.dataset.name);
+        });
+
+        chosenOptions.push(`Size ${size}`, `${sugar} đường`, `${ice}`);
+        if (toppings.length > 0) {
+          chosenOptions.push("Topping: " + toppings.join(', '));
+        }
+      }
+
+      const note = document.getElementById('modalNote').value.trim();
+      if (note) chosenOptions.push(`Ghi chú: "${note}"`);
+
+      // Add to array
+      cart.push({
+        cartItemId: Date.now(),
+        id: activeDrink.id,
+        name: activeDrink.name,
+        image: activeDrink.image,
+        unitPrice: unitPrice,
+        quantity: modalQuantity,
+        totalPrice: total,
+        customSummary: chosenOptions.join(' • ')
+      });
+
+      closeModal();
+      updateCartUI();
+      showToast(`Đã thêm "${activeDrink.name}" vào giỏ`);
+    }
+
+    // --- CART UI UPDATE ---
+    function updateCartUI() {
+      const floatingBar = document.getElementById('floatingCart');
+      const badge = document.getElementById('cartCountBadge');
+      const totalSum = document.getElementById('cartTotalSum');
+      const drawerList = document.getElementById('cartItemsContainer');
+      const summarySub = document.getElementById('summarySubtotal');
+      const summaryTot = document.getElementById('summaryTotal');
+
+      const totalItemsCount = cart.reduce((acc, cur) => acc + cur.quantity, 0);
+      const grandTotal = cart.reduce((acc, cur) => acc + cur.totalPrice, 0);
+
+      badge.innerText = totalItemsCount;
+      totalSum.innerText = formatMoney(grandTotal);
+      summarySub.innerText = formatMoney(grandTotal);
+      summaryTot.innerText = formatMoney(grandTotal);
+
+      // Ẩn hiện thanh nổi
+      if (totalItemsCount > 0) {
+        floatingBar.classList.remove('translate-y-32');
+      } else {
+        floatingBar.classList.add('translate-y-32');
+      }
+
+      // Render danh sách trong Drawer
+      if (cart.length === 0) {
+        drawerList.innerHTML = `
+          <div class="text-center py-12 text-latte-400">
+            <i class="fa-solid fa-basket-shopping text-4xl mb-2 opacity-50"></i>
+            <p class="text-xs">Giỏ hàng của bạn đang trống!</p>
+          </div>
+        `;
+        return;
+      }
+
+      drawerList.innerHTML = cart.map(item => `
+        <div class="bg-white p-3 rounded-2xl border border-cream-200 flex gap-3 shadow-sm relative">
+          <img src="${item.image}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+          <div class="flex-1 pr-6">
+            <h4 class="font-bold text-xs sm:text-sm text-latte-800">${item.name}</h4>
+            <p class="text-[11px] text-latte-400 mt-0.5 leading-snug">${item.customSummary || 'Không ghi chú'}</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-xs font-bold text-latte-600">${formatMoney(item.totalPrice)}</span>
+              <span class="text-[11px] font-semibold text-latte-400">x${item.quantity}</span>
+            </div>
+          </div>
+          <button onclick="removeCartItem(${item.cartItemId})" class="absolute top-2.5 right-2.5 text-latte-300 hover:text-rose-500 w-6 h-6 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeCartItem(cartItemId) {
+      cart = cart.filter(i => i.cartItemId !== cartItemId);
+      updateCartUI();
+    }
+
+    // Drawer Cart Slide Toggle
+    function toggleCartModal(show) {
+      const drawer = document.getElementById('cartDrawer');
+      const body = document.getElementById('drawerBody');
+      if (show) {
+        drawer.classList.remove('hidden');
+        setTimeout(() => {
+          drawer.classList.remove('opacity-0');
+          body.classList.remove('translate-x-full');
+        }, 10);
+      } else {
+        drawer.classList.add('opacity-0');
+        body.classList.add('translate-x-full');
+        setTimeout(() => {
+          drawer.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    // Toast Alert
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = message;
+      toast.classList.remove('-translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('-translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    // Submit Order Simulation
+    function submitOrder() {
+      if (cart.length === 0) {
+        alert("Giỏ hàng của bạn đang trống! Hãy thêm món trước nha.");
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+
+      if (!name || !phone) {
+        alert("Vui lòng nhập Tên và Số điện thoại nhận hàng để quán giao nhanh nhất nhé!");
+        return;
+      }
+
+      const grandTotal = cart.reduce((acc, cur) => acc + cur.totalPrice, 0);
+
+      // Sweet success notification
+      alert(`🎉 ĐẶT HÀNG THÀNH CÔNG!\nCảm ơn bạn ${name} đã ủng hộ Tiệm Nhà Mây.\nTổng đơn: ${formatMoney(grandTotal)}\nNhân viên sẽ gọi ngay vào SĐT ${phone} để giao hàng!`);
+
+      // Reset
+      cart = [];
+      updateCartUI();
+      toggleCartModal(false);
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custAddress').value = '';
+    }
+  </script>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="mt-20 border-t border-cream-300 bg-cream-50/80 py-10 text-center text-latte-500 text-xs">
+    <div class="max-w-4xl mx-auto px-4 space-y-3">
+      <div class="flex items-center justify-center gap-2 font-brand font-bold text-latte-700 text-sm">
+        <i class="fa-solid fa-cloud text-pastel-orange"></i>
+        <span>TIỆM TRÀ SỮA NHÀ MÂY</span>
+      </div>
+      <p class="max-w-md mx-auto text-latte-400">
+        Trao gửi vị ngọt dịu nhẹ, bình yên trong từng tách trà thơm. Rất hân hạnh được đồng hành cùng những giây phút thư thái của bạn.
+      </p>
+      <div class="flex justify-center gap-4 pt-2 text-latte-400">
+        <a href="#" class="hover:text-latte-700 transition"><i class="fa-brands fa-facebook text-base"></i></a>
+        <a href="#" class="hover:text-latte-700 transition"><i class="fa-brands fa-instagram text-base"></i></a>
+        <a href="#" class="hover:text-latte-700 transition"><i class="fa-brands fa-tiktok text-base"></i></a>
+      </div>
+      <p class="text-[11px] text-latte-300 pt-4">© 2025 Tiệm Nhà Mây. Crafted with love & pure tea leaves.</p>
+    </div>
+  </footer>
+
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
