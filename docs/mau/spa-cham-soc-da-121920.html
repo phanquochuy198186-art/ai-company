@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermaPure Clinic - Spa Trị Mụn & Chăm Sóc Da Chuẩn Y Khoa</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tealCustom: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-tealCustom-50/50 text-slate-700 antialiased selection:bg-tealCustom-100 selection:text-tealCustom-800">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-tealCustom-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-tealCustom-600 to-tealCustom-400 flex items-center justify-center text-white shadow-md shadow-tealCustom-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight text-tealCustom-900">Derma<span class="text-tealCustom-600">Pure</span></span>
+                    <span class="block text-[10px] tracking-widest text-tealCustom-600 uppercase font-medium">Medical Spa</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#about" class="text-slate-600 hover:text-tealCustom-600 transition-colors">Về chúng tôi</a>
+                <a href="#services" class="text-slate-600 hover:text-tealCustom-600 transition-colors">Dịch vụ</a>
+                <a href="#roadmap" class="text-slate-600 hover:text-tealCustom-600 transition-colors">Lộ trình điều trị</a>
+                <a href="#reviews" class="text-slate-600 hover:text-tealCustom-600 transition-colors">Đánh giá</a>
+                <a href="#contact" class="text-slate-600 hover:text-tealCustom-600 transition-colors">Liên hệ</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden sm:block">
+                <a href="#offer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-tealCustom-600 text-white font-medium text-sm shadow-lg shadow-tealCustom-600/20 hover:bg-tealCustom-700 hover:shadow-tealCustom-700/30 active:scale-95 transition-all">
+                    <i class="fa-solid fa-gift"></i>
+                    <span>Nhận Ưu Đãi 199k</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-slate-700 focus:outline-none p-2">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-tealCustom-100 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-slate-600 font-medium">Về chúng tôi</a>
+            <a href="#services" class="block py-2 text-slate-600 font-medium">Dịch vụ</a>
+            <a href="#roadmap" class="block py-2 text-slate-600 font-medium">Lộ trình điều trị</a>
+            <a href="#reviews" class="block py-2 text-slate-600 font-medium">Đánh giá</a>
+            <a href="#contact" class="block py-2 text-slate-600 font-medium">Liên hệ</a>
+            <div class="pt-2">
+                <a href="#offer" class="w-full text-center block px-5 py-3 rounded-full bg-tealCustom-600 text-white font-medium text-sm shadow-md shadow-tealCustom-600/20">
+                    Nhận Ưu Đãi Trải Nghiệm 199k
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32 bg-gradient-to-b from-tealCustom-50 via-white to-tealCustom-50/30">
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 right-0 -z-10 w-96 h-96 bg-tealCustom-100/50 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3"></div>
+        <div class="absolute bottom-0 left-0 -z-10 w-96 h-96 bg-tealCustom-100/40 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left text content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tealCustom-100/80 text-tealCustom-800 text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-shield-halved text-tealCustom-600"></i>
+                        <span>Cam kết chuẩn y khoa 100% bởi Bác sĩ da liễu</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-tealCustom-900 leading-[1.15]">
+                        Tạm biệt mụn ẩn, mụn viêm <br class="hidden sm:inline">
+                        <span class="text-tealCustom-600">Lấy lại làn da thuần khiết</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Ứng dụng công nghệ điều trị mụn đa tầng kết hợp y khoa độc quyền tại DermaPure. Phác đồ cá nhân hóa cho từng tình trạng da, cam kết sạch mụn, không tái phát và phục hồi hàng rào bảo vệ da.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#offer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-tealCustom-600 text-white font-semibold text-base shadow-xl shadow-tealCustom-600/25 hover:bg-tealCustom-700 hover:shadow-tealCustom-700/30 active:scale-95 transition-all">
+                            <span>Nhận Suất Soi Da & Ưu Đãi 199k</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#roadmap" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white text-tealCustom-800 font-semibold text-base border border-tealCustom-200 hover:bg-tealCustom-50 transition-all">
+                            <i class="fa-solid fa-circle-play text-tealCustom-600"></i>
+                            <span>Xem Lộ Trình</span>
+                        </a>
+                    </div>
+                    <!-- Trust indicators -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-tealCustom-100 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-tealCustom-900">15.000+</p>
+                            <p class="text-xs text-slate-500 font-medium">Khách hàng sạch mụn</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-tealCustom-900">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Bác sĩ da liễu khám</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-tealCustom-900">99.8%</p>
+                            <p class="text-xs text-slate-500 font-medium">Hài lòng kết quả</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right image composition -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Image -->
+                        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=800" alt="Chăm sóc da chuẩn y khoa tại DermaPure" class="w-full h-[420px] object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <!-- Floating Badge Card 1 -->
+                        <div class="absolute -bottom-6 -left-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-tealCustom-100 flex items-center gap-3 max-w-[240px]">
+                            <div class="w-12 h-12 rounded-xl bg-tealCustom-100 flex items-center justify-center text-tealCustom-600 text-xl shrink-0">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">Chứng nhận Y Khoa</p>
+                                <p class="text-[11px] text-slate-500">An toàn tuyệt đối cho da nhạy cảm</p>
+                            </div>
+                        </div>
+                        <!-- Floating Badge Card 2 -->
+                        <div class="absolute -top-6 -right-6 bg-tealCustom-800 text-white p-4 rounded-2xl shadow-xl flex items-center gap-3">
+                            <div class="text-tealCustom-200 text-2xl">
+                                <i class="fa-solid fa-face-smile-beam"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-white">Hiệu quả rõ rệt</p>
+                                <p class="text-[11px] text-tealCustom-100">Ngay sau buổi đầu tiên</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHT FEATURES / WHY CHOOSE US -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-tealCustom-600 font-semibold text-sm uppercase tracking-wider">Ưu điểm vượt trội</span>
+                <h2 class="text-3xl font-bold text-tealCustom-900 mt-2">Tại sao hàng ngàn khách hàng tin chọn DermaPure?</h2>
+                <p class="text-slate-600 mt-3">Chúng tôi kết hợp giữa y học hiện đại và không gian thư giãn tiêu chuẩn 5 sao.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-tealCustom-50/50 rounded-2xl p-8 border border-tealCustom-100 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-tealCustom-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-tealCustom-600/20 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-tealCustom-900 mb-3">100% Bác Sĩ Soi Da</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Mỗi khách hàng được trực tiếp Bác sĩ Da liễu thăm khám, soi da bằng máy phân tích chuyên sâu và lên phác đồ riêng biệt.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-tealCustom-50/50 rounded-2xl p-8 border border-tealCustom-100 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-tealCustom-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-tealCustom-600/20 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-tealCustom-900 mb-3">Công Nghệ Đa Tầng</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Kết hợp chiếu sáng sinh học Bio-Light, công nghệ Plasma lạnh diệt khuẩn và tinh chất đặc trị chuẩn y khoa không sưng đỏ.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-tealCustom-50/50 rounded-2xl p-8 border border-tealCustom-100 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-tealCustom-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-tealCustom-600/20 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-tealCustom-900 mb-3">Cam Kết Bằng Văn Bản</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Cam kết hiệu quả sạch mụn rõ rệt, hoàn tiền hoặc điều trị lại nếu không đạt kết quả như phác đồ đã thỏa thuận ban đầu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 bg-tealCustom-50/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-tealCustom-600 font-semibold text-sm uppercase tracking-wider">Dịch Vụ Chuyên Sâu</span>
+                <h2 class="text-3xl font-bold text-tealCustom-900 mt-2">Giải pháp toàn diện cho làn da của bạn</h2>
+                <p class="text-slate-600 mt-3">Được thiết kế chuyên biệt cho từng tình trạng da mụn và phục hồi tổn thương.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-tealCustom-100 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512290900672-8cb173a7c64e?auto=format&fit=crop&q=80&w=600" alt="Trị mụn y khoa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-tealCustom-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">Phổ biến nhất</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-tealCustom-900 mb-2">Trị Mụn Đa Tầng Chuẩn Y Khoa</h3>
+                            <p class="text-slate-600 text-sm mb-4">Lấy nhân mụn chuẩn y khoa nhẹ nhàng, kết hợp công nghệ Plasma diệt khuẩn, giảm sưng viêm và ngăn ngừa thâm sẹo tối đa.</p>
+                        </div>
+                        <div class="pt-4 border-t border-tealCustom-50 flex items-center justify-between">
+                            <span class="text-tealCustom-700 font-bold text-lg">Từ 399.000đ</span>
+                            <a href="#offer" class="px-4 py-2 rounded-xl bg-tealCustom-50 text-tealCustom-700 font-semibold text-sm hover:bg-tealCustom-600 hover:text-white transition-colors">Đặt lịch ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-tealCustom-100 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=600" alt="Phục hồi da sau mụn" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-tealCustom-900 mb-2">Phục Hồi Da Nhạy Cảm & Sẹo Thâm</h3>
+                            <p class="text-slate-600 text-sm mb-4">Liệu trình cấy tinh chất esxosome, tế bào gốc giúp tái tạo biểu bì, làm mờ thâm mụn nhanh chóng và phục hồi hàng rào bảo vệ da yếu.</p>
+                        </div>
+                        <div class="pt-4 border-t border-tealCustom-50 flex items-center justify-between">
+                            <span class="text-tealCustom-700 font-bold text-lg">Từ 599.000đ</span>
+                            <a href="#offer" class="px-4 py-2 rounded-xl bg-tealCustom-50 text-tealCustom-700 font-semibold text-sm hover:bg-tealCustom-600 hover:text-white transition-colors">Đặt lịch ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-tealCustom-100 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=600" alt="Chăm sóc da chuyên sâu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-tealCustom-900 mb-2">Chăm Sóc & Thải Độc Da Cơ Bản</h3>
+                            <p class="text-slate-600 text-sm mb-4">Làm sạch sâu bã nhờn, hút chì thải độc tố do mỹ phẩm và khói bụi, cấp ẩm tức thì mang lại làn da căng bóng, mịn màng rạng rỡ.</p>
+                        </div>
+                        <div class="pt-4 border-t border-tealCustom-50 flex items-center justify-between">
+                            <span class="text-tealCustom-700 font-bold text-lg">Từ 299.000đ</span>
+                            <a href="#offer" class="px-4 py-2 rounded-xl bg-tealCustom-50 text-tealCustom-700 font-semibold text-sm hover:bg-tealCustom-600 hover:text-white transition-colors">Đặt lịch ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TREATMENT ROADMAP -->
+    <section id="roadmap" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-tealCustom-600 font-semibold text-sm uppercase tracking-wider">Quy trình chuẩn hóa</span>
+                <h2 class="text-3xl font-bold text-tealCustom-900 mt-2">Lộ Trình Điều Trị Mụn 4 Bước Khoa Học</h2>
+                <p class="text-slate-600 mt-3">Minh bạch từng bước giúp bạn nắm rõ sự thay đổi và tiến độ phục hồi của làn da.</p>
+            </div>
+
+            <!-- Roadmap Steps Grid / Timeline -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                <!-- Step 1 -->
+                <div class="bg-tealCustom-50/40 rounded-2xl p-6 border border-tealCustom-100 relative hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-tealCustom-600 text-white font-bold text-lg flex items-center justify-center mb-4 shadow-md shadow-tealCustom-600/20">
+                        01
+                    </div>
+                    <h3 class="text-lg font-bold text-tealCustom-900 mb-2">Thăm Khám & Soi Da</h3>
+                    <p class="text-slate-600 text-sm">
+                        Bác sĩ trực tiếp soi da bằng máy phân tích 3D, xác định loại mụn, nguyên nhân và thiết kế phác đồ riêng.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-tealCustom-50/40 rounded-2xl p-6 border border-tealCustom-100 relative hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-tealCustom-600 text-white font-bold text-lg flex items-center justify-center mb-4 shadow-md shadow-tealCustom-600/20">
+                        02
+                    </div>
+                    <h3 class="text-lg font-bold text-tealCustom-900 mb-2">Làm Sạch & Lấy Nhân Mụn</h3>
+                    <p class="text-slate-600 text-sm">
+                        Làm sạch sâu, xông hơi giãn nở lỗ chân lông và lấy nhân mụn chuẩn y khoa bằng dụng cụ vô trùng riêng biệt.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-tealCustom-50/40 rounded-2xl p-6 border border-tealCustom-100 relative hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-tealCustom-600 text-white font-bold text-lg flex items-center justify-center mb-4 shadow-md shadow-tealCustom-600/20">
+                        03
+                    </div>
+                    <h3 class="text-lg font-bold text-tealCustom-900 mb-2">Trị Liệu & Phục Hồi</h3>
+                    <p class="text-slate-600 text-sm">
+                        Ứng dụng công nghệ Plasma lạnh diệt khuẩn, chiếu ánh sáng sinh học giảm sưng đỏ và đắp mặt nạ độc quyền.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-tealCustom-50/40 rounded-2xl p-6 border border-tealCustom-100 relative hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-tealCustom-600 text-white font-bold text-lg flex items-center justify-center mb-4 shadow-md shadow-tealCustom-600/20">
+                        04
+                    </div>
+                    <h3 class="text-lg font-bold text-tealCustom-900 mb-2">Chăm Sóc & Theo Dõi</h3>
+                    <p class="text-slate-600 text-sm">
+                        Hướng dẫn skincare tại nhà khoa học, bác sĩ đồng hành và theo dõi sát sao cho đến khi da khỏe mạnh hoàn toàn.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section id="reviews" class="py-20 bg-tealCustom-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-tealCustom-600 font-semibold text-sm uppercase tracking-wider">Phản Hồi Khách Hàng</span>
+                <h2 class="text-3xl font-bold text-tealCustom-900 mt-2">Hơn 15.000+ Khách Hàng Đã Thay Đổi Làn Da</h2>
+                <p class="text-slate-600 mt-3">Lắng nghe chia sẻ thực tế từ những khách hàng đã trải nghiệm dịch vụ tại DermaPure.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-tealCustom-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic leading-relaxed mb-6">
+                            "Da mình bị mụn ẩn và mụn viêm bọc lâu năm đi nhiều nơi không hết. Đến DermaPure được bác sĩ soi da tận tình, sau liệu trình 2 tháng da đã sạch mụn hoàn toàn, không để lại sẹo lõm. Cảm ơn spa rất nhiều!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-tealCustom-50">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Khách hàng" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-tealCustom-900 text-sm">Chị Mai Anh</h4>
+                            <p class="text-xs text-slate-500">Nhân viên văn phòng, Q.1</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-tealCustom-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic leading-relaxed mb-6">
+                            "Không gian spa sang trọng, sạch sẽ mang lại cảm giác cực kỳ thư giãn. Kỹ thuật viên lấy nhân mụn rất nhẹ nhàng, không đau rát hay sưng đỏ gì cả. Rất đáng tiền và uy tín chuẩn y khoa."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-tealCustom-50">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Khách hàng" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-tealCustom-900 text-sm">Anh Minh Quân</h4>
+                            <p class="text-xs text-slate-500">Designer, Q.3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-tealCustom-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic leading-relaxed mb-6">
+                            "Ban đầu mình cũng lo lắng vì da nhạy cảm dễ kích ứng. Nhưng phác đồ cá nhân hóa ở đây cực kỳ an toàn. Da mình giờ sáng khỏe, thâm mụn mờ hẳn đi. Sẽ tiếp tục ủng hộ spa dài dài."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-tealCustom-50">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150" alt="Khách hàng" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-tealCustom-900 text-sm">Bạn Thanh Thảo</h4>
+                            <p class="text-xs text-slate-500">Sinh viên ĐH Ngoại Thương</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER SECTION (CTA SECTION) -->
+    <section id="offer" class="py-20 bg-gradient-to-tr from-tealCustom-800 to-tealCustom-600 text-white relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-tealCustom-900/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Details -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-tealCustom-100 text-xs font-semibold tracking-wider uppercase backdrop-blur-md">
+                        Đăng ký ngay hôm nay
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+                        Nhận Gói Soi Da Miễn Phí & Trải Nghiệm Trị Mụn Chỉ <span class="text-tealCustom-200 underline decoration-tealCustom-400">199.000đ</span>
+                    </h2>
+                    <p class="text-tealCustom-100 text-base leading-relaxed">
+                        Dành riêng cho 50 khách hàng đăng ký sớm nhất trong tuần. Tặng kèm bộ quà tặng skincare mini phục hồi da trị giá 500.000đ.
+                    </p>
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-tealCustom-200 text-xs shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-sm">Thăm khám và soi da 3D trực tiếp với Bác sĩ Da liễu</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-tealCustom-200 text-xs shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-sm">Trải nghiệm bước làm sạch & lấy nhân mụn chuẩn y khoa</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-tealCustom-200 text-xs shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-sm">Cam kết không phát sinh thêm chi phí trong buổi trải nghiệm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Box -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl text-slate-700">
+                        <h3 class="text-2xl font-bold text-tealCustom-900 mb-2 text-center">Đăng Ký Nhận Ưu Đãi</h3>
+                        <p class="text-slate-500 text-sm mb-6 text-center">Điền thông tin để chuyên viên liên hệ xác nhận lịch hẹn ngay.</p>
+                        
+                        <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký! Chuyên viên DermaPure sẽ liên hệ xác nhận lịch hẹn trong ít phút.');" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Họ và tên của bạn</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" required placeholder="Nhập họ và tên" class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-tealCustom-600 focus:bg-white transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Số điện thoại liên hệ</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <input type="tel" required placeholder="Nhập số điện thoại" class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-tealCustom-600 focus:bg-white transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Tình trạng da hiện tại</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                        <i class="fa-solid fa-clipboard-list"></i>
+                                    </span>
+                                    <select class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-tealCustom-600 focus:bg-white transition-all">
+                                        <option>Mụn ẩn, mụn đầu đen</option>
+                                        <option>Mụn viêm, mụn bọc nặng</option>
+                                        <option>Thâm mụn, sẹo lõm</option>
+                                        <option>Da nhạy cảm, dễ kích ứng</option>
+                                        <option>Chăm sóc da cơ bản</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-tealCustom-600 text-white font-bold text-base shadow-lg shadow-tealCustom-600/30 hover:bg-tealCustom-700 active:scale-[0.98] transition-all">
+                                Nhận Suất Ưu Đãi Ngay
+                            </button>
+                            <p class="text-[11px] text-center text-slate-400 pt-2">Thông tin của bạn được bảo mật tuyệt đối theo chính sách của DermaPure.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-tealCustom-900 text-slate-300 py-16 border-t border-tealCustom-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-tealCustom-600 flex items-center justify-center text-white shadow">
+                            <i class="fa-solid fa-leaf text-sm"></i>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight text-white">Derma<span class="text-tealCustom-400">Pure</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Hệ thống Spa trị mụn và chăm sóc da chuẩn y khoa hàng đầu. Mang lại sự tự tin cho hàng triệu làn da Việt.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-full bg-tealCustom-800 flex items-center justify-center text-white hover:bg-tealCustom-600 transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-tealCustom-800 flex items-center justify-center text-white hover:bg-tealCustom-600 transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-tealCustom-800 flex items-center justify-center text-white hover:bg-tealCustom-600 transition-colors"><i class="fa-brands fa-tiktok text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-tealCustom-800 flex items-center justify-center text-white hover:bg-tealCustom-600 transition-colors"><i class="fa-brands fa-youtube text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Dịch Vụ Trọng Tâm</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-tealCustom-400 transition-colors">Trị Mụn Đa Tầng Y Khoa</a></li>
+                        <li><a href="#services" class="hover:text-tealCustom-400 transition-colors">Phi Kim Tế Bào Gốc</a></li>
+                        <li><a href="#services" class="hover:text-tealCustom-400 transition-colors">Phục Hồi Da Nhạy Cảm</a></li>
+                        <li><a href="#services" class="hover:text-tealCustom-400 transition-colors">Thải Độc & Cấp Ẩm Da</a></li>
+                        <li><a href="#services" class="hover:text-tealCustom-400 transition-colors">Điều Trị Sẹo Thâm Sẹo Lõm</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Giờ Hoạt Động</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex justify-between"><span>Thứ Hai - Thứ Sáu:</span> <span class="text-white font-medium">09:00 - 20:00</span></li>
+                        <li class="flex justify-between"><span>Thứ Bảy - Chủ Nhật:</span> <span class="text-white font-medium">08:30 - 20:30</span></li>
+                        <li class="pt-2 text-xs text-tealCustom-300">* Phục vụ tất cả các ngày trong tuần, không nghỉ lễ trưa.</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Liên Hệ Chi Nhánh</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-tealCustom-400 mt-1"></i>
+                            <span>123 Đường Nguyễn Trãi, Phường Bến Thành, Quận 1, TP.HCM</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone-volume text-tealCustom-400"></i>
+                            <span>Hotline: 0901 234 567</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-tealCustom-400"></i>
+                            <span>cskh@dermapure.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-tealCustom-800 text-center text-xs text-slate-500">
+                <p>&copy; 2024 DermaPure Medical Spa. Bảo lưu mọi quyền. Thiết kế chuẩn y khoa và thẩm mỹ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link inside it
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
