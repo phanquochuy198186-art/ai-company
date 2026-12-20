@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHỐ NƯỚNG XÈO XÈO - BBQ & Lẩu Vỉa Hè Hiện Đại</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Be Vietnam Pro', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF4500',
+                            red: '#D00000',
+                            darkred: '#9B0000',
+                            yellow: '#FFB703',
+                            dark: '#0D0D0D',
+                            card: '#18181B',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 25px -5px rgba(255, 69, 0, 0.4)',
+                        'glow-lg': '0 0 35px -5px rgba(208, 0, 0, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0B0C;
+            color: #F4F4F5;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #FF7A00 0%, #FF4500 50%, #D00000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, #FF4500 0%, #D00000 100%);
+        }
+        .bg-gradient-dark {
+            background: linear-gradient(180deg, rgba(13,13,13,0.6) 0%, rgba(13,13,13,0.95) 100%);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-fire text-xl animate-pulse"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-wider text-white uppercase leading-none">XÈO XÈO</span>
+                    <span class="text-[10px] font-bold text-brand-orange tracking-widest uppercase">BBQ & Lẩu Phố</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-zinc-300">
+                <a href="#trang-chu" class="hover:text-brand-orange transition-colors py-1">Trang Chủ</a>
+                <a href="#ve-chung-toi" class="hover:text-brand-orange transition-colors py-1">Về Chúng Tôi</a>
+                <a href="#combo" class="hover:text-brand-orange transition-colors py-1 text-brand-orange font-semibold">Combo Nhóm</a>
+                <a href="#thuc-don" class="hover:text-brand-orange transition-colors py-1">Thực Đơn</a>
+                <a href="#khong-gian" class="hover:text-brand-orange transition-colors py-1">Không Gian</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="tel:0987654321" class="text-zinc-300 hover:text-white text-sm font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-phone text-brand-orange"></i> 0987.654.321
+                </a>
+                <a href="#dat-ban" class="bg-gradient-brand text-white px-5 py-2.5 rounded-full font-bold text-sm shadow-glow hover:brightness-110 hover:shadow-glow-lg transition-all transform hover:-translate-y-0.5">
+                    Đặt Bàn Giảm 10%
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-zinc-300 hover:text-white text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Dropping Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#trang-chu" class="block text-zinc-200 font-medium py-2">Trang Chủ</a>
+            <a href="#ve-chung-toi" class="block text-zinc-200 font-medium py-2">Về Chúng Tôi</a>
+            <a href="#combo" class="block text-brand-orange font-semibold py-2">Combo Nhóm (2-4-6 Người)</a>
+            <a href="#thuc-don" class="block text-zinc-200 font-medium py-2">Thực Đơn Best-Seller</a>
+            <a href="#khong-gian" class="block text-zinc-200 font-medium py-2">Không Gian Quán</a>
+            <a href="#dat-ban" class="block w-full text-center bg-gradient-brand text-white font-bold py-3 rounded-xl shadow-glow">
+                Đặt Bàn Giảm 10% Ngay
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="trang-chu" class="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden">
+        <!-- Background Overlay & Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1920&auto=format&fit=crop" alt="BBQ Grill Street Food" class="w-full h-full object-cover object-center filter brightness-[0.35]">
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/90 via-transparent to-zinc-950/70"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-fire-flame-curved text-brand-yellow"></i> Thiên Đường Nướng Lẩu Vỉa Hè Hiện Đại
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-none">
+                        THỊT NƯỚNG XÈO XÈO <br>
+                        <span class="text-gradient uppercase">ĐẬM VỊ ĐẮM SAY</span>
+                    </h1>
+
+                    <p class="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Thưởng thức vị nướng tẩm ướp sốt độc quyền trên vỉ than hồng rực, kết hợp cùng nồi lẩu thái chua cay chuẩn vị trong không gian vỉa hè thoáng đãng, trẻ trung và cực chill.
+                    </p>
+
+                    <!-- Feature Badges -->
+                    <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-300">
+                        <div class="flex items-center gap-2 bg-zinc-900/80 px-3 py-2 rounded-lg border border-zinc-800">
+                            <i class="fa-solid fa-drumstick-bite text-brand-orange"></i> 100% Thịt Tươi Trong Ngày
+                        </div>
+                        <div class="flex items-center gap-2 bg-zinc-900/80 px-3 py-2 rounded-lg border border-zinc-800">
+                            <i class="fa-solid fa-pepper-hot text-brand-red"></i> 8 Loại Sốt Ướp Độc Quyền
+                        </div>
+                        <div class="flex items-center gap-2 bg-zinc-900/80 px-3 py-2 rounded-lg border border-zinc-800">
+                            <i class="fa-solid fa-beer-mug-empty text-brand-yellow"></i> Bia Hơi & Cocktails Vỉa Hè
+                        </div>
+                    </div>
+
+                    <!-- Call To Action -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#dat-ban" class="w-full sm:w-auto bg-gradient-brand text-white px-8 py-4 rounded-xl font-extrabold text-base shadow-glow hover:shadow-glow-lg hover:scale-105 transition-all text-center">
+                            <i class="fa-solid fa-utensils mr-2"></i> ĐẶT BÀN GIỮ CHO NGAY
+                        </a>
+                        <a href="#combo" class="w-full sm:w-auto bg-zinc-900/90 border border-zinc-700 text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-zinc-800 transition-all text-center flex items-center justify-center gap-2">
+                            <span>Xem Combo Ưu Đãi</span>
+                            <i class="fa-solid fa-arrow-right text-xs text-brand-orange"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Card: Quick Deal Highlight -->
+                <div class="lg:col-span-5">
+                    <div class="bg-zinc-900/90 border border-brand-orange/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden group hover:border-brand-orange/60 transition-all">
+                        <div class="absolute -right-10 -top-10 w-32 h-32 bg-brand-orange/20 rounded-full blur-2xl"></div>
+                        
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-brand-yellow bg-brand-yellow/10 px-2.5 py-1 rounded">HOT DEAL HÔM NAY</span>
+                                <h3 class="text-2xl font-black text-white mt-2">Bữa Tiệc Cặp Đôi</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-zinc-400 line-through">350.000đ</span>
+                                <div class="text-2xl font-black text-brand-orange">279.000đ</div>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 mb-6 text-sm text-zinc-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-brand-orange"></i> Ba chỉ bò Mỹ sốt Tiêu Đen (200g)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-brand-orange"></i> Nầm heo giòn sần sật sốt Sa Tế
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-brand-orange"></i> Dẻ sườn bò sốt Xèo Xèo độc quyền
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-brand-orange"></i> Lẩu Thái chua cay Mini + Panchan thả ga
+                            </li>
+                        </ul>
+
+                        <a href="#dat-ban" class="block w-full text-center py-3 bg-zinc-800 hover:bg-brand-orange text-white rounded-xl font-bold transition-all border border-zinc-700 hover:border-transparent">
+                            Nhận Ưu Đãi Này
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="ve-chung-toi" class="py-16 bg-zinc-950 border-y border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 hover:border-brand-orange/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange text-2xl shrink-0">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base">Bếp Than Không Khói</h4>
+                        <p class="text-xs text-zinc-400 mt-1">Hệ thống hút âm vỉa hè hiện đại, ăn nướng thoải mái không lo ám mùi.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 hover:border-brand-orange/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange text-2xl shrink-0">
+                        <i class="fa-solid fa-cow"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base">Thịt Tươi Chuẩn Chuẩn</h4>
+                        <p class="text-xs text-zinc-400 mt-1">Nhập mới mỗi ngày, nói KHÔNG với thịt đông lạnh lâu ngày.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 hover:border-brand-orange/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange text-2xl shrink-0">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base">Sốt Ướp Đậm Đà</h4>
+                        <p class="text-xs text-zinc-400 mt-1">Công thức sốt độc quyền bùng nổ vị giác ngay miếng đầu tiên.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 hover:border-brand-orange/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange text-2xl shrink-0">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base">Giá Cực "Vỉa Hè"</h4>
+                        <p class="text-xs text-zinc-400 mt-1">Chỉ từ 120k/người, ăn no nê tơi tới không lo về giá.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GROUP COMBOS SECTION (MAIN FEATURE) -->
+    <section id="combo" class="py-20 relative bg-zinc-950">
+        <!-- Subtle Glow Background -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-orange font-bold text-sm uppercase tracking-widest bg-brand-orange/10 px-4 py-1.5 rounded-full border border-brand-orange/20">Tiết Kiệm Đến 25%</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 tracking-tight">COMBO NHÓM SIÊU HỜI</h2>
+                <p class="text-zinc-400 mt-3 text-base">Thiết kế tối ưu cho hội cạ cứng từ 2, 4 đến 6 người. Đủ món nướng xèo xèo & lẩu xì xụp!</p>
+            </div>
+
+            <!-- Combos Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Combo 2 Người -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 group">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-zinc-800 text-zinc-300 text-xs font-bold px-3 py-1 rounded-full uppercase">Dành Cho 2 Người</span>
+                            <i class="fa-solid fa-heart text-brand-red text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-2">Combo Cặp Đôi Chill</h3>
+                        <p class="text-xs text-zinc-400 mb-6">Hoàn hảo cho buổi hẹn hò ấm cúng, đậm vị nướng phố.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl sm:text-4xl font-black text-brand-orange">299.000đ</span>
+                                <span class="text-sm text-zinc-500 line-through">360.000đ</span>
+                            </div>
+                            <span class="text-[11px] text-zinc-400 mt-1 block">~150k / người</span>
+                        </div>
+
+                        <!-- Included List -->
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Ba chỉ bò Mỹ sốt BBQ</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Nầm heo giòn sốt Sa Tế</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Bắp bò Úc sốt Tiêu Đen</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Rau nướng tổng hợp + Panchan</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-zinc-500">
+                                <i class="fa-solid fa-circle-minus"></i>
+                                <span>(Chưa bao gồm lẩu)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#dat-ban" class="w-full text-center py-3.5 rounded-xl font-bold bg-zinc-800 text-white group-hover:bg-brand-orange transition-colors">
+                        Đặt Combo 2 Người
+                    </a>
+                </div>
+
+                <!-- Combo 4 Người (POPULAR HIGHLIGHT) -->
+                <div class="bg-zinc-900 border-2 border-brand-orange rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-glow relative hover:-translate-y-2 transition-all duration-300 transform md:-translate-y-4">
+                    <!-- Badge -->
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-brand text-white text-xs font-extrabold uppercase px-4 py-1.5 rounded-full tracking-wider shadow-md">
+                        🔥 ĐƯỢC ĐẶT NHIỀU NHẤT
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-4 mt-2">
+                            <span class="bg-brand-orange/20 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase">Dành Cho 3 - 4 Người</span>
+                            <i class="fa-solid fa-fire text-brand-orange text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-2">Combo Hội Cạ Cứng</h3>
+                        <p class="text-xs text-zinc-400 mb-6">Nướng ngập tràn + Lẩu Thái xì xụp cực đã.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl sm:text-4xl font-black text-brand-orange">569.000đ</span>
+                                <span class="text-sm text-zinc-500 line-through">680.000đ</span>
+                            </div>
+                            <span class="text-[11px] text-zinc-400 mt-1 block">~140k / người</span>
+                        </div>
+
+                        <!-- Included List -->
+                        <ul class="space-y-3 text-sm text-zinc-200 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Dẻ sườn bò Mỹ sốt Xèo Xèo</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Ba chỉ bò & Nầm heo đặc biệt</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Sườn heo nướng mật tinh ngạn</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span class="font-bold text-white">Nồi Lẩu Thái Tomyum Chua Cay</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Combo Nấm + Rau + Mỳ thả ga</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#dat-ban" class="w-full text-center py-4 rounded-xl font-black bg-gradient-brand text-white shadow-glow hover:brightness-110 transition-all">
+                        CHỌN COMBO 4 NGƯỜI
+                    </a>
+                </div>
+
+                <!-- Combo 6 Người -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 group">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-zinc-800 text-zinc-300 text-xs font-bold px-3 py-1 rounded-full uppercase">Dành Cho 5 - 6 Người</span>
+                            <i class="fa-solid fa-users text-brand-yellow text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-2">Combo Đại Tiệc Phố</h3>
+                        <p class="text-xs text-zinc-400 mb-6">Bao trọn thực đơn ngon nhất, ăn phủ phê không lo nghĩ.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl sm:text-4xl font-black text-brand-orange">849.000đ</span>
+                                <span class="text-sm text-zinc-500 line-through">1.050.000đ</span>
+                            </div>
+                            <span class="text-[11px] text-zinc-400 mt-1 block">~140k / người</span>
+                        </div>
+
+                        <!-- Included List -->
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Full 5 loại thịt Nướng Thượng Hạng</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Bạch tuộc nướng sốt sa tế cay</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Dày mình mực trứng sốt bơ tỏi</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span class="font-bold text-white">Lẩu Khổng Lồ 2 Ngăn (Thái & Riêu)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-orange"></i>
+                                <span>Tặng 1 Tòa Tháp Bia / Nước Ngọt</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#dat-ban" class="w-full text-center py-3.5 rounded-xl font-bold bg-zinc-800 text-white group-hover:bg-brand-orange transition-colors">
+                        Đặt Combo 6 Người
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE DISHES (BEST SELLERS) -->
+    <section id="thuc-don" class="py-20 bg-zinc-900/50 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-orange font-bold text-sm uppercase tracking-widest">Món Độc Quyền</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">BEST-SELLER NƯỚNG & LẨU</h2>
+                </div>
+                <p class="text-zinc-400 text-sm max-w-md mt-4 md:mt-0">Những món ăn "cháy hàng" liên tục tại quán nhờ hương vị đậm đà, tươi ngon khó cưỡng.</p>
+            </div>
+
+            <!-- Dishes Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dish 1 -->
+                <div class="bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-brand-orange/40 transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" alt="Dẻ Sườn Bò BBQ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-brand-red text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">Must Try</span>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-white group-hover:text-brand-orange transition-colors">Dẻ Sườn Bò Ướp Sốt Phố</h4>
+                        <p class="text-xs text-zinc-400 mt-1 line-clamp-2">Dẻ sườn mọng nước, đậm đà với sốt ướp 12 vị thảo mộc vỉa hè.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-brand-orange font-black text-lg">119.000đ</span>
+                            <span class="text-xs text-zinc-500">/ Đĩa 200g</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 2 -->
+                <div class="bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-brand-orange/40 transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=600&auto=format&fit=crop" alt="Nầm Heo Sa Tế" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-white group-hover:text-brand-orange transition-colors">Nầm Heo Giòn Sa Tế</h4>
+                        <p class="text-xs text-zinc-400 mt-1 line-clamp-2">Nầm sần sật, cay nhẹ sa tế ớt sấy, nướng cháy xèo xèo thơm lừng.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-brand-orange font-black text-lg">99.000đ</span>
+                            <span class="text-xs text-zinc-500">/ Đĩa 180g</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 3 -->
+                <div class="bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-brand-orange/40 transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514944288352-fffac99f0bdf?q=80&w=600&auto=format&fit=crop" alt="Lẩu Thái Tomyum" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-brand-yellow text-black text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">Đậm Vị</span>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-white group-hover:text-brand-orange transition-colors">Lẩu Thái Chua Cay Khổng Lồ</h4>
+                        <p class="text-xs text-zinc-400 mt-1 line-clamp-2">Nước dùng chuẩn vị Tomyum Thái Lan, thơm mùi sả chanh nước cốt dừa.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-brand-orange font-black text-lg">249.000đ</span>
+                            <span class="text-xs text-zinc-500">/ Nồi lớn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 4 -->
+                <div class="bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-brand-orange/40 transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=600&auto=format&fit=crop" alt="Bạch Tuộc Sốt Cay" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-white group-hover:text-brand-orange transition-colors">Bạch Tuộc Sốt Cay Hàn Quốc</h4>
+                        <p class="text-xs text-zinc-400 mt-1 line-clamp-2">Bạch tuộc em baby giòn ngọt, ngấm trọn sốt cay ngọt siêu cuốn.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-brand-orange font-black text-lg">109.000đ</span>
+                            <span class="text-xs text-zinc-500">/ Đĩa 200g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATMOSPHERE / VIBE -->
+    <section id="khong-gian" class="py-20 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-orange font-bold text-sm uppercase tracking-widest">Góc Chill Phố Phường</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">KHÔNG GIAN VỈA HÈ HỆ MỚI: RỘNG - THOÁNG - CỰC CHILL</h2>
+                    <p class="text-zinc-300 text-sm leading-relaxed">
+                        Không còn lo nóng bức hay khói bụi! Xèo Xèo kết hợp sự dân dã, tự do của nướng vỉa hè với hệ thống bàn ghế hiện đại, sạch sẽ và thông thoáng tuyệt đối.
+                    </p>
+                    <div class="space-y-3 text-sm text-zinc-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-double text-brand-orange"></i>
+                            <span>Sức chứa lên tới 200 khách (Có khu vực riêng cho đoàn đông)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-double text-brand-orange"></i>
+                            <span>Chỗ đỗ xe Ô tô & Xe máy rộng rãi, hoàn toàn miễn phí</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-double text-brand-orange"></i>
+                            <span>Mở cửa xuyên đêm tới 2h sáng</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600&auto=format&fit=crop" alt="Không gian quán 1" class="rounded-2xl object-cover h-48 sm:h-64 w-full shadow-lg border border-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600&auto=format&fit=crop" alt="Không gian quán 2" class="rounded-2xl object-cover h-48 sm:h-64 w-full shadow-lg border border-zinc-800 mt-6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK RESERVATION FORM (MODERN LOOK) -->
+    <section id="dat-ban" class="py-20 relative overflow-hidden bg-zinc-900">
+        <!-- Glow accents -->
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-brand-red/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-zinc-950 border border-brand-orange/40 rounded-3xl p-6 sm:p-10 shadow-glow-lg">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-red/20 text-brand-orange text-xs font-bold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-clock"></i> Giữ Bàn Trong 1 Phút
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">ĐẶT BÀN NHANH CHÓNG</h2>
+                    <p class="text-zinc-400 text-xs sm:text-sm mt-2">Đặt bàn trước để nhận ngay **Ưu đãi 10% Tổng Hóa Đơn** & Không phải chờ đợi giờ cao điểm.</p>
+                </div>
+
+                <form class="space-y-4" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đặt bàn! Quán sẽ liên hệ xác nhận trong 5 phút.');">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Name -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 uppercase mb-1">Họ & Tên *</label>
+                            <input type="text" required placeholder="Nhập tên của bạn" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                        </div>
+                        <!-- Phone -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 uppercase mb-1">Số Điện Thoại *</label>
+                            <input type="tel" required placeholder="Nhập số điện thoại" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Number of People -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 uppercase mb-1">Số Lượng Khách</label>
+                            <select class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                                <option>2 Người (Combo Cặp Đôi)</option>
+                                <option selected>4 Người (Combo Cạ Cứng)</option>
+                                <option>6 Người (Combo Đại Tiệc)</option>
+                                <option>Trên 6 Người (Đoàn đông)</option>
+                            </select>
+                        </div>
+                        <!-- Date -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 uppercase mb-1">Ngày Đến</label>
+                            <input type="date" required class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                        </div>
+                        <!-- Time -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 uppercase mb-1">Giờ Đến</label>
+                            <select class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                                <option>17:30</option>
+                                <option>18:30</option>
+                                <option selected>19:30</option>
+                                <option>20:30</option>
+                                <option>Sau 21:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Note -->
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 uppercase mb-1">Ghi Chú Thêm</label>
+                        <input type="text" placeholder="Ví dụ: Chọn bàn ngoài trời, chuẩn bị ghế trẻ em..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-gradient-brand text-white font-black text-base py-4 rounded-xl shadow-glow hover:brightness-110 transition-all uppercase tracking-wider mt-4">
+                        XÁC NHẬN ĐẶT BÀN GIỮ ƯU ĐÃI
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 text-zinc-400 text-sm py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <span class="text-lg font-black text-white tracking-wider">XÈO XÈO BBQ</span>
+                    </div>
+                    <p class="text-xs text-zinc-400">
+                        Quán nướng & lẩu vỉa hè hiện đại - Nơi tụ họp lý tưởng cho giới trẻ Sài Gòn & Hà Nội.
+                    </p>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h5 class="text-white font-bold mb-3 uppercase text-xs tracking-wider">Giờ Mở Cửa</h5>
+                    <p class="text-xs">Thứ 2 - Chủ Nhật</p>
+                    <p class="text-sm font-bold text-brand-orange mt-1">16:30 - 02:00 (Sáng hôm sau)</p>
+                    <p class="text-xs text-zinc-500 mt-2">*Phục vụ xuyên lễ tết</p>
+                </div>
+
+                <!-- Location -->
+                <div>
+                    <h5 class="text-white font-bold mb-3 uppercase text-xs tracking-wider">Địa Chỉ</h5>
+                    <p class="text-xs leading-relaxed">
+                        <i class="fa-solid fa-location-dot text-brand-orange mr-1"></i> 123 Đường Phố Nướng, Quận Cầu Giấy, Hà Nội
+                    </p>
+                    <p class="text-xs leading-relaxed mt-2">
+                        <i class="fa-solid fa-location-dot text-brand-orange mr-1"></i> 456 Võ Văn Kiệt, Quận 1, TP. Hồ Chí Minh
+                    </p>
+                </div>
+
+                <!-- Contact & Social -->
+                <div>
+                    <h5 class="text-white font-bold mb-3 uppercase text-xs tracking-wider">Hotline Đặt Bàn</h5>
+                    <a href="tel:0987654321" class="text-xl font-black text-brand-orange block mb-3">0987.654.321</a>
+                    <div class="flex gap-3 text-lg">
+                        <a href="#" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-brand-orange transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-brand-orange transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-brand-orange transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-zinc-900 text-center text-xs text-zinc-600">
+                &copy; 2024 PHỐ NƯỚNG XÈO XÈO. All Rights Reserved. Designed for Street BBQ Lovers.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE BOTTOM STICKY ACTION BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-zinc-950/95 border-t border-zinc-800 p-3 backdrop-blur-lg flex gap-3">
+        <a href="tel:0987654321" class="flex-1 bg-zinc-900 text-white font-bold py-3 rounded-xl border border-zinc-700 text-center text-xs flex items-center justify-center gap-2">
+            <i class="fa-solid fa-phone text-brand-orange"></i> Gọi Quán
+        </a>
+        <a href="#dat-ban" class="flex-1 bg-gradient-brand text-white font-bold py-3 rounded-xl shadow-glow text-center text-xs flex items-center justify-center gap-1">
+            <i class="fa-solid fa-fire"></i> Đặt Bàn (Giảm 10%)
+        </a>
+    </div>
+
+    <!-- SIMPLE JAVASCRIPT FOR MOBILE MENU TOGGLE -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
