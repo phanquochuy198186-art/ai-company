@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Amour Flower - Hoa Tươi Giao Hỏa Tốc 2H</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf2f4',
+                            100: '#fce7eb',
+                            200: '#f7d0d9',
+                            500: '#e11d48',
+                            600: '#be123c',
+                            700: '#9f1239',
+                            900: '#4c0519',
+                        },
+                        sage: {
+                            500: '#708238',
+                            600: '#556b2f',
+                        },
+                        cream: '#FAF7F2',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Utilities */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f7d0d9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #be123c;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        /* Custom range slider styling */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #be123c;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(190, 18, 60, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-cream font-sans text-gray-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brand-900 text-amber-100 text-xs md:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        <div class="container mx-auto flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>⚡ Cam kết giao hoa hỏa tốc trong <strong>2 giờ</strong> nội thành — Miễn phí thiệp & nơ cao cấp</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 glass-header border-b border-rose-100 transition-all">
+        <div class="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-gray-700 focus:outline-none">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2">
+                <span class="text-3xl font-serif font-bold tracking-wider text-brand-900">L'Amour<span class="text-brand-600">.</span></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-gray-700">
+                <a href="#danh-muc" class="hover:text-brand-600 transition-colors">Tất Cả Hoa</a>
+                <a href="#danh-muc" onclick="filterCategory('sinh-nhat')" class="hover:text-brand-600 transition-colors">Hoa Sinh Nhật</a>
+                <a href="#danh-muc" onclick="filterCategory('khai-truong')" class="hover:text-brand-600 transition-colors">Hoa Khai Trương</a>
+                <a href="#danh-muc" onclick="filterCategory('tot-nghiep')" class="hover:text-brand-600 transition-colors">Hoa Tốt Nghiệp</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+                <a href="tel:0901234567" class="hidden sm:flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-700 bg-rose-50 px-3 py-2 rounded-full border border-rose-200 hover:bg-rose-100 transition">
+                    <i class="fa-solid fa-phone text-brand-600 animate-bounce"></i> 090.123.4567
+                </a>
+                <button onclick="openOrderModal('Đơn Hàng Hỏa Tốc')" class="bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs md:text-sm px-4 md:px-5 py-2.5 rounded-full shadow-lg shadow-brand-600/30 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Đặt 2H</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-rose-100 bg-white px-6 py-4 space-y-3">
+            <a href="#danh-muc" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 font-medium">Tất Cả Hoa</a>
+            <a href="#danh-muc" onclick="filterCategory('sinh-nhat'); toggleMobileMenu()" class="block py-2 text-gray-700 font-medium">Hoa Sinh Nhật</a>
+            <a href="#danh-muc" onclick="filterCategory('khai-truong'); toggleMobileMenu()" class="block py-2 text-gray-700 font-medium">Hoa Khai Trương</a>
+            <a href="#danh-muc" onclick="filterCategory('tot-nghiep'); toggleMobileMenu()" class="block py-2 text-gray-700 font-medium">Hoa Tốt Nghiệp</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden pt-8 pb-16 md:py-20 bg-gradient-to-b from-rose-50/50 to-cream">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-rose-200 shadow-sm text-xs md:text-sm font-semibold text-brand-600">
+                        <i class="fa-solid fa-clock text-amber-500"></i> Giao Hoa Nhanh Trong 120 Phút
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-gray-900 leading-tight">
+                        Trao Gửi Yêu Thương <br class="hidden sm:inline"/>
+                        <span class="text-brand-600 italic font-normal">Tươi Nguyên</span> Trong 2 Giờ
+                    </h1>
+                    <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light">
+                        Tuyển chọn những mẫu hoa tươi nghệ thuật cho dịp <span class="font-medium text-gray-800">Sinh Nhật, Khai Trương, Tốt Nghiệp</span>. Phân khúc giá hợp lý từ 300K - 1 Triệu đồng, chụp ảnh thành phẩm trước khi giao.
+                    </p>
+                    
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#danh-muc" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-full shadow-xl shadow-brand-600/25 transition-all text-center">
+                            Khám Phá Mẫu Hoa
+                        </a>
+                        <button onclick="openOrderModal('Đặt hoa tư vấn nhanh')" class="w-full sm:w-auto bg-white hover:bg-gray-50 text-gray-800 font-semibold px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-headset text-brand-600"></i> Tư Vấn Trực Tiếp
+                        </button>
+                    </div>
+
+                    <!-- Small Badges -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-rose-100 text-center lg:text-left">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-brand-900">100%</p>
+                            <p class="text-xs text-gray-500">Hoa Tươi Trong Ngày</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-brand-900">2 Giờ</p>
+                            <p class="text-xs text-gray-500">Giao Hỏa Tốc Nội Thành</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-brand-900">0 Đồng</p>
+                            <p class="text-xs text-gray-500">Thiệp & Banner Đi Kèm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image Grid -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=1000&auto=format&fit=crop" 
+                                 alt="Hoa tươi giao hỏa tốc" 
+                                 class="w-full h-full object-cover transform hover:scale-105 transition duration-700">
+                        </div>
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-rose-50 flex items-center gap-4 max-w-xs animate-bounce-slow">
+                            <div class="w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center text-brand-600 text-xl font-bold">
+                                🚀
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-900">Giao 2H Chuẩn Giờ</h4>
+                                <p class="text-xs text-gray-500">Hoàn tiền 100% nếu trễ hẹn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN SECTION: CATALOG + FILTERS -->
+    <section id="danh-muc" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 font-serif italic text-lg">Danh Mục Chọn Lọc</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-1">Mẫu Hoa Theo Dịp & Mức Giá</h2>
+                <div class="w-16 h-0.5 bg-brand-500 mx-auto mt-4"></div>
+            </div>
+
+            <!-- FILTER CONTROLS BAR -->
+            <div class="bg-cream rounded-3xl p-6 mb-12 shadow-sm border border-rose-100">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    
+                    <!-- Category Tabs -->
+                    <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+                        <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-600 text-white shadow-md">
+                            Tất Cả
+                        </button>
+                        <button onclick="filterCategory('sinh-nhat')" data-cat="sinh-nhat" class="cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-rose-50">
+                            🎂 Sinh Nhật
+                        </button>
+                        <button onclick="filterCategory('khai-truong')" data-cat="khai-truong" class="cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-rose-50">
+                            🏢 Khai Trương
+                        </button>
+                        <button onclick="filterCategory('tot-nghiep')" data-cat="tot-nghiep" class="cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-rose-50">
+                            🎓 Tốt Nghiệp
+                        </button>
+                    </div>
+
+                    <!-- Price Filter (300k - 1tr) -->
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 bg-white px-5 py-3 rounded-2xl border border-rose-100">
+                        <div class="flex items-center justify-between sm:justify-start gap-2">
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Khoảng Giá:</span>
+                            <span id="price-display" class="font-bold text-brand-700 text-sm min-w-[120px]">Tất Cả Giá</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-gray-400 font-medium">300k</span>
+                            <input type="range" id="price-range" min="300000" max="1000000" step="50000" value="1000000" 
+                                   oninput="updatePriceFilter(this.value)" 
+                                   class="w-full sm:w-40 h-2 bg-rose-100 rounded-lg appearance-none cursor-pointer">
+                            <span class="text-xs text-gray-400 font-medium">1 Tr</span>
+                        </div>
+                        <button onclick="resetPriceFilter()" class="text-xs text-gray-400 hover:text-brand-600 underline">Đặt lại</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PRODUCT GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                
+                <!-- Product 1 -->
+                <div class="product-card group bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" 
+                     data-category="sinh-nhat" data-price="450000">
+                    <div class="relative overflow-hidden aspect-[4/4]">
+                        <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=800&auto=format&fit=crop" 
+                             alt="Bó hoa Nắng Ấm" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-brand-700 text-xs font-bold px-3 py-1 rounded-full border border-rose-100">
+                            🎂 Sinh Nhật
+                        </span>
+                        <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">
+                            ⚡ Giao 2H
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-gray-900 group-hover:text-brand-600 transition-colors">Nắng Ban Mai</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hoa hướng dương, hồng kem pastel, cúc tana</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Giá niêm yết</span>
+                                <span class="text-lg font-bold text-brand-700">450.000 đ</span>
+                            </div>
+                            <button onclick="openOrderModal('Nắng Ban Mai - 450.000đ')" class="bg-rose-50 hover:bg-brand-600 text-brand-700 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all border border-rose-200">
+                                Đặt Giao 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" 
+                     data-category="khai-truong" data-price="850000">
+                    <div class="relative overflow-hidden aspect-[4/4]">
+                        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=800&auto=format&fit=crop" 
+                             alt="Kệ hoa Khải Hoàn" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-brand-700 text-xs font-bold px-3 py-1 rounded-full border border-rose-100">
+                            🏢 Khai Trương
+                        </span>
+                        <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">
+                            ⚡ Giao 2H
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-gray-900 group-hover:text-brand-600 transition-colors">Khai Trương Phát Tài</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hoa đồng tiền đỏ, môn đỏ, hồng cam đồng</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Giá niêm yết</span>
+                                <span class="text-lg font-bold text-brand-700">850.000 đ</span>
+                            </div>
+                            <button onclick="openOrderModal('Khai Trương Phát Tài - 850.000đ')" class="bg-rose-50 hover:bg-brand-600 text-brand-700 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all border border-rose-200">
+                                Đặt Giao 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" 
+                     data-category="tot-nghiep" data-price="350000">
+                    <div class="relative overflow-hidden aspect-[4/4]">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=800&auto=format&fit=crop" 
+                             alt="Bó hoa Tốt Nghiệp Rực Rỡ" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-brand-700 text-xs font-bold px-3 py-1 rounded-full border border-rose-100">
+                            🎓 Tốt Nghiệp
+                        </span>
+                        <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">
+                            ⚡ Giao 2H
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-gray-900 group-hover:text-brand-600 transition-colors">Kỷ Niệm Rực Rỡ</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hoa hướng dương chính đạo, baby trắng</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Giá niêm yết</span>
+                                <span class="text-lg font-bold text-brand-700">350.000 đ</span>
+                            </div>
+                            <button onclick="openOrderModal('Kỷ Niệm Rực Rỡ - 350.000đ')" class="bg-rose-50 hover:bg-brand-600 text-brand-700 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all border border-rose-200">
+                                Đặt Giao 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" 
+                     data-category="sinh-nhat" data-price="680000">
+                    <div class="relative overflow-hidden aspect-[4/4]">
+                        <img src="https://images.unsplash.com/photo-1533616688419-b7a585564566?q=80&w=800&auto=format&fit=crop" 
+                             alt="Bó hoa Sweet Love" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-brand-700 text-xs font-bold px-3 py-1 rounded-full border border-rose-100">
+                            🎂 Sinh Nhật
+                        </span>
+                        <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">
+                            ⚡ Giao 2H
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-gray-900 group-hover:text-brand-600 transition-colors">Giấc Mơ Hồng</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hoa hồng Đà Lạt cao cấp, cẩm tú cầu</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Giá niêm yết</span>
+                                <span class="text-lg font-bold text-brand-700">680.000 đ</span>
+                            </div>
+                            <button onclick="openOrderModal('Giấc Mơ Hồng - 680.000đ')" class="bg-rose-50 hover:bg-brand-600 text-brand-700 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all border border-rose-200">
+                                Đặt Giao 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card group bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" 
+                     data-category="khai-truong" data-price="990000">
+                    <div class="relative overflow-hidden aspect-[4/4]">
+                        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?q=80&w=800&auto=format&fit=crop" 
+                             alt="Giỏ hoa Thịnh Vượng" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-brand-700 text-xs font-bold px-3 py-1 rounded-full border border-rose-100">
+                            🏢 Khai Trương
+                        </span>
+                        <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">
+                            ⚡ Giao 2H
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-gray-900 group-hover:text-brand-600 transition-colors">Giỏ Hoa Mã Đáo</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hoa lan vũ nữ, hồng nhập khẩu, hoa thiên nương</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Giá niêm yết</span>
+                                <span class="text-lg font-bold text-brand-700">990.000 đ</span>
+                            </div>
+                            <button onclick="openOrderModal('Giỏ Hoa Mã Đáo - 990.000đ')" class="bg-rose-50 hover:bg-brand-600 text-brand-700 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all border border-rose-200">
+                                Đặt Giao 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card group bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" 
+                     data-category="tot-nghiep" data-price="520000">
+                    <div class="relative overflow-hidden aspect-[4/4]">
+                        <img src="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?q=80&w=800&auto=format&fit=crop" 
+                             alt="Bó hoa Tuổi Trẻ" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-brand-700 text-xs font-bold px-3 py-1 rounded-full border border-rose-100">
+                            🎓 Tốt Nghiệp
+                        </span>
+                        <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">
+                            ⚡ Giao 2H
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-gray-900 group-hover:text-brand-600 transition-colors">Vinh Quang Tuổi Trẻ</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hoa tulip vàng, hoa thạch thảo, cúc calimero</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Giá niêm yết</span>
+                                <span class="text-lg font-bold text-brand-700">520.000 đ</span>
+                            </div>
+                            <button onclick="openOrderModal('Vinh Quang Tuổi Trẻ - 520.000đ')" class="bg-rose-50 hover:bg-brand-600 text-brand-700 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all border border-rose-200">
+                                Đặt Giao 2H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State Warning (Hidden by default) -->
+            <div id="no-products" class="hidden text-center py-16">
+                <i class="fa-solid fa-seedling text-4xl text-rose-300 mb-3"></i>
+                <p class="text-gray-500 font-medium">Không tìm thấy mẫu hoa phù hợp với mức giá này.</p>
+                <button onclick="resetPriceFilter()" class="mt-3 text-sm text-brand-600 font-semibold underline">Xem tất cả hoa</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROCESS / WHY CHOOSE US -->
+    <section class="py-16 bg-brand-900 text-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="text-3xl font-serif font-bold">Dịch Vụ Giao Hoa Tốt Nhất</h2>
+                <p class="text-rose-200 text-sm mt-2">Chúng tôi chăm chút từng cành hoa để trọn vẹn thông điệp của bạn</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-full bg-brand-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Giao Nhanh 2 Giờ</h3>
+                    <p class="text-xs text-rose-100 leading-relaxed">Cam kết hoa đến tay người nhận đúng hẹn trong vòng 120 phút nội thành.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-full bg-brand-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Chụp Ảnh Xác Nhận</h3>
+                    <p class="text-xs text-rose-100 leading-relaxed">Gửi ảnh thành phẩm thực tế để khách duyệt trước khi nhân viên đi giao.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-full bg-brand-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Tặng Thiệp & Banner</h3>
+                    <p class="text-xs text-rose-100 leading-relaxed">Miễn phí thiệp chúc mừng thiết kế riêng hoặc banner in chữ sắc nét.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-full bg-brand-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Đổi Trả 100%</h3>
+                    <p class="text-xs text-rose-100 leading-relaxed">Sẵn sàng đổi mới hoặc hoàn tiền nếu hoa không tươi hoặc héo dập.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-4">L'Amour Flower</h3>
+                    <p class="text-xs leading-relaxed text-gray-400 mb-4">
+                        Tiệm hoa tươi nghệ thuật chuyên thiết kế hoa Sinh Nhật, Khai Trương, Tốt Nghiệp. Dịch vụ giao hỏa tốc 2H tận nơi uy tín, chuyên nghiệp.
+                    </p>
+                    <div class="flex space-x-3 text-lg">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 text-white transition"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Liên Hệ Đặt Hoa</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><i class="fa-solid fa-location-dot text-brand-500 mr-2"></i> 123 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM</li>
+                        <li><i class="fa-solid fa-phone text-brand-500 mr-2"></i> Hotline 24/7: 090.123.4567</li>
+                        <li><i class="fa-solid fa-envelope text-brand-500 mr-2"></i> đặt_hoa@lamourflower.vn</li>
+                        <li><i class="fa-solid fa-clock text-brand-500 mr-2"></i> Mở cửa: 06:00 - 22:00 (Cả T7 & CN)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Cam Kết Chất Lượng</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Hoa tươi nhập mới trực tiếp từ Đà Lạt mỗi sáng. Đảm bảo đúng mẫu mã, đúng tone màu và thời gian giao hàng chính xác.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
+                © 2025 L'Amour Flower Shop. Tất cả quyền được bảo lưu.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ORDER / EXPRESS DELIVERY MODAL -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 relative shadow-2xl animate-fade-in">
+            <!-- Close Button -->
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="inline-block p-3 rounded-full bg-rose-100 text-brand-600 mb-2">
+                    <i class="fa-solid fa-bolt text-xl"></i>
+                </span>
+                <h3 class="text-2xl font-serif font-bold text-gray-900">Đặt Hoa Giao 2 Giờ</h3>
+                <p class="text-xs text-gray-500 mt-1">Điền thông tin nhanh, nhân viên sẽ gọi lại xác nhận ngay lập tức</p>
+            </div>
+
+            <form onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Mẫu Hoa Chọn</label>
+                    <input type="text" id="modal-product-name" readonly class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-brand-700 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Số Điện Thoại Của Bạn (*)</label>
+                    <input type="tel" required placeholder="Nhập số điện thoại..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Địa Chỉ Giao Hoa (*)</label>
+                    <input type="text" required placeholder="Nhập địa chỉ nhận hoa..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nội Dung Thiệp / Ghi Chú</label>
+                    <textarea rows="2" placeholder="Ví dụ: Chúc mừng sinh nhật em yêu..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-brand-600/30 transition-all text-sm uppercase tracking-wider">
+                    Xác Nhận Đặt Hoa Hỏa Tốc
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR INTERACTION -->
+    <script>
+        let currentCategory = 'all';
+        let maxPrice = 1000000;
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Category Filter Logic
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // Update Tab Active Styling
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = "cat-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-600 text-white shadow-md";
+                } else {
+                    btn.className = "cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-rose-50";
+                }
+            });
+
+            applyFilters();
+        }
+
+        // Price Filter Logic
+        function updatePriceFilter(val) {
+            maxPrice = parseInt(val);
+            const formatted = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(maxPrice);
+            document.getElementById('price-display').innerText = `Dưới ${formatted}`;
+            applyFilters();
+        }
+
+        function resetPriceFilter() {
+            document.getElementById('price-range').value = 1000000;
+            document.getElementById('price-display').innerText = 'Tất Cả Giá';
+            maxPrice = 1000000;
+            filterCategory('all');
+        }
+
+        // Combined Filter Function
+        function applyFilters() {
+            const cards = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                const cardPrice = parseInt(card.getAttribute('data-price'));
+
+                const matchCat = (currentCategory === 'all' || cardCat === currentCategory);
+                const matchPrice = (cardPrice <= maxPrice);
+
+                if (matchCat && matchPrice) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Toggle No-Products State
+            const noProducts = document.getElementById('no-products');
+            if (visibleCount === 0) {
+                noProducts.classList.remove('hidden');
+            } else {
+                noProducts.classList.add('hidden');
+            }
+        }
+
+        // Modal Controls
+        function openOrderModal(productName) {
+            document.getElementById('modal-product-name').value = productName;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn đã đặt hoa! Shop sẽ gọi điện xác nhận và hoàn thiện đơn hàng trong vòng 2 giờ.');
+            closeOrderModal();
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
