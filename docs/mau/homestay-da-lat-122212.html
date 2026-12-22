@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, intial-scale=1.0">
+    <title>Mây Lang Thang Homestay - Đánh thức giữa rừng thông Đà Lạt</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Custom Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pine: {
+                            50: '#f2f6f4',
+                            100: '#e1eae5',
+                            600: '#3A5A40', // Màu xanh rêu chủ đạo
+                            700: '#344e41',
+                            800: '#2c3e35',
+                            900: '#1e2b24',
+                        },
+                        cream: {
+                            50: '#fbf9f5',
+                            100: '#f4efe6',
+                            200: '#e8dcce',
+                        },
+                        earth: {
+                            600: '#bc6c25',
+                            700: '#9b581b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .bg-glass {
+            background: rgba(44, 62, 53, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-pine-900 font-sans antialiased selection:bg-pine-600 selection:text-white">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-pine-900/90 text-white backdrop-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2 group">
+                <i class="fa-solid fa-tree text-earth-600 text-2xl group-hover:rotate-12 transition-transform"></i>
+                <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide">Mây Lang Thang</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wider uppercase">
+                <a href="#about" class="hover:text-earth-600 transition-colors">Về chúng tôi</a>
+                <a href="#rooms" class="hover:text-earth-600 transition-colors">Loại phòng</a>
+                <a href="#pricing" class="hover:text-earth-600 transition-colors">Bảng giá</a>
+                <a href="#experience" class="hover:text-earth-600 transition-colors">Trải nghiệm</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="#pricing" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-widest bg-earth-600 hover:bg-earth-700 text-white transition-all rounded shadow-md">
+                    Giữ phòng ngay
+                </a>
+                <button id="menu-btn" class="md:hidden text-2xl focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pine-900 border-t border-white/10 px-4 pt-4 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-sm uppercase tracking-wider hover:text-earth-600">Về chúng tôi</a>
+            <a href="#rooms" class="block py-2 text-sm uppercase tracking-wider hover:text-earth-600">Loại phòng</a>
+            <a href="#pricing" class="block py-2 text-sm uppercase tracking-wider hover:text-earth-600">Bảng giá</a>
+            <a href="#experience" class="block py-2 text-sm uppercase tracking-wider hover:text-earth-600">Trải nghiệm</a>
+            <a href="#pricing" class="block text-center w-full py-3 bg-earth-600 text-white font-semibold text-xs uppercase tracking-widest rounded mt-2">Giữ phòng ngay</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=2000" alt="Rừng thông Đà Lạt" class="w-full h-full object-cover object-center scale-105 animate-pulse duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-t from-pine-950 via-pine-900/40 to-black/30"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 text-white">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/10 backdrop-blur-md text-cream-100 text-xs sm:text-sm font-medium tracking-widest uppercase mb-4 border border-white/20">
+                <i class="fa-solid fa-location-dot text-earth-600 mr-1.5"></i> Hồ Tuyền Lâm, Đà Lạt
+            </span>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                Thức giấc giữa <br><span class="italic text-cream-100">bạt ngàn rừng thông</span>
+            </h1>
+            <p class="text-base sm:text-xl text-cream-200/90 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                Nơi thời gian nhưng đọng lại. Tận hưởng không khí se lạnh, hương sương sớm mai và âm thanh rì rào của thông già ngay bên khung cửa sổ.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pricing" class="w-full sm:w-auto px-8 py-4 bg-earth-600 hover:bg-earth-700 text-white font-medium text-sm uppercase tracking-widest rounded transition shadow-lg">
+                    Xem Bảng Giá & Giữ Phòng
+                </a>
+                <a href="#rooms" class="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-medium text-sm uppercase tracking-widest rounded transition backdrop-blur-md border border-white/20">
+                    Khám Phá Các Căn
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll down indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 hidden sm:block animate-bounce text-white/70">
+            <a href="#about"><i class="fa-solid fa-chevron-down text-xl"></i></a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Images Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&q=80&w=800" alt="Homestay view rừng thông" class="rounded-lg shadow-md w-full h-64 object-cover">
+                        <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&q=80&w=800" alt="Góc đọc sách ấm cúng" class="rounded-lg shadow-md w-full h-48 object-cover">
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80&w=800" alt="Đà Lạt sương mù" class="rounded-lg shadow-md w-full h-48 object-cover">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=800" alt="Nội thất gỗ ấm áp" class="rounded-lg shadow-md w-full h-64 object-cover">
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div>
+                    <span class="text-earth-600 font-semibold text-xs tracking-widest uppercase block mb-3">Chốn bình yên ẩn giấu</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mb-6 leading-snug">
+                        Không gian mộc mạc ôm trọn lấy thiên nhiên Đà Lạt
+                    </h2>
+                    <p class="text-pine-800/80 font-light leading-relaxed mb-6">
+                        Được xây dựng từ cảm hứng tôn trọng tối đa hệ sinh thái tự nhiên, Mây Lang Thang sử dụng vật liệu gỗ thông mộc mạc, kết hợp tông màu xanh rêu trầm ấm hòa quyện tuyệt đối cùng sắc xanh của đại ngàn bên ngoài.
+                    </p>
+                    <p class="text-pine-800/80 font-light leading-relaxed mb-8">
+                        Mỗi sớm thức dậy tại đây, bạn không chỉ nghe tiếng chim hót mà còn chạm tay vào những giọt sương mai tinh khôi đọng trên lá. Một trải nghiệm chậm rãi, trọn vẹn và hoàn toàn tách biệt khỏi những xô bồ phố thị.
+                    </p>
+
+                    <!-- Features Icon Grid -->
+                    <div class="grid grid-cols-2 gap-6 pt-4 border-t border-cream-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 rounded bg-pine-100 text-pine-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-pine-900">Bữa sáng miễn phí</h4>
+                                <p class="text-xs text-pine-700 mt-0.5">Cà phê rang xay & bánh mì nóng hổi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 rounded bg-pine-100 text-pine-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-pine-900">Đốt lửa trại tối</h4>
+                                <p class="text-xs text-pine-700 mt-0.5">Khoai nướng, rượu vang và chuyện trò.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROOMS SECTION -->
+    <section id="rooms" class="py-24 bg-pine-50/55 border-y border-pine-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-earth-600 font-semibold text-xs tracking-widest uppercase block mb-3">Lưu trú thư thái</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mb-4">Các loại phòng & Nhà gỗ</h2>
+                <p class="text-pine-800/80 font-light">Mỗi căn phòng sở hữu một góc nhìn riêng biệt hướng thẳng ra thung lũng thông xanh, được thiết kế đầy đủ tiện nghi ấm cúng.</p>
+            </div>
+
+            <!-- Room Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Room 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-pine-100 flex flex-col group hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&q=80&w=800" alt="Phòng Đôi View Rừng Thông" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-pine-900/80 text-white text-xs px-3 py-1 rounded backdrop-blur-sm">
+                            2 Khách
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-pine-900 mb-2">Nhà Gỗ Thông Xanh (Double)</h3>
+                            <p class="text-pine-700 text-sm font-light mb-4 line-clamp-2">Phòng giường đôi lớn với khung kính lớn sát trần, ôm trọn view rừng thông sương mờ.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-wifi mr-1 text-earth-600"></i> Wifi miễn phí</span>
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-mug-hot mr-1 text-earth-600"></i> Bữa sáng</span>
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-bath mr-1 text-earth-600"></i> Bồn tắm gỗ</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-cream-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-pine-600 block">Ngày thường từ</span>
+                                <span class="text-lg font-bold text-earth-600">1.200.000đ</span>
+                            </div>
+                            <a href="#pricing" class="px-4 py-2 bg-pine-600 hover:bg-pine-700 text-white text-xs uppercase tracking-wider font-semibold rounded transition">
+                                Đặt phòng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-pine-100 flex flex-col group hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=800" alt="Phòng Twin Gác Mái" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-pine-900/80 text-white text-xs px-3 py-1 rounded backdrop-blur-sm">
+                            2-3 Khách
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-pine-900 mb-2">Căn Gác Mái Sương Sớm</h3>
+                            <p class="text-pine-700 text-sm font-light mb-4 line-clamp-2">Thiết kế mái vòm gỗ ấm cúng, trần cao thoáng đãng ngắm trọn bầu trời đầy sao Đà Lạt.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-wifi mr-1 text-earth-600"></i> Wifi miễn phí</span>
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-mug-hot mr-1 text-earth-600"></i> Bữa sáng</span>
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-mountain-sun mr-1 text-earth-600"></i> View thung lũng</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-cream-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-pine-600 block">Ngày thường từ</span>
+                                <span class="text-lg font-bold text-earth-600">1.450.000đ</span>
+                            </div>
+                            <a href="#pricing" class="px-4 py-2 bg-pine-600 hover:bg-pine-700 text-white text-xs uppercase tracking-wider font-semibold rounded transition">
+                                Đặt phòng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-pine-100 flex flex-col group hover:shadow-xl transition-shadow duration-300 md:col-span-2 lg:col-span-1">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=800" alt="Bungalow Gia Đình" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-pine-900/80 text-white text-xs px-3 py-1 rounded backdrop-blur-sm">
+                            4-5 Khách
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-pine-900 mb-2">Bungalow Riêng Tư (Family)</h3>
+                            <p class="text-pine-700 text-sm font-light mb-4 line-clamp-2">Nhà gỗ độc lập có hiên nhà rộng rãi, bàn trà ngoài trời ngắm hoàng hôn buông xuống rừng thông.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-wifi mr-1 text-earth-600"></i> Wifi riêng</span>
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-mug-hot mr-1 text-earth-600"></i> Bữa sáng</span>
+                                <span class="text-xs bg-pine-50 text-pine-700 px-2.5 py-1 rounded border border-pine-100"><i class="fa-solid fa-couch mr-1 text-earth-600"></i> Phòng khách riêng</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-cream-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-pine-600 block">Ngày thường từ</span>
+                                <span class="text-lg font-bold text-earth-600">2.500.000đ</span>
+                            </div>
+                            <a href="#pricing" class="px-4 py-2 bg-pine-600 hover:bg-pine-700 text-white text-xs uppercase tracking-wider font-semibold rounded transition">
+                                Đặt phòng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING TABLE SECTION -->
+    <section id="pricing" class="py-24 bg-cream-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-earth-600 font-semibold text-xs tracking-widest uppercase block mb-3">Minh bạch & Ưu đãi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mb-4">Bảng Giá Chi Tiết</h2>
+                <p class="text-pine-800/80 font-light">Giá đã bao gồm bữa sáng thơm ngon, trà cà phê chào mừng và thuế VAT. Không phụ thu ẩn.</p>
+            </div>
+
+            <!-- Pricing Table Component -->
+            <div class="bg-white shadow-xl rounded-2xl overflow-hidden border border-pine-100 mb-12">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-pine-900 text-white font-serif tracking-wide text-sm sm:text-base">
+                                <th class="py-5 px-6 font-semibold">Loại Phòng / Căn</th>
+                                <th class="py-5 px-6 font-semibold">Sức chứa</th>
+                                <th class="py-5 px-6 font-semibold">Ngày Thường <span class="block text-xs font-sans font-light text-cream-200">(Chủ Nhật - Thứ Năm)</span></th>
+                                <th class="py-5 px-6 font-semibold">Cuối Tuần <span class="block text-xs font-sans font-light text-cream-200">(Thứ Sáu - Thứ Bảy)</span></th>
+                                <th class="py-5 px-6 text-center font-semibold">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-cream-100 text-pine-800 text-sm">
+                            <tr class="hover:bg-pine-50/50 transition-colors">
+                                <td class="py-5 px-6 font-medium text-pine-900">
+                                    <div class="font-serif font-bold text-base">Nhà Gỗ Thông Xanh</div>
+                                    <div class="text-xs text-pine-600 font-light">Giường đôi lớn, view thung lũng</div>
+                                </td>
+                                <td class="py-5 px-6 text-pine-700">2 Khách</td>
+                                <td class="py-5 px-6 font-semibold text-pine-900">1.200.000 đ</td>
+                                <td class="py-5 px-6 font-semibold text-earth-600">1.550.000 đ</td>
+                                <td class="py-5 px-6 text-center">
+                                    <button onclick="openBookingModal('Nhà Gỗ Thông Xanh', '1.200.000đ - 1.550.000đ')" class="inline-block px-4 py-2 bg-pine-600 hover:bg-pine-700 text-white text-xs uppercase tracking-wider font-medium rounded transition shadow-sm">
+                                        Giữ phòng
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-pine-50/50 transition-colors">
+                                <td class="py-5 px-6 font-medium text-pine-900">
+                                    <div class="font-serif font-bold text-base">Căn Gác Mái Sương Sớm</div>
+                                    <div class="text-xs text-pine-600 font-light">Mái vòm kính ngắm sao, ấm cúng</div>
+                                </td>
+                                <td class="py-5 px-6 text-pine-700">2-3 Khách</td>
+                                <td class="py-5 px-6 font-semibold text-pine-900">1.450.000 đ</td>
+                                <td class="py-5 px-6 font-semibold text-earth-600">1.850.000 đ</td>
+                                <td class="py-5 px-6 text-center">
+                                    <button onclick="openBookingModal('Căn Gác Mái Sương Sớm', '1.450.000đ - 1.850.000đ')" class="inline-block px-4 py-2 bg-pine-600 hover:bg-pine-700 text-white text-xs uppercase tracking-wider font-medium rounded transition shadow-sm">
+                                        Giữ phòng
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-pine-50/50 transition-colors">
+                                <td class="py-5 px-6 font-medium text-pine-900">
+                                    <div class="font-serif font-bold text-base">Bungalow Riêng Tư</div>
+                                    <div class="text-xs text-pine-600 font-light">Nhà gỗ độc lập, có hiên uống trà</div>
+                                </td>
+                                <td class="py-5 px-6 text-pine-700">4-5 Khách</td>
+                                <td class="py-5 px-6 font-semibold text-pine-900">2.500.000 đ</td>
+                                <td class="py-5 px-6 font-semibold text-earth-600">3.100.000 đ</td>
+                                <td class="py-5 px-6 text-center">
+                                    <button onclick="openBookingModal('Bungalow Riêng Tư', '2.500.000đ - 3.100.000đ')" class="inline-block px-4 py-2 bg-pine-600 hover:bg-pine-700 text-white text-xs uppercase tracking-wider font-medium rounded transition shadow-sm">
+                                        Giữ phòng
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Notes & Policies -->
+            <div class="bg-pine-100/60 border border-pine-200 rounded-xl p-6 sm:p-8 text-pine-800 text-sm leading-relaxed">
+                <h4 class="font-serif font-bold text-base text-pine-900 mb-3 flex items-center">
+                    <i class="fa-solid fa-circle-info text-pine-600 mr-2"></i> Chính sách lưu trú cần lưu ý:
+                </h4>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 list-disc list-inside font-light">
+                    <li>Thời gian nhận phòng (Check-in): từ 14:00.</li>
+                    <li>Thời gian trả phòng (Check-out): trước 12:00 trưa.</li>
+                    <li>Phụ thu khách thứ 3: 250.000đ/người/đêm (đã gồm bữa sáng).</li>
+                    <li>Miễn phí trẻ em dưới 6 tuổi ngủ chung giường với bố mẹ.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="py-24 bg-pine-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&q=80&w=2000" alt="Background pattern" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-earth-600 font-semibold text-xs tracking-widest uppercase block mb-3">Hành trình chậm</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4">Trải nghiệm tại Mây Lang Thang</h2>
+                <p class="text-cream-200/80 font-light">Đà Lạt không vội được đâu. Hãy để chúng tôi mang đến cho bạn những khoảnh khắc dịu dàng nhất.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-pine-800/80 border border-white/10 p-8 rounded-xl backdrop-blur-md">
+                    <div class="w-12 h-12 rounded-lg bg-earth-600 text-white flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Săn mây sớm ban mai</h3>
+                    <p class="text-cream-200/70 font-light text-sm leading-relaxed">
+                        Chỉ vài bước chân ra khỏi hiên nhà, biển mây trắng xóa cuộn trào qua từng kẽ lá thông sẽ là món quà tuyệt vời đầu ngày.
+                    </p>
+                </div>
+                <div class="bg-pine-800/80 border border-white/10 p-8 rounded-xl backdrop-blur-md">
+                    <div class="w-12 h-12 rounded-lg bg-earth-600 text-white flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-mug-saucer"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Cà phê mộc & Sách cũ</h3>
+                    <p class="text-cream-200/70 font-light text-sm leading-relaxed">
+                        Góc hiên nhỏ ngập tràn ánh nắng chiều, nhấm nháp ly cà phê Tây Nguyên đậm đà và chìm đắm trong những trang sách yêu thích.
+                    </p>
+                </div>
+                <div class="bg-pine-800/80 border border-white/10 p-8 rounded-xl backdrop-blur-md">
+                    <div class="w-12 h-12 rounded-lg bg-earth-600 text-white flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-campground"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Đêm lửa trại bập bùng</h3>
+                    <p class="text-cream-200/70 font-light text-sm leading-relaxed">
+                        Khi màn đêm buông xuống, cùng quây quần bên đống lửa hồng ấm áp, thưởng thức khoai lang nướng và tiếng guitar trầm lắng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-pine-950 text-cream-200/70 py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 text-white mb-4">
+                        <i class="fa-solid fa-tree text-earth-600 text-2xl"></i>
+                        <span class="font-serif text-2xl font-bold tracking-wide">Mây Lang Thang Homestay</span>
+                    </div>
+                    <p class="font-light text-sm max-w-sm mb-6 leading-relaxed">
+                        Ngôi nhà gỗ nhỏ giữa rừng thông Đà Lạt. Nơi bạn tìm lại sự cân bằng, bình yên và những hơi thở nhẹ nhàng nhất của tâm hồn.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-earth-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-earth-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-earth-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-4">Liên hệ</h4>
+                    <ul class="space-y-3 text-sm font-light">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-earth-600 mt-1"></i>
+                            <span>Hẻm 12 Đặng Thái Thân, Phường 3, Thành phố Đà Lạt</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-earth-600"></i>
+                            <span>0909 123 456 - 0918 987 654</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-earth-600"></i>
+                            <span>maylangthangdalat@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-4">Giờ làm việc</h4>
+                    <p class="text-sm font-light mb-3">Lễ tân trực 24/7 sẵn sàng hỗ trợ quý khách bất cứ thời điểm nào trong suốt kỳ nghỉ.</p>
+                    <div class="p-3 bg-pine-900/50 rounded border border-white/5 text-xs text-cream-100">
+                        <span class="font-semibold block mb-1">Hotline Đặt Phòng:</span>
+                        0909 123 456 (Zalo / WhatsApp)
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 text-center text-xs font-light text-cream-200/50">
+                &copy; 2026 Mây Lang Thang Homestay Đà Lạt. All rights reserved. Designed with tranquility.
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-pine-950/80 backdrop-blur-sm hidden p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl border border-pine-100 animate-in fade-in zoom-in duration-200">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-pine-800/60 hover:text-pine-900 text-xl w-8 h-8 flex items-center justify-center rounded-full bg-cream-100 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-earth-600 font-semibold text-xs uppercase tracking-widest block mb-1">Giữ phòng nhanh</span>
+            <h3 class="font-serif text-2xl font-bold text-pine-900 mb-2">Đăng ký giữ phòng</h3>
+            <p id="modal-room-name" class="text-pine-700 text-sm font-light mb-6 bg-pine-50 p-2.5 rounded border border-pine-100">
+                Đang chọn: <span class="font-semibold text-pine-900">Nhà Gỗ Thông Xanh</span>
+            </p>
+
+            <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-pine-800 uppercase tracking-wider mb-1">Họ và tên</label>
+                    <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-lg border border-cream-200 focus:outline-none focus:border-pine-600 text-sm bg-cream-50/50">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-pine-800 uppercase tracking-wider mb-1">Số điện thoại</label>
+                        <input type="tel" required placeholder="0909xxxxxx" class="w-full px-4 py-3 rounded-lg border border-cream-200 focus:outline-none focus:border-pine-600 text-sm bg-cream-50/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-pine-800 uppercase tracking-wider mb-1">Ngày nhận phòng</label>
+                        <input type="date" required class="w-full px-4 py-3 rounded-lg border border-cream-200 focus:outline-none focus:border-pine-600 text-sm bg-cream-50/50">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-pine-800 uppercase tracking-wider mb-1">Ghi chú thêm (Số lượng khách, yêu cầu đặc biệt...)</label>
+                    <textarea rows="3" placeholder="Ví dụ: 2 người lớn, 1 trẻ em..." class="w-full px-4 py-3 rounded-lg border border-cream-200 focus:outline-none focus:border-pine-600 text-sm bg-cream-50/50"></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 bg-pine-600 hover:bg-pine-700 text-white font-medium text-xs uppercase tracking-widest rounded-lg transition shadow-md mt-2">
+                    Xác nhận giữ phòng (Không cần thanh toán trước)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SUCCESS NOTIFICATION TOAST -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-pine-900 text-white px-6 py-4 rounded-xl shadow-2xl border border-white/10 hidden transform transition-all duration-300 flex items-center space-x-3">
+        <i class="fa-solid fa-circle-check text-earth-600 text-xl"></i>
+        <div>
+            <h5 class="font-serif font-bold text-sm">Giữ phòng thành công!</h5>
+            <p class="text-xs text-cream-200/80">Chúng tôi sẽ liên hệ lại xác nhận qua điện thoại trong vòng 15 phút.</p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('booking-modal');
+        const modalRoomName = document.getElementById('modal-room-name');
+
+        function openBookingModal(roomName, price) {
+            modalRoomName.innerHTML = `Đang chọn: <span class="font-semibold text-pine-900">${roomName}</span> (${price})`;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeBookingModal();
+            }
+        });
+
+        // Form Submit Simulation
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            closeBookingModal();
+            
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
