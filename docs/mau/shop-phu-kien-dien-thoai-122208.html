@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phụ Kiện Xịn - Ốp Lưng, Cáp Sạc, Tai Nghe Giá Sinh Viên</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf4ff',
+                            100: '#fae8ff',
+                            500: '#d946ef',
+                            600: '#c026d3',
+                            700: '#a21caf',
+                            900: '#701a75',
+                        },
+                        accent: {
+                            yellow: '#facc15',
+                            orange: '#fb923c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- TOP BAR -->
+    <div class="bg-gradient-to-r from-slate-900 via-purple-950 to-slate-900 text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-bolt text-accent-yellow mr-1"></i> Freeship đơn từ 99k toàn quốc</span>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-shield-halved text-green-400 mr-1"></i> Bảo hành 1 đổi 1 trong 30 ngày</span>
+            </div>
+            <div class="flex items-center gap-4 font-medium">
+                <a href="#warranty" class="hover:text-brand-300 transition">Chính sách bảo hành</a>
+                <span>|</span>
+                <a href="tel:0987654321" class="hover:text-brand-300 transition"><i class="fa-solid fa-phone mr-1"></i> 098.765.4321</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-orange flex items-center justify-center text-white font-black text-xl shadow-md group-hover:scale-105 transition">
+                    P
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-brand-700 to-purple-900 bg-clip-text text-transparent">Phụ Kiện Xịn</span>
+                    <span class="block text-[10px] font-bold text-accent-orange tracking-widest uppercase">Chất lượng sinh viên</span>
+                </div>
+            </a>
+
+            <!-- Search Bar (Desktop) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-6">
+                <div class="relative w-full">
+                    <input type="text" placeholder="Tìm kiếm ốp lưng, cáp sạc, tai nghe..." class="w-full bg-slate-100 border border-slate-200 rounded-full py-2.5 pl-4 pr-10 text-sm focus:outline-none focus:border-brand-500 focus:bg-white transition">
+                    <button class="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 bg-brand-600 hover:bg-brand-700 text-white rounded-full flex items-center justify-center transition">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Actions / Cart -->
+            <div class="flex items-center gap-3">
+                <button class="md:hidden w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                
+                <a href="#cart" class="relative bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2 transition border border-brand-100">
+                    <i class="fa-solid fa-bag-shopping text-base"></i>
+                    <span class="hidden sm:inline">Giỏ hàng</span>
+                    <span class="bg-brand-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-sm">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Main Banner -->
+            <div class="lg:col-span-2 relative rounded-3xl overflow-hidden bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 text-white p-8 sm:p-12 flex flex-col justify-between shadow-xl min-h-[380px]">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-10 right-10 w-32 h-32 bg-accent-orange/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-lg">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 backdrop-blur-md text-accent-yellow mb-4 border border-white/10">
+                        <i class="fa-solid fa-fire"></i> SIÊU SALE HÈ - GIÁ CHỈ TỪ 19K
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
+                        Phụ Kiện Đỉnh Cao <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accent-yellow">Giá Hạt Dẻ</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base mb-8">
+                        Combo ốp lưng thời trang, cáp sạc nhanh chính hãng & tai nghe bass cực căng dành riêng cho học sinh, sinh viên.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#flash-sale" class="bg-gradient-to-r from-brand-500 to-purple-600 hover:from-brand-600 hover:to-purple-700 text-white font-bold px-8 py-3.5 rounded-full shadow-lg shadow-brand-500/30 transition transform hover:-translate-y-0.5">
+                            Săn Sale Ngay <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#products" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold px-6 py-3.5 rounded-full transition border border-white/10">
+                            Xem Tất Cả
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-green-400"></i> 100% Chính hãng
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-green-400"></i> Đổi trả dễ dàng
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-green-400"></i> Ship thần tốc
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub Banners -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600 text-white p-6 shadow-md flex flex-col justify-between group">
+                    <div class="absolute right-4 bottom-2 opacity-20 group-hover:opacity-30 transition">
+                        <i class="fa-solid fa-headphones-simple text-8xl"></i>
+                    </div>
+                    <div>
+                        <span class="bg-black/20 text-accent-yellow px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Tai nghe hot</span>
+                        <h3 class="text-xl font-bold mt-2">Tai Nghe Bluetooth TWS</h3>
+                        <p class="text-xs text-orange-100 mt-1">Chống ồn tốt, pin trâu 24h</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <span class="text-lg font-black">Chỉ từ 149K</span>
+                        <a href="#products" class="bg-white text-orange-600 font-bold text-xs px-4 py-2 rounded-full shadow hover:bg-orange-50 transition">Mua ngay</a>
+                    </div>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-blue-600 to-cyan-700 text-white p-6 shadow-md flex flex-col justify-between group">
+                    <div class="absolute right-4 bottom-2 opacity-20 group-hover:opacity-30 transition">
+                        <i class="fa-solid fa-bolt-lightning text-8xl"></i>
+                    </div>
+                    <div>
+                        <span class="bg-black/20 text-cyan-300 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Cáp sạc nhanh</span>
+                        <h3 class="text-xl font-bold mt-2">Sạc Nhanh PD 20W - 65W</h3>
+                        <p class="text-xs text-cyan-100 mt-1">Tản nhiệt tốt, bảo vệ pin</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <span class="text-lg font-black">Chỉ từ 69K</span>
+                        <a href="#products" class="bg-white text-cyan-700 font-bold text-xs px-4 py-2 rounded-full shadow hover:bg-cyan-50 transition">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-extrabold text-slate-900">Danh Mục Nổi Bật</h2>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <a href="#" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-slate-100 flex flex-col items-center text-center group transition">
+                <div class="w-16 h-16 rounded-2xl bg-purple-50 text-brand-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800">Ốp Lưng Điện Thoại</h3>
+                <span class="text-xs text-slate-400 mt-1">Hơn 500+ mẫu mã</span>
+            </a>
+            <a href="#" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-slate-100 flex flex-col items-center text-center group transition">
+                <div class="w-16 h-16 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800">Cáp & Củ Sạc</h3>
+                <span class="text-xs text-slate-400 mt-1">Sạc siêu nhanh</span>
+            </a>
+            <a href="#" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-slate-100 flex flex-col items-center text-center group transition">
+                <div class="w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-orange-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-headphones"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800">Tai Nghe & Loa</h3>
+                <span class="text-xs text-slate-400 mt-1">Âm thanh cực đỉnh</span>
+            </a>
+            <a href="#" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-slate-100 flex flex-col items-center text-center group transition">
+                <div class="w-16 h-16 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-green-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-shield-cat"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800">Phụ Kiện Khác</h3>
+                <span class="text-xs text-slate-400 mt-1">Dán cường lực, giá đỡ</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- FLASH SALE SECTION -->
+    <section id="flash-sale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-gradient-to-r from-red-600 via-rose-600 to-brand-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+            <!-- Flash Sale Header -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-white/20">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white text-red-600 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-black shadow-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight uppercase flex items-center gap-2">
+                            Flash Sale <span class="bg-accent-yellow text-slate-900 text-xs px-2.5 py-1 rounded-full font-bold uppercase animate-pulse">Đang diễn ra</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-rose-100 mt-0.5">Giá sốc sinh viên - Số lượng có hạn mỗi ngày!</p>
+                    </div>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="flex items-center gap-2 text-sm font-bold">
+                    <span class="text-rose-100 text-xs">Kết thúc sau:</span>
+                    <div class="bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-lg text-white tracking-wider">02</div>
+                    <span>:</span>
+                    <div class="bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-lg text-white tracking-wider">45</div>
+                    <span>:</span>
+                    <div class="bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-lg text-white tracking-wider">18</div>
+                </div>
+            </div>
+
+            <!-- Flash Sale Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Product 1 -->
+                <div class="bg-white text-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-md relative group">
+                    <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase shadow">
+                        -50%
+                    </span>
+                    <div>
+                        <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                            <img src="https://images.unsplash.com/photo-1601593346740-925615e0c93c?auto=format&fit=crop&q=80&w=400" alt="Ốp lưng" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <span class="text-[11px] font-bold text-brand-600 uppercase bg-brand-50 px-2 py-0.5 rounded">Ốp lưng</span>
+                        <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Ốp lưng Silicon chống sốc iPhone 13/14/15 Pro Max</h3>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-red-600 font-black text-lg">39.000đ</span>
+                            <span class="text-slate-400 text-xs line-through">79.000đ</span>
+                        </div>
+                        <!-- Progress bar -->
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden relative mb-3">
+                            <div class="bg-gradient-to-r from-red-500 to-orange-500 h-full w-[85%] rounded-full"></div>
+                            <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-slate-700">Đã bán 85%</span>
+                        </div>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Chọn Mua
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white text-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-md relative group">
+                    <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase shadow">
+                        -42%
+                    </span>
+                    <div>
+                        <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                            <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&q=80&w=400" alt="Cáp sạc" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <span class="text-[11px] font-bold text-cyan-600 uppercase bg-cyan-50 px-2 py-0.5 rounded">Cáp sạc</span>
+                        <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Cáp sạc nhanh Type-C to Lightning 20W bọc dù siêu bền</h3>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-red-600 font-black text-lg">49.000đ</span>
+                            <span class="text-slate-400 text-xs line-through">85.000đ</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden relative mb-3">
+                            <div class="bg-gradient-to-r from-red-500 to-orange-500 h-full w-[60%] rounded-full"></div>
+                            <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-slate-700">Đã bán 60%</span>
+                        </div>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Chọn Mua
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white text-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-md relative group">
+                    <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase shadow">
+                        -55%
+                    </span>
+                    <div>
+                        <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&q=80&w=400" alt="Tai nghe" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <span class="text-[11px] font-bold text-orange-600 uppercase bg-orange-50 px-2 py-0.5 rounded">Tai nghe</span>
+                        <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Tai nghe Bluetooth TWS Pro 5 âm bass mạnh mẽ, pin 18h</h3>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-red-600 font-black text-lg">129.000đ</span>
+                            <span class="text-slate-400 text-xs line-through">290.000đ</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden relative mb-3">
+                            <div class="bg-gradient-to-r from-red-500 to-orange-500 h-full w-[90%] rounded-full"></div>
+                            <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-slate-700">Sắp hết hàng</span>
+                        </div>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Chọn Mua
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white text-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-md relative group">
+                    <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase shadow">
+                        -38%
+                    </span>
+                    <div>
+                        <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                            <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&q=80&w=400" alt="Củ sạc" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <span class="text-[11px] font-bold text-cyan-600 uppercase bg-cyan-50 px-2 py-0.5 rounded">Củ sạc</span>
+                        <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Củ sạc nhanh 2 cổng USB-C PD 30W chân gập gọn</h3>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-red-600 font-black text-lg">89.000đ</span>
+                            <span class="text-slate-400 text-xs line-through">145.000đ</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden relative mb-3">
+                            <div class="bg-gradient-to-r from-red-500 to-orange-500 h-full w-[45%] rounded-full"></div>
+                            <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-slate-700">Đã bán 45%</span>
+                        </div>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Chọn Mua
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALL PRODUCTS -->
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl font-black text-slate-900">Tất Cả Sản Phẩm</h2>
+                <p class="text-xs text-slate-500">Khám phá bộ sưu tập phụ kiện chất lượng cao giá sinh viên</p>
+            </div>
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                <button class="bg-brand-600 text-white px-4 py-2 rounded-full shadow-sm">Tất cả</button>
+                <button class="bg-white hover:bg-slate-100 text-slate-700 px-4 py-2 rounded-full border border-slate-200 transition">Ốp Lưng</button>
+                <button class="bg-white hover:bg-slate-100 text-slate-700 px-4 py-2 rounded-full border border-slate-200 transition">Cáp Sạc</button>
+                <button class="bg-white hover:bg-slate-100 text-slate-700 px-4 py-2 rounded-full border border-slate-200 transition">Tai Nghe</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Item 1 -->
+            <div class="bg-white rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-100 transition group">
+                <div>
+                    <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=400" alt="Ốp lưng" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-2 right-2 bg-slate-900/60 backdrop-blur-md text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">New</span>
+                    </div>
+                    <span class="text-[11px] font-bold text-brand-600 uppercase bg-brand-50 px-2 py-0.5 rounded">Ốp lưng</span>
+                    <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Ốp lưng trong suốt chống ố vàng cao cấp cho các dòng máy</h3>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-brand-600 font-black text-lg">45.000đ</span>
+                        <span class="text-xs text-green-600 font-semibold bg-green-50 px-2 py-0.5 rounded">Còn hàng</span>
+                    </div>
+                    <button class="w-full bg-slate-900 hover:bg-brand-600 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i> Thêm vào giỏ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="bg-white rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-100 transition group">
+                <div>
+                    <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1575936123452-b67c3203c357?auto=format&fit=crop&q=80&w=400" alt="Cáp sạc" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <span class="text-[11px] font-bold text-cyan-600 uppercase bg-cyan-50 px-2 py-0.5 rounded">Cáp sạc</span>
+                    <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Cáp sạc đa năng 3 trong 1 (Type-C / Micro / Lightning) dài 1.2m</h3>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-brand-600 font-black text-lg">59.000đ</span>
+                        <span class="text-xs text-green-600 font-semibold bg-green-50 px-2 py-0.5 rounded">Còn hàng</span>
+                    </div>
+                    <button class="w-full bg-slate-900 hover:bg-brand-600 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i> Thêm vào giỏ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="bg-white rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-100 transition group">
+                <div>
+                    <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=400" alt="Tai nghe" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <span class="text-[11px] font-bold text-orange-600 uppercase bg-orange-50 px-2 py-0.5 rounded">Tai nghe</span>
+                    <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Tai nghe chụp tai Gaming Led RGB âm thanh vòm cực chất</h3>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-brand-600 font-black text-lg">189.000đ</span>
+                        <span class="text-xs text-green-600 font-semibold bg-green-50 px-2 py-0.5 rounded">Còn hàng</span>
+                    </div>
+                    <button class="w-full bg-slate-900 hover:bg-brand-600 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i> Thêm vào giỏ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="bg-white rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-100 transition group">
+                <div>
+                    <div class="w-full h-48 bg-slate-100 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=400" alt="Phụ kiện" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <span class="text-[11px] font-bold text-green-600 uppercase bg-green-50 px-2 py-0.5 rounded">Phụ kiện</span>
+                    <h3 class="font-bold text-sm text-slate-900 mt-1 line-clamp-2">Giá đỡ điện thoại để bàn nhôm gấp gọn nâng hạ linh hoạt</h3>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-brand-600 font-black text-lg">35.000đ</span>
+                        <span class="text-xs text-green-600 font-semibold bg-green-50 px-2 py-0.5 rounded">Còn hàng</span>
+                    </div>
+                    <button class="w-full bg-slate-900 hover:bg-brand-600 text-white font-bold py-2 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i> Thêm vào giỏ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-10">
+            <button class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold px-8 py-3 rounded-full shadow-sm transition inline-flex items-center gap-2">
+                Xem Thêm Sản Phẩm Khác <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- WARRANTY POLICY SECTION (1 đổi 1) -->
+    <section id="warranty" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="text-center max-w-2xl mx-auto mb-12 relative z-10">
+                <span class="inline-block bg-brand-500/20 text-brand-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-500/30">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> An tâm tuyệt đối
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Chính Sách Bảo Hành <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accent-yellow">1 Đổi 1</span></h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2">
+                    Mua sắm không rủi ro với cam kết bảo hành rõ ràng, minh bạch và nhanh chóng cho học sinh - sinh viên.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                <!-- Card 1 -->
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brand-600 flex items-center justify-center text-xl font-bold text-white mb-4 shadow-md">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">1 Đổi 1 Trong 30 Ngày</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Lỗi là đổi mới ngay lập tức không cần chờ sửa chữa. Áp dụng cho mọi lỗi từ nhà sản xuất (cáp sạc không nhận, tai nghe rè, lỗi kết nối...).
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-xl bg-accent-orange flex items-center justify-center text-xl font-bold text-white mb-4 shadow-md">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Không Cần Giữ Hóa Đơn</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Hệ thống lưu trữ thông tin bảo hành hoàn toàn bằng số điện thoại mua hàng. Cực kỳ tiện lợi, không sợ mất giấy tờ.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-600 flex items-center justify-center text-xl font-bold text-white mb-4 shadow-md">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Hỗ Trợ Phí Ship Đổi Trả</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Phụ Kiện Xịn chịu hoàn toàn 100% phí vận chuyển 2 chiều khi sản phẩm bị lỗi phát sinh từ nhà sản xuất trong thời gian bảo hành.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center relative z-10">
+                <a href="tel:0987654321" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-purple-600 hover:from-brand-600 hover:to-purple-700 text-white font-bold px-8 py-3.5 rounded-full shadow-lg transition">
+                    <i class="fa-solid fa-headset"></i> Cần hỗ trợ bảo hành? Gọi ngay 098.765.4321
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS / REVIEW SINH VIÊN -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Sinh Viên Nói Gì Về Chúng Tôi?</h2>
+            <p class="text-slate-500 text-sm mt-1">Đánh giá thực tế từ các bạn trẻ đã trải nghiệm sản phẩm</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-1 text-accent-yellow text-sm mb-3">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm italic">
+                        "Mua cái cáp sạc 49k tưởng đểu ai ngờ sạc nhanh vãi, dùng nửa năm chưa thấy hỏng gì. Shop lại còn nhiệt tình đổi mới cho đứa bạn mình cái tai nghe bị rè nữa. Chấm 10/10."
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 text-brand-700 font-bold flex items-center justify-center">
+                        T
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">Trần Minh Thắng</h4>
+                        <span class="text-xs text-slate-400">Sinh viên ĐH Bách Khoa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-1 text-accent-yellow text-sm mb-3">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm italic">
+                        "Ốp lưng ở đây rẻ mà xinh xỉu, thay ốp liên tục không xót ví luôn. Giao hàng nhanh, đóng gói cẩn thận có quà tặng kèm dễ thương lắm."
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-pink-100 text-pink-700 font-bold flex items-center justify-center">
+                        L
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">Nguyễn Thu Linh</h4>
+                        <span class="text-xs text-slate-400">Sinh viên ĐH Kinh Tế</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-1 text-accent-yellow text-sm mb-3">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm italic">
+                        "Tai nghe TWS nghe bass cực ổn trong tầm giá sinh viên. Sài quen mua ở đây luôn khỏi cần tìm shop khác."
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center">
+                        H
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">Hoàng Quốc Huy</h4>
+                        <span class="text-xs text-slate-400">Sinh viên ĐH Công Nghiệp</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <!-- Col 1 -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-accent-orange flex items-center justify-center text-white font-black text-lg">
+                        P
+                    </div>
+                    <span class="text-lg font-extrabold text-white tracking-tight">Phụ Kiện Xịn</span>
+                </div>
+                <p class="text-xs leading-relaxed mb-4 text-slate-400">
+                    Chuyên cung cấp ốp lưng, cáp sạc, tai nghe và phụ kiện điện thoại chính hãng giá rẻ dành riêng cho học sinh, sinh viên toàn quốc.
+                </p>
+                <div class="flex gap-3 text-lg">
+                    <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-600 text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-600 text-white flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-600 text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-600 text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Danh Mục</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><a href="#" class="hover:text-white transition">Ốp lưng điện thoại</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cáp & Củ sạc nhanh</a></li>
+                    <li><a href="#" class="hover:text-white transition">Tai nghe Bluetooth & Có dây</a></li>
+                    <li><a href="#" class="hover:text-white transition">Dán cường lực các loại</a></li>
+                    <li><a href="#" class="hover:text-white transition">Phụ kiện độc lạ giá sinh viên</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Hỗ Trợ Khách Hàng</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><a href="#warranty" class="hover:text-white transition">Chính sách bảo hành 1 đổi 1</a></li>
+                    <li><a href="#" class="hover:text-white transition">Chính sách đổi trả hàng</a></li>
+                    <li><a href="#" class="hover:text-white transition">Hướng dẫn mua hàng & thanh toán</a></li>
+                    <li><a href="#" class="hover:text-white transition">Kiểm tra thông tin bảo hành</a></li>
+                    <li><a href="#" class="hover:text-white transition">Câu hỏi thường gặp (FAQs)</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4 -->
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Liên Hệ</h4>
+                <ul class="space-y-3 text-xs">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-brand-500 mt-0.5"></i>
+                        <span>Số 12 Cầu Giấy, Quan Hoa, Cầu Giấy, Hà Nội</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-brand-500"></i>
+                        <span class="font-bold text-white">098.765.4321</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-brand-500"></i>
+                        <span>cskh@phukienxin.vn</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-clock text-brand-500"></i>
+                        <span>Thứ Hai - Chủ Nhật: 8:00 - 22:00</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
+            <p>&copy; 2024 Phụ Kiện Xịn. Thiết kế dành riêng cho học sinh & sinh viên Việt Nam. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
