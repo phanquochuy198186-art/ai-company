@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFix Laptop - Dịch Vụ Sửa Chữa & Bảo Dưỡng Lấy Liền</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        dark: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- TOP BAR -->
+    <div class="bg-dark-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-location-dot text-brand-500 mr-1"></i> 123 Đường 3/2, Q.10, TP.HCM</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-clock text-brand-500 mr-1"></i> 08:30 - 20:00 (Cả T7, CN)</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:0909123456" class="hover:text-brand-500 transition font-medium"><i class="fa-solid fa-phone text-brand-500 mr-1"></i> Hotline: 0909.123.456</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-laptop-code text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-dark-900">PRO<span class="text-brand-600">FIX</span></span>
+                    <span class="block text-[10px] tracking-wider uppercase font-semibold text-slate-400">Laptop Service</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#dich-vu" class="hover:text-brand-600 transition">Dịch Vụ</a>
+                <a href="#bang-gia" class="hover:text-brand-600 transition">Bảng Giá Minh Bạch</a>
+                <a href="#cam-ket" class="hover:text-brand-600 transition">Cam Kết</a>
+                <a href="#quy-trinh" class="hover:text-brand-600 transition">Quy Trình</a>
+                <a href="#lien-he" class="hover:text-brand-600 transition">Liên Hệ</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="#bang-gia" class="bg-dark-900 hover:bg-brand-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-md transition duration-300">
+                    Tra Cứu Giá Nhanh
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-slate-700 text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#dich-vu" class="block py-2 text-slate-700 font-medium">Dịch Vụ</a>
+            <a href="#bang-gia" class="block py-2 text-slate-700 font-medium">Bảng Giá Minh Bạch</a>
+            <a href="#cam-ket" class="block py-2 text-slate-700 font-medium">Cam Kết</a>
+            <a href="#quy-trinh" class="block py-2 text-slate-700 font-medium">Quy Trình</a>
+            <a href="#lien-he" class="block py-2 text-slate-700 font-medium">Liên Hệ</a>
+            <a href="#bang-gia" class="block text-center bg-brand-600 text-white py-2.5 rounded-xl font-semibold mt-2">Tra Cứu Giá Nhanh</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-white via-slate-50 to-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-brand-50 border border-brand-200 px-3.5 py-1.5 rounded-full text-brand-700 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        Dịch Vụ Lấy Liền - Xem Trực Tiếp 100%
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-dark-900 tracking-tight leading-[1.15]">
+                        Sửa Chữa Laptop <span class="text-brand-600 underline decoration-brand-300 decoration-wavy decoration-1">Chuyên Nghiệp</span> & Minh Bạch
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0">
+                        Chuyên ép kính màn hình, thay pin chính hãng và vệ sinh tản nhiệt chuyên sâu. Lấy ngay sau 30 - 45 phút, ngồi xem kỹ thuật viên làm việc và ký tên lên linh kiện.
+                    </p>
+                    
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#bang-gia" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-600/30 transition transform hover:-translate-y-0.5 text-center">
+                            Xem Bảng Giá Chi Tiết <i class="fa-solid fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="tel:0909123456" class="w-full sm:w-auto bg-white hover:bg-slate-100 text-dark-900 font-bold px-8 py-4 rounded-xl border border-slate-200 transition text-center shadow-sm">
+                            <i class="fa-solid fa-phone-volume text-brand-600 mr-2"></i> Gọi Tư Vấn Ngay
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-extrabold text-dark-900">30 Phút</p>
+                            <p class="text-xs text-slate-500 font-medium">Thời gian thay thế</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-dark-900">12 Tháng</p>
+                            <p class="text-xs text-slate-500 font-medium">Bảo hành 1 đổi 1</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-dark-900">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Linh kiện chính hãng</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card / Image Illustration -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Glow effect -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-600 to-emerald-400 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+                        
+                        <div class="relative bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-100 space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <span class="text-xs font-bold text-slate-400">PROFIX SYSTEM v2.4</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-bolt text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-800">Thay Pin Lấy Liền</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">Pin Zin mới 100%, cell chuẩn hãng, không báo lỗi phần trăm pin.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-display text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-800">Ép Kính Màn Hình</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">Công nghệ ép chân không hiện đại, giữ nguyên màn zin hiển thị sắc nét.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-800">Vệ Sinh & Tra Keo Tản Nhiệt</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">Giảm ngay 10-15°C nhiệt độ, quạt êm, máy chạy mượt mà như mới.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-brand-50 p-4 rounded-2xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-shield-check text-brand-600 text-xl"></i>
+                                    <div>
+                                        <p class="text-xs font-bold text-brand-900">Bảo hành vàng điện tử</p>
+                                        <p class="text-[11px] text-brand-700">Tra cứu thông tin bảo hành bằng SĐT</p>
+                                    </div>
+                                </div>
+                                <span class="bg-brand-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Uy Tín</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE SERVICES SECTION -->
+    <section id="dich-vu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600">Dịch Vụ Trọng Tâm</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-dark-900 tracking-tight">Giải Pháp Toàn Diện Cho Laptop Của Bạn</h3>
+                <p class="text-slate-600">Khắc phục triệt để mọi sự cố phần cứng với trang thiết bị chuyên dụng và đội ngũ kỹ thuật tay nghề cao.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group bg-slate-50 hover:bg-white p-8 rounded-3xl border border-slate-200/80 hover:border-brand-500/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-600/30 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-display"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-dark-900 mb-3">Ép Kính & Thay Màn Hình</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Nhận ép kính các dòng MacBook, Dell, Asus, HP, Lenovo,... khi bị bể kính ngoài nhưng màn hình hiển thị vẫn tốt. Giúp tiết kiệm đến 70% chi phí so với thay nguyên cụm.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Không bọt khí, không ố vàng</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Mực keo khô nhanh, không bong tróc</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Thời gian xử lý: 45 - 60 phút</li>
+                        </ul>
+                    </div>
+                    <a href="#bang-gia" class="inline-flex items-center text-sm font-bold text-brand-600 group-hover:text-brand-700">
+                        Xem giá ép kính <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-slate-50 hover:bg-white p-8 rounded-3xl border border-slate-200/80 hover:border-brand-500/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-600/30 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-battery-full"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-dark-900 mb-3">Thay Pin Laptop Lấy Liền</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Khắc phục tình trạng pin chai, phồng, sụt nguồn đột ngột, báo Service Battery. Cam kết linh kiện mới 100%, dung lượng chuẩn và tương thích hoàn toàn với hệ thống mạch sạc.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Pin Zin / Pin OEM chất lượng cao</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Miễn phí công thay thế và test mạch</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Thời gian xử lý: 15 - 30 phút</li>
+                        </ul>
+                    </div>
+                    <a href="#bang-gia" class="inline-flex items-center text-sm font-bold text-brand-600 group-hover:text-brand-700">
+                        Xem giá thay pin <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-slate-50 hover:bg-white p-8 rounded-3xl border border-slate-200/80 hover:border-brand-500/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-600/30 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-fan"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-dark-900 mb-3">Vệ Sinh & Bảo Dưỡng Chuyên Sâu</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Làm sạch bụi bẩn toàn bộ bo mạch, quạt tản nhiệt. Tra keo tản nhiệt cao cấp (Thermal Grizzly / MX-4) giúp truyền nhiệt cực tốt, giảm nhiệt độ CPU/GPU rõ rệt.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Tặng kèm kiểm tra tổng quát miễn phí</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Keo tản nhiệt chính hãng hiệu suất cao</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Thời gian xử lý: 20 - 30 phút</li>
+                        </ul>
+                    </div>
+                    <a href="#bang-gia" class="inline-flex items-center text-sm font-bold text-brand-600 group-hover:text-brand-700">
+                        Xem giá vệ sinh <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSPARENT PRICING SECTION -->
+    <section id="bang-gia" class="py-20 bg-slate-100/70 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600">Bảng Giá Công Khai</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-dark-900 tracking-tight">Niêm Yết Minh Bạch - Không Phát Sinh Chi Phí</h3>
+                <p class="text-slate-600">Giá đã bao gồm công thay thế và bảo hành. Quý khách vui lòng chọn dòng máy dưới đây để xem chi tiết.</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-10">
+                <button onclick="switchTab('pin')" id="btn-pin" class="px-6 py-3 rounded-xl font-bold text-sm bg-brand-600 text-white shadow-md shadow-brand-600/30 transition">
+                    <i class="fa-solid fa-battery-full mr-2"></i> Bảng Giá Thay Pin
+                </button>
+                <button onclick="switchTab('kinh')" id="btn-kinh" class="px-6 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-display mr-2"></i> Bảng Giá Ép Kính
+                </button>
+                <button onclick="switchTab('vesinh')" id="btn-vesinh" class="px-6 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-fan mr-2"></i> Bảng Giá Vệ Sinh
+                </button>
+            </div>
+
+            <!-- Table Container -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Search filter input -->
+                <div class="p-4 sm:p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="relative w-full sm:w-80">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Nhập tên dòng máy (VD: MacBook, Dell, Asus...)" class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
+                    </div>
+                    <div class="text-xs text-slate-500 font-medium">
+                        * Giá có thể thay đổi nhẹ tùy theo đời máy cụ thể. Vui lòng gọi <strong class="text-dark-900">0909.123.456</strong> để báo giá chính xác nhất.
+                    </div>
+                </div>
+
+                <!-- TABLE CONTENT: PIN -->
+                <div id="content-pin" class="tab-content overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-4 px-6">Dòng Máy / Model</th>
+                                <th class="py-4 px-6">Loại Pin</th>
+                                <th class="py-4 px-6">Thời Gian Thay</th>
+                                <th class="py-4 px-6">Bảo Hành</th>
+                                <th class="py-4 px-6 text-right">Giá Niêm Yết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm font-medium text-slate-700">
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">MacBook Air 13" (A1466 / A1369)</td>
+                                <td class="py-4 px-6"><span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin Zin Chính Hãng</span></td>
+                                <td class="py-4 px-6 text-slate-500">20 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">12 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">950.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">MacBook Pro 13" Retina (A1502 / A1425)</td>
+                                <td class="py-4 px-6"><span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin Zin Chính Hãng</span></td>
+                                <td class="py-4 px-6 text-slate-500">30 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">12 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">1.250.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">MacBook Pro 14" / 16" (M1 / M2 / M3)</td>
+                                <td class="py-4 px-6"><span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin Zin Chính Hãng</span></td>
+                                <td class="py-4 px-6 text-slate-500">45 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">12 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">2.100.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Dell Inspiron / Vostro (Series 3000, 5000)</td>
+                                <td class="py-4 px-6"><span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin OEM Chất Lượng Cao</span></td>
+                                <td class="py-4 px-6 text-slate-500">20 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">09 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">650.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Dell Latitude / XPS (Dòng cao cấp)</td>
+                                <td class="py-4 px-6"><span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin Zin Chính Hãng</span></td>
+                                <td class="py-4 px-6 text-slate-500">25 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">12 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">850.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Asus ZenBook / Vivobook</td>
+                                <td class="py-4 px-6"><span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin OEM Chất Lượng Cao</span></td>
+                                <td class="py-4 px-6 text-slate-500">25 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">09 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">700.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">HP Pavilion / Envy / Spectre</td>
+                                <td class="py-4 px-6"><span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin OEM Chất Lượng Cao</span></td>
+                                <td class="py-4 px-6 text-slate-500">25 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">09 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">750.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Lenovo ThinkPad (T Series, X Series, E Series)</td>
+                                <td class="py-4 px-6"><span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold">Pin Zin / OEM Chuẩn</span></td>
+                                <td class="py-4 px-6 text-slate-500">20 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">12 Tháng</span> (1 đổi 1)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">800.000đ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TABLE CONTENT: ÉP KÍNH -->
+                <div id="content-kinh" class="tab-content hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-4 px-6">Dòng Máy / Kích Thước Màn Hình</th>
+                                <th class="py-4 px-6">Tình Trạng Áp Dụng</th>
+                                <th class="py-4 px-6">Thời Gian Xử Lý</th>
+                                <th class="py-4 px-6">Bảo Hành</th>
+                                <th class="py-4 px-6 text-right">Giá Niêm Yết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm font-medium text-slate-700">
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">MacBook Air 13.3" (2018 - 2020)</td>
+                                <td class="py-4 px-6"><span class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-lg text-xs font-bold">Bể kính, cảm ứng liệt nhẹ</span></td>
+                                <td class="py-4 px-6 text-slate-500">60 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">06 Tháng</span> (Bong keo, bọt khí)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">1.100.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">MacBook Pro 13.3" / 14" (Retina)</td>
+                                <td class="py-4 px-6"><span class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-lg text-xs font-bold">Bể kính ngoài, hiển thị đẹp</span></td>
+                                <td class="py-4 px-6 text-slate-500">60 - 90 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">06 Tháng</span> (Bong keo, bọt khí)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">1.400.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Dell XPS 13 / XPS 15 (Màn hình cảm ứng / kính liền)</td>
+                                <td class="py-4 px-6"><span class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-lg text-xs font-bold">Nứt mặt kính bảo vệ</span></td>
+                                <td class="py-4 px-6 text-slate-500">90 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">06 Tháng</span> (Bong keo, bọt khí)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">1.800.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Microsoft Surface Pro 4 / 5 / 6 / 7</td>
+                                <td class="py-4 px-6"><span class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-lg text-xs font-bold">Bể kính / Mất cảm ứng</span></td>
+                                <td class="py-4 px-6 text-slate-500">90 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">06 Tháng</span> (Bảo hành cảm ứng)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">1.650.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Microsoft Surface Laptop 1 / 2 / 3 / 4</td>
+                                <td class="py-4 px-6"><span class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-lg text-xs font-bold">Bể kính màn hình</span></td>
+                                <td class="py-4 px-6 text-slate-500">90 Phút</td>
+                                <td class="py-4 px-6"><span class="text-brand-600 font-bold">06 Tháng</span> (Bong keo, bọt khí)</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">2.200.000đ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TABLE CONTENT: VỆ SINH -->
+                <div id="content-vesinh" class="tab-content hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-4 px-6">Gói Dịch Vụ Vệ Sinh & Tản Nhiệt</th>
+                                <th class="py-4 px-6">Vật Tư Sử Dụng</th>
+                                <th class="py-4 px-6">Thời Gian</th>
+                                <th class="py-4 px-6">Ưu Đãi Kèm Theo</th>
+                                <th class="py-4 px-6 text-right">Giá Niêm Yết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm font-medium text-slate-700">
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Vệ Sinh Laptop Văn Phòng Phổ Thông</td>
+                                <td class="py-4 px-6"><span class="text-slate-600">Keo tản nhiệt Arctic MX-4 chuẩn</span></td>
+                                <td class="py-4 px-6 text-slate-500">20 Phút</td>
+                                <td class="py-4 px-6 text-slate-600">Kiểm tra tổng quát miễn phí</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">100.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Vệ Sinh Laptop Gaming / Đồ Họa Chuyên Sâu</td>
+                                <td class="py-4 px-6"><span class="bg-purple-50 text-purple-700 px-2.5 py-1 rounded-lg text-xs font-bold">Thermal Grizzly / Honeywell PTM7950</span></td>
+                                <td class="py-4 px-6 text-slate-500">30 - 40 Phút</td>
+                                <td class="py-4 px-6 text-slate-600">Thay pad tản nhiệt VRM miễn phí</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">200.000đ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-dark-900">Bảo Dưỡng MacBook Toàn Diện (Air / Pro)</td>
+                                <td class="py-4 px-6"><span class="text-slate-600">Keo tản nhiệt cao cấp chuyên dụng Apple</span></td>
+                                <td class="py-4 px-6 text-slate-500">30 Phút</td>
+                                <td class="py-4 px-6 text-slate-600">Vệ sinh phím, bôi trơn bản lề</td>
+                                <td class="py-4 px-6 text-right font-extrabold text-brand-600 text-base">150.000đ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Footer of table -->
+                <div class="p-4 bg-slate-50 text-center border-t border-slate-200">
+                    <p class="text-xs text-slate-500">Bạn không tìm thấy dòng máy của mình? Hãy liên hệ ngay <a href="tel:0909123456" class="text-brand-600 font-bold hover:underline">0909.123.456</a> để nhân viên kiểm tra kho linh kiện.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WARRANTY & COMMITMENTS -->
+    <section id="cam-ket" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600">Cam Kết Vàng</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-dark-900 tracking-tight">Quyền Lợi Tuyệt Đối Cho Khách Hàng</h3>
+                <p class="text-slate-600">Chúng tôi đặt uy tín lên hàng đầu với chính sách bảo hành rõ ràng và minh bạch tuyệt đối.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Commit 1 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 hover:border-brand-500 transition group text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mx-auto group-hover:bg-brand-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark-900">Xem Trực Tiếp 100%</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Khách hàng ngồi xem trực tiếp toàn bộ quá trình tháo lắp, thay thế linh kiện. Tuyệt đối không có tình trạng tráo đổi linh kiện.
+                    </p>
+                </div>
+
+                <!-- Commit 2 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 hover:border-brand-500 transition group text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mx-auto group-hover:bg-brand-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark-900">Bảo Hành 1 Đổi 1</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Cam kết bảo hành nhanh chóng, đổi mới ngay lập tức nếu linh kiện phát sinh lỗi từ nhà sản xuất trong thời gian bảo hành.
+                    </p>
+                </div>
+
+                <!-- Commit 3 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 hover:border-brand-500 transition group text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mx-auto group-hover:bg-brand-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-signature"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark-900">Ký Tên Lên Linh Kiện</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Đối với trường hợp máy để lại qua ngày do lỗi phức tạp, quý khách sẽ được ký tên lên toàn bộ linh kiện bên trong để an tâm tuyệt đối.
+                    </p>
+                </div>
+
+                <!-- Commit 4 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 hover:border-brand-500 transition group text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mx-auto group-hover:bg-brand-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark-900">Hoàn Tiền 100%</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Hoàn tiền 100% chi phí nếu quý khách không hài lòng về chất lượng dịch vụ hoặc máy bị lỗi lặp lại quá 3 lần không khắc phục được.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW PROCESS -->
+    <section id="quy-trinh" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-brand-400">Quy Trình Chuẩn 5 Bước</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Minh Bạch - Nhanh Chóng - Chuyên Nghiệp</h3>
+                <p class="text-slate-400">Mọi thao tác sửa chữa đều được thực hiện công khai dưới sự giám sát trực tiếp của khách hàng.</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-6 relative">
+                <!-- Step 1 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 p-6 rounded-2xl relative flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold text-brand-400 uppercase tracking-widest">Bước 01</span>
+                        <h4 class="text-base font-bold mt-2 mb-2 text-white">Tiếp Nhận & Kiểm Tra</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Nhận máy từ khách, ghi nhận tình trạng, kiểm tra tổng quát lỗi phần cứng và phần mềm.</p>
+                    </div>
+                    <div class="mt-6 text-right">
+                        <i class="fa-solid fa-clipboard-user text-2xl text-slate-600"></i>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 p-6 rounded-2xl relative flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold text-brand-400 uppercase tracking-widest">Bước 02</span>
+                        <h4 class="text-base font-bold mt-2 mb-2 text-white">Báo Giá & Tư Vấn</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Đưa ra phương án sửa tối ưu, báo giá minh bạch trước khi tiến hành thực hiện.</p>
+                    </div>
+                    <div class="mt-6 text-right">
+                        <i class="fa-solid fa-file-invoice-dollar text-2xl text-slate-600"></i>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 p-6 rounded-2xl relative flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold text-brand-400 uppercase tracking-widest">Bước 03</span>
+                        <h4 class="text-base font-bold mt-2 mb-2 text-white">Ký Tên & Tháo Máy</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Khách ký tên lên linh kiện (main, pin, màn hình...) và trực tiếp quan sát kỹ thuật thao tác.</p>
+                    </div>
+                    <div class="mt-6 text-right">
+                        <i class="fa-solid fa-screwdriver-wrench text-2xl text-slate-600"></i>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 p-6 rounded-2xl relative flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold text-brand-400 uppercase tracking-widest">Bước 04</span>
+                        <h4 class="text-base font-bold mt-2 mb-2 text-white">Sửa Chữa / Thay Thế</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Tiến hành ép kính, thay pin hoặc vệ sinh bằng thiết bị chuyên dụng chuẩn xác.</p>
+                    </div>
+                    <div class="mt-6 text-right">
+                        <i class="fa-solid fa-microchip text-2xl text-slate-600"></i>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 p-6 rounded-2xl relative flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold text-brand-400 uppercase tracking-widest">Bước 05</span>
+                        <h4 class="text-base font-bold mt-2 mb-2 text-white">Test & Bàn Giao</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Kiểm tra lại toàn bộ chức năng cùng khách hàng, dán tem bảo hành và thanh toán.</p>
+                    </div>
+                    <div class="mt-6 text-right">
+                        <i class="fa-solid fa-circle-check text-2xl text-brand-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600">Đánh Giá Từ Khách Hàng</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-dark-900 tracking-tight">Hơn 5.000 Khách Hàng Đã Tin Tưởng</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed">
+                            "Mình mang MacBook Pro đến thay pin và vệ sinh. Kỹ thuật viên làm rất nhanh, khoảng 35 phút là xong. Ngồi xem trực tiếp luôn nên rất yên tâm, pin mới dùng rất trâu."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">MH</div>
+                        <div>
+                            <h5 class="font-bold text-sm text-dark-900">Anh Minh Hoàng</h5>
+                            <p class="text-xs text-slate-400">MacBook Pro 15"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed">
+                            "Laptop bị bể kính màn hình tưởng phải thay nguyên cụm tốn mấy triệu, may ra đây được tư vấn ép kính lại tiết kiệm được bao nhiêu tiền. Cảm ơn shop rất nhiệt tình!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">TT</div>
+                        <div>
+                            <h5 class="font-bold text-sm text-dark-900">Chị Thu Thảo</h5>
+                            <p class="text-xs text-slate-400">Dell XPS 13</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed">
+                            "Dịch vụ vệ sinh laptop cực kỳ chu đáo. Máy chơi game trước hay bị nóng sập nguồn, giờ vệ sinh xong thay keo tản nhiệt chạy mượt mà, nhiệt độ giảm hẳn 15 độ. Rất đáng tiền."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">QD</div>
+                        <div>
+                            <h5 class="font-bold text-sm text-dark-900">Bạn Quang Đức</h5>
+                            <p class="text-xs text-slate-400">Asus ROG Gaming</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER SECTION -->
+    <footer id="lien-he" class="bg-dark-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-laptop-code text-lg"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">PRO<span class="text-brand-500">FIX</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Trung tâm sửa chữa laptop chuyên nghiệp lấy liền. Chuyên sâu ép kính màn hình, thay pin chính hãng và bảo dưỡng tản nhiệt uy tín hàng đầu TP.HCM.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 flex items-center justify-center text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 flex items-center justify-center text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 flex items-center justify-center text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 flex items-center justify-center text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Dịch Vụ Nổi Bật</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#bang-gia" class="hover:text-brand-500 transition">Ép Kính MacBook Pro / Air</a></li>
+                        <li><a href="#bang-gia" class="hover:text-brand-500 transition">Ép Kính Microsoft Surface</a></li>
+                        <li><a href="#bang-gia" class="hover:text-brand-500 transition">Thay Pin Laptop Dell, Asus, HP</a></li>
+                        <li><a href="#bang-gia" class="hover:text-brand-500 transition">Vệ Sinh & Tra Keo Tản Nhiệt</a></li>
+                        <li><a href="#bang-gia" class="hover:text-brand-500 transition">Thay Thế Linh Kiện Chính Hãng</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Giờ Làm Việc</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li class="flex justify-between py-1.5 border-b border-slate-800">
+                            <span>Thứ Hai - Thứ Sáu:</span>
+                            <span class="text-white font-medium">08:30 - 20:00</span>
+                        </li>
+                        <li class="flex justify-between py-1.5 border-b border-slate-800">
+                            <span>Thứ Bảy & Chủ Nhật:</span>
+                            <span class="text-white font-medium">09:00 - 19:00</span>
+                        </li>
+                        <li class="pt-2 text-[11px] text-brand-400">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Làm việc xuyên trưa, không nghỉ lễ.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Liên Hệ Trực Tiếp</h4>
+                    <ul class="space-y-3 text-xs text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-500 mt-0.5 text-sm"></i>
+                            <span>123 Đường 3/2, Phường 11, Quận 10, TP. Hồ Chí Minh</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-500 text-sm"></i>
+                            <a href="tel:0909123456" class="hover:text-white font-bold text-white text-sm">0909.123.456</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-500 text-sm"></i>
+                            <a href="mailto:support@profixlaptop.vn" class="hover:text-white">support@profixlaptop.vn</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+                <p>&copy; 2024 ProFix Laptop Service. All rights reserved. Thiết kế minh bạch, uy tín lấy liền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Toggle Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Switch Tabs for Pricing Table
+        function switchTab(type) {
+            const tabs = ['pin', 'kinh', 'vesinh'];
+            
+            tabs.forEach(t => {
+                const content = document.getElementById(`content-${t}`);
+                const btn = document.getElementById(`btn-${t}`);
+                
+                if (t === type) {
+                    content.classList.remove('hidden');
+                    btn.className = "px-6 py-3 rounded-xl font-bold text-sm bg-brand-600 text-white shadow-md shadow-brand-600/30 transition";
+                } else {
+                    content.classList.add('hidden');
+                    btn.className = "px-6 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
+                }
+            });
+        }
+
+        // Live Search Filter Table
+        function filterTable() {
+            let input = document.getElementById("searchInput");
+            let filter = input.value.toUpperCase();
+            
+            // Find active tab content table body
+            let activeContent = document.querySelector(".tab-content:not(.hidden)");
+            let tr = activeContent.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                let td = tr[i].getElementsByTagName("td")[0];
+                if (td) {
+                    let txtValue = td.textContent || td.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
