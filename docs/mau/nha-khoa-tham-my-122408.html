@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nha Khoa Quốc Tế SmileCare - Nụ Cười Tự Tin, Cuộc Sống Trọn Vẹn</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Bar -->
+    <div class="bg-brand-900 text-white text-xs md:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-brand-500"></i> Giờ làm việc: 08:00 - 20:00 (T2 - CN)</span>
+                <span class="hidden md:flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-brand-500"></i> 123 Nguyễn Văn Cừ, Q.5, TP.HCM</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:19001234" class="font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                    <i class="fa-solid fa-phone-volume animate-bounce"></i> Hotline: 1900 1234
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glass-header border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white text-xl shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-tooth"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">Smile<span class="text-brand-600">Care</span></span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400 block mt-1">Nha Khoa Quốc Tế</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-8 font-medium text-slate-700 text-sm">
+                <a href="#trang-chu" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">Trang chủ</a>
+                <a href="#ve-chung-toi" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">Về chúng tôi</a>
+                <a href="#dich-vu" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">Dịch vụ</a>
+                <a href="#bang-gia" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">Bảng giá minh bạch</a>
+                <a href="#danh-gia" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent hover:border-brand-600">Khách hàng</a>
+            </nav>
+
+            <!-- CTA Header Button -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="#dat-lich" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-brand-600/25 transition-all hover:shadow-brand-600/40 hover:-translate-y-0.5 active:translate-y-0 text-sm flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-base"></i>
+                    <span>Đặt Lịch Khám</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="lg:hidden text-slate-700 text-2xl p-2 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Nav -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#trang-chu" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Trang chủ</a>
+            <a href="#ve-chung-toi" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Về chúng tôi</a>
+            <a href="#dich-vu" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Dịch vụ</a>
+            <a href="#bang-gia" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Bảng giá minh bạch</a>
+            <a href="#danh-gia" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Khách hàng</a>
+            <a href="#dat-lich" class="w-full text-center bg-brand-600 text-white font-semibold py-3 rounded-xl block shadow-md">
+                Đặt Lịch Khám Ưu Tiên
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="trang-chu" class="relative bg-gradient-to-b from-brand-50/60 via-white to-slate-50 pt-10 pb-20 lg:pt-16 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs font-semibold tracking-wide border border-brand-200">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
+                        Nha Khoa Chuẩn Y Khoa 5 Sao
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        Nụ Cười Tỏa Sáng <br class="hidden sm:inline">
+                        <span class="gradient-text">Bắt Đầu Từ Sự Tận Tâm</span>
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Chăm sóc răng miệng nhẹ nhàng, không đau với công nghệ Châu Âu hiện đại. Cam kết minh bạch chi phí, bảo hành lâu dài cho mọi dịch vụ niềng răng và thẩm mỹ.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#dat-lich" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-600/30 hover:shadow-brand-600/50 transition-all text-center flex items-center justify-center gap-3 group">
+                            <span>ĐẶT LỊCH KHÁM NGAY</span>
+                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a href="#bang-gia" class="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold px-8 py-4 rounded-xl transition-all text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-tags text-brand-600"></i>
+                            <span>Xem Bảng Giá</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-700">15.000+</p>
+                            <p class="text-xs text-slate-500 font-medium">Khách hàng hài lòng</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-700">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Bác sĩ ĐH Y Dược</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-700">0%</p>
+                            <p class="text-xs text-slate-500 font-medium">Trả góp lãi suất</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image Grid -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative background blob -->
+                        <div class="absolute -top-6 -left-6 w-72 h-72 bg-brand-200/50 rounded-full filter blur-3xl opacity-70"></div>
+                        <div class="absolute -bottom-6 -right-6 w-72 h-72 bg-sky-300/40 rounded-full filter blur-3xl opacity-70"></div>
+                        
+                        <!-- Main Image Card -->
+                        <div class="relative bg-white p-3 rounded-3xl shadow-2xl border border-slate-100">
+                            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800" alt="Bác sĩ nha khoa chuyên nghiệp" class="rounded-2xl w-full h-[420px] object-cover">
+                            
+                            <!-- Floating Card 1 -->
+                            <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 hidden sm:flex">
+                                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Cam kết chất lượng</p>
+                                    <p class="text-sm font-bold text-slate-800">Bảo Hành Đến 10 Năm</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Card 2 -->
+                            <div class="absolute -top-4 -right-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+                                <div class="flex -space-x-2">
+                                    <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="User">
+                                    <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="User">
+                                    <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="User">
+                                </div>
+                                <div class="text-xs">
+                                    <div class="flex text-amber-400">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <span class="font-bold text-slate-700">4.9/5</span> (2,500+ Đánh giá)
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="ve-chung-toi" class="py-16 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs uppercase font-extrabold tracking-wider text-brand-600 mb-2">Giá Trị Cốt Lõi</h2>
+                <p class="text-3xl font-extrabold text-slate-900 tracking-tight">Tại Sao Hàng Ngàn Khách Hàng Tin Chọn SmileCare?</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 hover:bg-brand-50/50 border border-slate-100 hover:border-brand-200 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Đội Ngũ Bác Sĩ Cảnh</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Trên 10 năm kinh nghiệm, tốt nghiệp ĐH Y Dược, tu nghiệp tại Pháp và Hàn Quốc.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 hover:bg-brand-50/50 border border-slate-100 hover:border-brand-200 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Thiết Bị Công Nghệ 3D</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Máy chụp X-Quang ConeBeam 3D, máy quét lấy dấu hàm iTero Element 5D hiện đại.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 hover:bg-brand-50/50 border border-slate-100 hover:border-brand-200 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Nhẹ Nhàng - Không Đau</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Quy trình điều trị vô trùng tuyệt đối, áp dụng kỹ thuật gây tê tối tân giúp bạn hoàn toàn thoải mái.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 hover:bg-brand-50/50 border border-slate-100 hover:border-brand-200 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Chi Phí Minh Bạch</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Báo giá trọn gói trước khi làm, hỗ trợ trả góp 0% lãi suất linh hoạt hàng tháng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Pricing Section (Main Highlight) -->
+    <section id="bang-gia" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold tracking-wide uppercase">Bảng Giá Niêm Yết</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Chi Phí Dịch Vụ Minh Bạch & Rõ Ràng</h2>
+                <p class="text-slate-600 mt-3 text-base">SmileCare cam kết không phát sinh chi phí ngoài hợp đồng. Khám và tư vấn hoàn toàn miễn phí.</p>
+            </div>
+
+            <!-- Category 1: Cạo vôi & Vệ sinh -->
+            <div class="mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm">01</div>
+                    <h3 class="text-2xl font-bold text-slate-900">Dịch Vụ Cạo Vôi Răng & Chăm Sóc Răng Miệng</h3>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Pricing Card 1.1 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-900">Cạo Vôi Răng Cấp Độ 1</h4>
+                                    <p class="text-xs text-slate-500">Mảng bám nhẹ, vệ sinh định kỳ</p>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-3xl font-extrabold text-brand-600">150.000</span>
+                                <span class="text-slate-500 text-sm font-semibold">đ /lần</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Sóng siêu âm Piezotome nhẹ nhàng</li>
+                                <li class="flex items-center gap-2"><li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Đánh bóng sáng mịn bề mặt răng</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Miễn phí thăm khám tổng quát</li>
+                            </ul>
+                        </div>
+                        <a href="#dat-lich" class="w-full text-center bg-slate-100 hover:bg-brand-600 hover:text-white text-slate-700 font-bold py-2.5 rounded-xl transition-colors text-sm">Đặt Lịch Ngay</a>
+                    </div>
+
+                    <!-- Pricing Card 1.2 (Featured) -->
+                    <div class="bg-white rounded-2xl p-6 border-2 border-brand-500 shadow-lg relative flex flex-col justify-between">
+                        <div class="absolute -top-3.5 right-6 bg-brand-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Khuyên Dùng</div>
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-900">Cạo Vôi & Tẩy Sạch Vết Ố</h4>
+                                    <p class="text-xs text-slate-500">Mảng bám dày, răng ố trà/thuốc lá</p>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-3xl font-extrabold text-brand-600">300.000</span>
+                                <span class="text-slate-500 text-sm font-semibold">đ /lần</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Cạo vôi bằng công nghệ siêu âm Air-Flow</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Tẩy sạch vết ố vàng cứng đầu</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Đánh bóng & Phủ Flour ngừa sâu răng</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Chụp phim X-Quang kiểm tra gốc răng</li>
+                            </ul>
+                        </div>
+                        <a href="#dat-lich" class="w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-xl shadow-md transition-colors text-sm">Đặt Lịch Ưu Tiên</a>
+                    </div>
+
+                    <!-- Pricing Card 1.3 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-900">Điều Trị Viêm Nướu Deep Cleaning</h4>
+                                    <p class="text-xs text-slate-500">Vôi răng dưới nướu, nướu sưng chảy máu</p>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-3xl font-extrabold text-brand-600">500.000</span>
+                                <span class="text-slate-500 text-sm font-semibold">đ /liệu trình</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Vệ sinh sâu dưới chân nướu</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Bơm rửa dung dịch sát khuẩn y khoa</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Tái khám và theo dõi phục hồi free</li>
+                            </ul>
+                        </div>
+                        <a href="#dat-lich" class="w-full text-center bg-slate-100 hover:bg-brand-600 hover:text-white text-slate-700 font-bold py-2.5 rounded-xl transition-colors text-sm">Đặt Lịch Ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2: Niềng Răng / Chỉnh Nha -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm">02</div>
+                    <h3 class="text-2xl font-bold text-slate-900">Dịch Vụ Niềng Răng - Chỉnh Nha Thẩm Mỹ</h3>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Pricing Card 2.1 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between">
+                        <div>
+                            <div class="mb-4">
+                                <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-md">TIẾT KIỆM</span>
+                                <h4 class="text-xl font-bold text-slate-900 mt-2">Niềng Răng Mắc Cài Kim Loại</h4>
+                                <p class="text-xs text-slate-500 mt-1">Hiệu quả cao cho mọi trường hợp hô, móm, lệch lạc</p>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-xs text-slate-400 block font-medium">Giá trọn gói từ:</span>
+                                <span class="text-3xl font-extrabold text-brand-600">25.000.000</span>
+                                <span class="text-slate-500 text-sm font-semibold">đ</span>
+                                <p class="text-xs text-emerald-600 font-bold mt-1"><i class="fa-solid fa-credit-card"></i> Trả góp chỉ từ 1.000.000đ/tháng</p>
+                            </div>
+                            <ul class="space-y-2.5 text-sm mb-6 border-t border-slate-100 pt-4">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Miễn phí thăm khám & Thấu quang 3D</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Tặng bộ quà tặng chăm sóc răng niềng</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Cam kết kết quả bằng hợp đồng</li>
+                            </ul>
+                        </div>
+                        <a href="#dat-lich" class="w-full text-center bg-slate-100 hover:bg-brand-600 hover:text-white text-slate-700 font-bold py-2.5 rounded-xl transition-colors text-sm">Tư Vấn Miễn Phí</a>
+                    </div>
+
+                    <!-- Pricing Card 2.2 (Featured) -->
+                    <div class="bg-white rounded-2xl p-6 border-2 border-brand-500 shadow-xl relative flex flex-col justify-between">
+                        <div class="absolute -top-3.5 right-6 bg-amber-500 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Phổ Biến Nhất</div>
+                        <div>
+                            <div class="mb-4">
+                                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">THẨM MỸ CAO</span>
+                                <h4 class="text-xl font-bold text-slate-900 mt-2">Niềng Răng Mắc Cài Sứ</h4>
+                                <p class="text-xs text-slate-500 mt-1">Mắc cài màu răng tự nhiên, khó nhận biết</p>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-xs text-slate-400 block font-medium">Giá trọn gói từ:</span>
+                                <span class="text-3xl font-extrabold text-brand-600">35.000.000</span>
+                                <span class="text-slate-500 text-sm font-semibold">đ</span>
+                                <p class="text-xs text-emerald-600 font-bold mt-1"><i class="fa-solid fa-credit-card"></i> Trả góp chỉ từ 1.500.000đ/tháng</p>
+                            </div>
+                            <ul class="space-y-2.5 text-sm mb-6 border-t border-slate-100 pt-4">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Xem trước kết quả 3D Smile Design</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Sứ cao cấp không ố màu, không cộm</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Miễn phí nhổ răng chỉ định niềng</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Tặng Hàm Duy Trì sau niềng (1 triệu)</li>
+                            </ul>
+                        </div>
+                        <a href="#dat-lich" class="w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-xl shadow-md transition-colors text-sm">Nhận Ưu Đãi Niềng Răng</a>
+                    </div>
+
+                    <!-- Pricing Card 2.3 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between">
+                        <div>
+                            <div class="mb-4">
+                                <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-md">ĐẲNG CẤP</span>
+                                <h4 class="text-xl font-bold text-slate-900 mt-2">Niềng Trong Suốt Invisalign</h4>
+                                <p class="text-xs text-slate-500 mt-1">Khay niềng tháo lắp Hoa Kỳ, trong suốt 100%</p>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-xs text-slate-400 block font-medium">Giá trọn gói từ:</span>
+                                <span class="text-3xl font-extrabold text-brand-600">60.000.000</span>
+                                <span class="text-slate-500 text-sm font-semibold">đ</span>
+                                <p class="text-xs text-emerald-600 font-bold mt-1"><i class="fa-solid fa-credit-card"></i> Trả góp linh hoạt 0%</p>
+                            </div>
+                            <ul class="space-y-2.5 text-sm mb-6 border-t border-slate-100 pt-4">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Quét mẫu hàm iTero 5D tức thì</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Ăn uống hoàn toàn tự do, tháo lắp dễ dàng</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Giảm 50% số lần phải đến nha khoa</li>
+                            </ul>
+                        </div>
+                        <a href="#dat-lich" class="w-full text-center bg-slate-100 hover:bg-brand-600 hover:text-white text-slate-700 font-bold py-2.5 rounded-xl transition-colors text-sm">Tư Vấn Khay Invisalign</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner promo inside pricing -->
+            <div class="mt-12 bg-gradient-to-r from-brand-900 to-brand-700 rounded-2xl p-6 md:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="space-y-2 text-center md:text-left">
+                    <span class="bg-amber-400 text-slate-900 font-extrabold text-xs px-3 py-1 rounded-full uppercase">Ưu Đãi Đặc Biệt Tháng Này</span>
+                    <h4 class="text-xl md:text-2xl font-bold">Đặt Lịch Online - Miễn Phí Gói Khám & Chụp Phim 3D (Trị giá 500k)</h4>
+                    <p class="text-brand-100 text-sm">Áp dụng cho tất cả khách hàng đăng ký thăm khám trước qua Website.</p>
+                </div>
+                <a href="#dat-lich" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-6 py-3.5 rounded-xl transition-transform hover:scale-105 shadow-md whitespace-nowrap text-sm">
+                    ĐĂNG KÝ NGAY
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services Highlights Grid -->
+    <section id="dich-vu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs uppercase font-extrabold tracking-wider text-brand-600 mb-2">Dịch Vụ Thẩm Mỹ & Điều Trị</h2>
+                <p class="text-3xl font-extrabold text-slate-900 tracking-tight">Các Dịch Vụ Nha Khoa Khác</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- S1 -->
+                <div class="group rounded-2xl overflow-hidden border border-slate-100 bg-slate-50 hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=600" alt="Bọc răng sứ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Răng Sứ Thẩm Mỹ</h3>
+                        <p class="text-sm text-slate-600 mb-4">Khắc phục răng sứt mỏng, ố vàng nặng, răng xấu. Chất liệu sứ Katana, Cercon nhập khẩu chính hãng.</p>
+                        <span class="text-brand-600 font-bold text-sm">Giá từ: 1.500.000đ /răng</span>
+                    </div>
+                </div>
+
+                <!-- S2 -->
+                <div class="group rounded-2xl overflow-hidden border border-slate-100 bg-slate-50 hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600" alt="Tẩy trắng răng" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Tẩy Trắng Răng Laser Whitening</h3>
+                        <p class="text-sm text-slate-600 mb-4">Bật 2-4 tone chỉ sau 45 phút điều trị. Không ê buốt, an toàn tuyệt đối cho men răng.</p>
+                        <span class="text-brand-600 font-bold text-sm">Giá trọn gói: 1.200.000đ</span>
+                    </div>
+                </div>
+
+                <!-- S3 -->
+                <div class="group rounded-2xl overflow-hidden border border-slate-100 bg-slate-50 hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=600" alt="Trồng răng Implant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Trồng Răng Implant</h3>
+                        <p class="text-sm text-slate-600 mb-4">Phôi răng nhân tạo thay thế răng đã mất. Ăn nhai chắc chắn như răng thật 100%.</p>
+                        <span class="text-brand-600 font-bold text-sm">Giá từ: 12.000.000đ / trụ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="danh-gia" class="py-20 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase">Cảm Nhận Thực Tế</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Khách Hàng Nói Gì Về SmileCare?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feedback 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 text-sm italic mb-6">
+                        "Mình làm dịch vụ cạo vôi răng và tẩy trắng ở đây. Bác sĩ siêu nhẹ nhàng, không bị ê buốt một chút nào. Phòng khám sạch sẽ chuẩn 5 sao."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=120" alt="Avatar" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Minh Anh (24 tuổi)</h4>
+                            <p class="text-xs text-slate-400">Cạo vôi & Tẩy trắng răng</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 text-sm italic mb-6">
+                        "Đã niềng răng mắc cài sứ tại SmileCare được 1 năm. Răng chạy rất đẹp và đúng tiến độ. Bác sĩ tư vấn kỹ, chính sách trả góp 0% giúp sinh viên như mình bớt áp lực."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120" alt="Avatar" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Quốc Bảo (21 tuổi)</h4>
+                            <p class="text-xs text-slate-400">Niềng răng mắc cài sứ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 text-sm italic mb-6">
+                        "Ấn tượng nhất là sự minh bạch giá. Báo bao nhiêu làm bấy nhiêu, không vẽ thêm bệnh. Đội ngũ lễ tân thân thiện, nhắc lịch tái khám rất chu đáo."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120" alt="Avatar" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Chị Phương Thảo (35 tuổi)</h4>
+                            <p class="text-xs text-slate-400">Chăm sóc răng gia đình</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section (Priority CTA) -->
+    <section id="dat-lich" class="py-20 bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Info Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="bg-brand-700 text-brand-100 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Đặt Lịch Giữ Chỗ</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Hẹn Khám Ngay Hôm Nay Để Nhận Ưu Đãi 500K</h2>
+                    <p class="text-brand-100 leading-relaxed text-sm">
+                        Quý khách vui lòng điền thông tin bên cạnh. Đội ngũ tư vấn SmileCare sẽ liên hệ xác nhận lịch hẹn trong vòng 15 phút.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">Hotline Tư Vấn 24/7</h4>
+                                <p class="text-brand-200 text-sm">1900 1234 - 0988 123 456</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">Địa Chỉ Phòng Khám</h4>
+                                <p class="text-brand-200 text-sm">123 Nguyễn Văn Cừ, Phường 2, Quận 5, TP. Hồ Chí Minh</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">Thời Gian Làm Việc</h4>
+                                <p class="text-brand-200 text-sm">8:00 - 20:00 (Tất cả các ngày trong tuần)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Right -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl text-slate-800">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Đăng Ký Khám Ưu Tiên</h3>
+                        <p class="text-xs text-slate-500 mb-6">Không phải chờ đợi - Miễn phí thăm khám & Chụp phim</p>
+
+                        <form id="booking-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Họ và tên *</label>
+                                    <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số điện thoại *</label>
+                                    <input type="tel" required placeholder="0901 234 567" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dịch vụ quan tâm</label>
+                                    <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm text-slate-700">
+                                        <option>Cạo vôi & Vệ sinh răng</option>
+                                        <option>Niềng răng - Chỉnh nha</option>
+                                        <option>Tẩy trắng răng Laser</option>
+                                        <option>Bọc răng sứ thẩm mỹ</option>
+                                        <option>Trồng răng Implant</option>
+                                        <option>Dịch vụ khác</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ngày dự định khám</label>
+                                    <input type="date" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm text-slate-700">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ghi chú thêm (Tình trạng răng)</label>
+                                <textarea rows="3" placeholder="Ví dụ: Răng bị đau nhẹ, muốn tư vấn niềng mắc cài..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold py-4 rounded-xl shadow-lg shadow-brand-600/30 hover:shadow-brand-600/50 transition-all text-center text-sm uppercase tracking-wider">
+                                Xác Nhận Đặt Lịch Khám
+                            </button>
+                            <p class="text-[11px] text-center text-slate-400">Thông tin của quý khách được bảo mật tuyệt đối theo chính sách y tế.</p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-tooth"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Smile<span class="text-brand-500">Care</span></span>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        Nha khoa uy tín hàng đầu với sứ mệnh mang lại nụ cười tự tin và sức khỏe răng miệng toàn diện cho gia đình Việt.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brand-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brand-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brand-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Dịch Vụ Chính</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#bang-gia" class="hover:text-white transition-colors">Cạo vôi răng siêu âm</a></li>
+                        <li><a href="#bang-gia" class="hover:text-white transition-colors">Niềng răng mắc cài kim loại</a></li>
+                        <li><a href="#bang-gia" class="hover:text-white transition-colors">Niềng răng mắc cài sứ</a></li>
+                        <li><a href="#bang-gia" class="hover:text-white transition-colors">Niềng răng Invisalign</a></li>
+                        <li><a href="#dich-vu" class="hover:text-white transition-colors">Tẩy trắng răng Laser</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Liên Kết Nhanh</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#ve-chung-toi" class="hover:text-white transition-colors">Về chúng tôi</a></li>
+                        <li><a href="#bang-gia" class="hover:text-white transition-colors">Bảng giá dịch vụ</a></li>
+                        <li><a href="#danh-gia" class="hover:text-white transition-colors">Đánh giá khách hàng</a></li>
+                        <li><a href="#dat-lich" class="hover:text-white transition-colors">Đặt lịch khám online</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Chính sách bảo hành</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Giấy Phép Hoạt Động</h4>
+                    <p class="text-xs leading-relaxed mb-2">Giấy phép ĐKKD số: 0101234567 do Sở KH&ĐT TP.HCM cấp.</p>
+                    <p class="text-xs leading-relaxed">Giấy phép hoạt động khám chữa bệnh số: 123/HCM-GPHĐ.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
+                <p>&copy; 2026 Nha Khoa Quốc Tế SmileCare. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Quick Call Sticky Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-3 sm:hidden z-40 flex items-center gap-3 shadow-2xl">
+        <a href="tel:19001234" class="flex-1 bg-slate-100 text-slate-800 font-bold py-3 rounded-xl text-center text-xs flex items-center justify-center gap-2">
+            <i class="fa-solid fa-phone text-brand-600"></i> Gọi 1900 1234
+        </a>
+        <a href="#dat-lich" class="flex-1 bg-brand-600 text-white font-bold py-3 rounded-xl text-center text-xs shadow-md">
+            Đặt Lịch Ngay
+        </a>
+    </div>
+
+    <!-- Simple Mobile Menu Toggle Script -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form Submit Feedback Mock
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn đã đặt lịch! Nha khoa SmileCare sẽ liên hệ lại với bạn trong 15 phút.');
+            this.reset();
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
