@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bơ & Sữa Pet Spa - Dịch Vụ Grooming & Khách Sạn Thú Cưng</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            orange: '#FFABE1',
+                            base: '#FFF7F0',
+                            peach: '#FFE5D9',
+                            brand: '#FF9F45',
+                            dark: '#F57C00',
+                            card: '#FFFBF7',
+                            soft: '#FFF0E5'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFF7F0;
+            color: #4A4A4A;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Fredoka', cursive;
+        }
+        .paw-print-bg {
+            background-image: radial-gradient(#FF9F45 0.75px, transparent 0.75px), radial-gradient(#FF9F45 0.75px, #FFF7F0 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden">
+
+    <!-- Pattern Background Overlay -->
+    <div class="fixed inset-0 paw-print-bg pointer-events-none -z-10"></div>
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="bg-pastel-brand text-white text-xs sm:text-sm py-2 text-center font-medium shadow-inner px-4">
+        <span>🎉 Giảm ngay 15% cho lần trải nghiệm dịch vụ Spa & Tắm Cắt đầu tiên!</span>
+        <span class="hidden md:inline font-bold underline ml-2 cursor-pointer" onclick="scrollToSection('booking')">Đăng ký ngay</span>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToSection('hero')">
+                    <div class="w-12 h-12 bg-pastel-brand text-white rounded-full flex items-center justify-center shadow-md transform hover:rotate-12 transition-all duration-300">
+                        <i class="fa-solid font-bold fa-paw text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold font-heading text-pastel-dark tracking-wide">Bơ & Sữa</span>
+                        <span class="block text-xs text-orange-400 font-semibold tracking-wider uppercase">Pet Spa & Hotel</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8 font-bold text-gray-600">
+                    <a href="#services" class="hover:text-pastel-brand transition-colors">Dịch Vụ Spa</a>
+                    <a href="#pricing" class="hover:text-pastel-brand transition-colors">Bảng Giá</a>
+                    <a href="#hotel" class="hover:text-pastel-brand transition-colors">Khách Sạn Thú Cưng</a>
+                    <a href="#reviews" class="hover:text-pastel-brand transition-colors">Đánh Giá</a>
+                    <a href="#booking" class="bg-pastel-brand text-white px-6 py-2.5 rounded-full hover:bg-pastel-dark shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-calendar-check mr-2"></i>Đặt Lịch Hẹn
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-orange-100 px-4 pt-2 pb-4 space-y-3 font-semibold text-gray-600">
+            <a href="#services" class="block py-2 border-b border-gray-50 hover:text-pastel-brand">Dịch Vụ Spa</a>
+            <a href="#pricing" class="block py-2 border-b border-gray-50 hover:text-pastel-brand">Bảng Giá Spa</a>
+            <a href="#hotel" class="block py-2 border-b border-gray-50 hover:text-pastel-brand">Khách Sạn Thú Cưng</a>
+            <a href="#reviews" class="block py-2 border-b border-gray-50 hover:text-pastel-brand">Đánh Giá Sen</a>
+            <a href="#booking" class="block text-center bg-pastel-brand text-white py-3 rounded-xl mt-2 font-bold shadow">
+                <i class="fa-solid fa-calendar-check mr-2"></i>Đặt Lịch Ngay
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative pt-8 pb-16 md:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-orange-100 text-pastel-dark px-4 py-1.5 rounded-full text-sm font-bold shadow-sm">
+                        <i class="fa-solid fa-heart text-red-400"></i>
+                        <span>Yêu thương Boss như chính con mình</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-800 leading-tight">
+                        Chăm Sóc Boss Yêu <br>
+                        <span class="text-pastel-brand relative">
+                            Xinh Xắn & Khỏe Mạnh
+                            <svg class="absolute w-full h-3 text-orange-200 bottom-0 left-0 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none">
+                                <path d="M0 10 Q 50 20 100 10" stroke="currentColor" stroke-width="8" fill="none"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="text-gray-600 text-base sm:text-lg max-w-lg mx-auto md:mx-0 font-medium">
+                        Dịch vụ Tắm Spa, Cắt Tỉa Lông Tạo Kiểu & Khách Sạn Thú Cưng chuẩn 5 sao với không gian ấm cúng, thiết bị hiện đại và tình yêu thương vô bờ bến.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 justify-center md:justify-start pt-2">
+                        <a href="#booking" class="bg-pastel-brand hover:bg-pastel-dark text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-orange-200/50 transition-all transform hover:-translate-y-1 text-center">
+                            <i class="fa-solid fa-paw mr-2"></i>Đặt Lịch Ngay
+                        </a>
+                        <a href="#pricing" class="bg-white hover:bg-pastel-soft text-gray-700 border-2 border-orange-200 font-bold text-lg px-8 py-4 rounded-full shadow-sm transition-all text-center">
+                            Xem Bảng Giá
+                        </a>
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="pt-6 border-t border-orange-100 grid grid-cols-3 gap-4 text-center md:text-left">
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-pastel-dark">100%</p>
+                            <p class="text-xs text-gray-500 font-semibold">Sữa tắm nhập khẩu</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-pastel-dark">5.0 ★</p>
+                            <p class="text-xs text-gray-500 font-semibold">1,000+ Sen hài lòng</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-pastel-dark">24/7</p>
+                            <p class="text-xs text-gray-500 font-semibold">Camera Khách sạn</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Image Stack -->
+                <div class="relative flex justify-center">
+                    <div class="w-72 h-72 sm:w-96 sm:h-96 lg:w-[420px] lg:h-[420px] bg-gradient-to-tr from-amber-200 to-orange-300 rounded-full blur-2xl opacity-60 absolute top-10"></div>
+                    
+                    <div class="relative z-10 bg-white p-4 rounded-3xl shadow-xl border-4 border-white max-w-sm sm:max-w-md transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Dịch vụ Grooming Thú Cưng" class="rounded-2xl object-cover w-full h-80 sm:h-96">
+                        
+                        <!-- Floating Badge 1 -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-3 rounded-2xl shadow-lg border border-orange-100 flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-shield-heart text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 font-semibold">An Toàn Tuyệt Đối</p>
+                                <p class="text-sm font-bold text-gray-800"> Groomer Có Chứng Chỉ</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="absolute -top-4 -right-4 bg-white p-3 rounded-2xl shadow-lg border border-orange-100 flex items-center space-x-2">
+                            <span class="text-2xl">🐶🐱</span>
+                            <span class="text-xs font-bold text-gray-700">Dành cho Cún & Mèo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE US ===== -->
+    <section class="py-12 bg-white/60 backdrop-blur-sm border-y border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-pastel-card p-6 rounded-2xl border border-orange-100 hover:shadow-md transition-shadow flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-orange-100 text-pastel-dark rounded-xl flex items-center justify-center flex-shrink-0 text-xl font-bold">
+                        <i class="fa-solid fa-soap"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-lg">Mỹ Phẩm Hữu Cơ</h4>
+                        <p class="text-sm text-gray-500 mt-1">Dầu gội xả tự nhiên, an toàn cho da nhạy cảm của bé.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-pastel-card p-6 rounded-2xl border border-orange-100 hover:shadow-md transition-shadow flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-orange-100 text-pastel-dark rounded-xl flex items-center justify-center flex-shrink-0 text-xl font-bold">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-lg">Tạo Kiểu Chuyên Nghiệp</h4>
+                        <p class="text-sm text-gray-500 mt-1"> Groomer tâm huyết, kinh nghiệm trên 5 năm.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-pastel-card p-6 rounded-2xl border border-orange-100 hover:shadow-md transition-shadow flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-orange-100 text-pastel-dark rounded-xl flex items-center justify-center flex-shrink-0 text-xl font-bold">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-lg">Phòng Khách Sạn VIP</h4>
+                        <p class="text-sm text-gray-500 mt-1">Điều hòa 24/7, phòng riêng không nhốt chuồng sắt.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-pastel-card p-6 rounded-2xl border border-orange-100 hover:shadow-md transition-shadow flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-orange-100 text-pastel-dark rounded-xl flex items-center justify-center flex-shrink-0 text-xl font-bold">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-lg">Camera Giám Sát</h4>
+                        <p class="text-sm text-gray-500 mt-1">Sen có thể xem trực tiếp hoạt động của Boss mọi lúc.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GROOMING PRICING TABLE (BY WEIGHT) ===== -->
+    <section id="pricing" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-pastel-brand font-bold uppercase tracking-wider text-sm bg-orange-100 px-3 py-1 rounded-full">Bảng Giá Minh Bạch</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-3">Dịch Vụ Spa & Cắt Tỉa Theo Cân Nặng</h2>
+                <p class="text-gray-600 mt-2">Giá niêm yết rõ ràng, không phát sinh chi phí. Đảm bảo Boss sạch sẽ, thơm tho và lộng lẫy nhất!</p>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Weight Tier 1 -->
+                <div class="bg-white rounded-3xl border-2 border-orange-100 p-6 shadow-sm hover:shadow-xl transition-all duration-300 relative flex flex-col justify-between">
+                    <div>
+                        <div class="text-center pb-6 border-b border-gray-100">
+                            <span class="bg-orange-50 text-pastel-dark font-bold text-xs px-3 py-1 rounded-full">Bé Siêu Nhỏ</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-2">Dưới 3 kg</h3>
+                            <p class="text-xs text-gray-400 mt-1">Poodle mini, Phốc hươu, Mèo con...</p>
+                        </div>
+                        <ul class="py-6 space-y-3 text-sm text-gray-600">
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-bath text-orange-400 mr-2"></i> Tắm Vệ Sinh:</span>
+                                <span class="font-bold text-gray-800">120.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-scissors text-orange-400 mr-2"></i> Combo Tắm + Tỉa:</span>
+                                <span class="font-bold text-gray-800">220.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-sparkles text-orange-400 mr-2"></i> Combo Tạo Kiểu:</span>
+                                <span class="font-bold text-gray-800">300.000đ</span>
+                            </li>
+                            <li class="pt-2 text-xs text-gray-400 list-disc list-inside">Bao gồm: Vệ sinh tai, cắt móng, vắt tuyến hôi, sấy sấy chải.</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectService('Grooming Bé dưới 3kg')" class="w-full bg-pastel-soft hover:bg-pastel-brand hover:text-white text-pastel-dark font-bold py-3 rounded-2xl transition-colors text-sm">
+                        Chọn Gói Này
+                    </button>
+                </div>
+
+                <!-- Weight Tier 2 (FEATURED) -->
+                <div class="bg-white rounded-3xl border-2 border-pastel-brand p-6 shadow-md hover:shadow-2xl transition-all duration-300 relative flex flex-col justify-between transform lg:-translate-y-2">
+                    <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-pastel-brand text-white text-xs font-bold px-4 py-1 rounded-full shadow">
+                        Phổ Biến Nhất ✨
+                    </div>
+                    <div>
+                        <div class="text-center pb-6 border-b border-gray-100 pt-2">
+                            <span class="bg-orange-100 text-pastel-dark font-bold text-xs px-3 py-1 rounded-full">Bé Nhỏ & Vừa</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-2">3 kg - 8 kg</h3>
+                            <p class="text-xs text-gray-400 mt-1">Poodle, Corgi nhỏ, Mèo Anh, Pug...</p>
+                        </div>
+                        <ul class="py-6 space-y-3 text-sm text-gray-600">
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-bath text-orange-400 mr-2"></i> Tắm Vệ Sinh:</span>
+                                <span class="font-bold text-gray-800">180.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-scissors text-orange-400 mr-2"></i> Combo Tắm + Tỉa:</span>
+                                <span class="font-bold text-gray-800">300.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-sparkles text-orange-400 mr-2"></i> Combo Tạo Kiểu:</span>
+                                <span class="font-bold text-gray-800">400.000đ</span>
+                            </li>
+                            <li class="pt-2 text-xs text-gray-400 list-disc list-inside">Bao gồm trọn gói vệ sinh full 7 bước chuyên sâu.</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectService('Grooming Bé 3-8kg')" class="w-full bg-pastel-brand hover:bg-pastel-dark text-white font-bold py-3 rounded-2xl shadow transition-colors text-sm">
+                        Chọn Gói Này
+                    </button>
+                </div>
+
+                <!-- Weight Tier 3 -->
+                <div class="bg-white rounded-3xl border-2 border-orange-100 p-6 shadow-sm hover:shadow-xl transition-all duration-300 relative flex flex-col justify-between">
+                    <div>
+                        <div class="text-center pb-6 border-b border-gray-100">
+                            <span class="bg-orange-50 text-pastel-dark font-bold text-xs px-3 py-1 rounded-full">Bé Vừa</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-2">8 kg - 15 kg</h3>
+                            <p class="text-xs text-gray-400 mt-1">Shiba, Corgi lớn, Mèo béo, Beagle...</p>
+                        </div>
+                        <ul class="py-6 space-y-3 text-sm text-gray-600">
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-bath text-orange-400 mr-2"></i> Tắm Vệ Sinh:</span>
+                                <span class="font-bold text-gray-800">250.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-scissors text-orange-400 mr-2"></i> Combo Tắm + Tỉa:</span>
+                                <span class="font-bold text-gray-800">400.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-sparkles text-orange-400 mr-2"></i> Combo Tạo Kiểu:</span>
+                                <span class="font-bold text-gray-800">520.000đ</span>
+                            </li>
+                            <li class="pt-2 text-xs text-gray-400 list-disc list-inside">Tặng kèm xịt dưỡng lông hương hoa tự nhiên.</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectService('Grooming Bé 8-15kg')" class="w-full bg-pastel-soft hover:bg-pastel-brand hover:text-white text-pastel-dark font-bold py-3 rounded-2xl transition-colors text-sm">
+                        Chọn Gói Này
+                    </button>
+                </div>
+
+                <!-- Weight Tier 4 -->
+                <div class="bg-white rounded-3xl border-2 border-orange-100 p-6 shadow-sm hover:shadow-xl transition-all duration-300 relative flex flex-col justify-between">
+                    <div>
+                        <div class="text-center pb-6 border-b border-gray-100">
+                            <span class="bg-orange-50 text-pastel-dark font-bold text-xs px-3 py-1 rounded-full">Bé Lớn</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-2">Trên 15 kg</h3>
+                            <p class="text-xs text-gray-400 mt-1">Golden, Husky, Samoyed, Alaska...</p>
+                        </div>
+                        <ul class="py-6 space-y-3 text-sm text-gray-600">
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-bath text-orange-400 mr-2"></i> Tắm Vệ Sinh:</span>
+                                <span class="font-bold text-gray-800">350.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-scissors text-orange-400 mr-2"></i> Combo Tắm + Tỉa:</span>
+                                <span class="font-bold text-gray-800">550.000đ</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="flex items-center"><i class="fa-solid fa-sparkles text-orange-400 mr-2"></i> Combo Tạo Kiểu:</span>
+                                <span class="font-bold text-gray-800">680.000đ</span>
+                            </li>
+                            <li class="pt-2 text-xs text-gray-400 list-disc list-inside">Sấy gỡ rối chuyên sâu + Chăm sóc đệm chân.</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectService('Grooming Bé trên 15kg')" class="w-full bg-pastel-soft hover:bg-pastel-brand hover:text-white text-pastel-dark font-bold py-3 rounded-2xl transition-colors text-sm">
+                        Chọn Gói Này
+                    </button>
+                </div>
+            </div>
+            
+            <p class="text-center text-xs text-gray-400 mt-6">* Lưu ý: Giá có thể điều chỉnh nhẹ tùy thuộc vào tình trạng lông rối hoặc dữ tính của bé.</p>
+        </div>
+    </section>
+
+    <!-- ===== PET HOTEL SECTION ===== -->
+    <section id="hotel" class="py-16 bg-gradient-to-b from-orange-100/40 via-white to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-pastel-brand font-bold uppercase tracking-wider text-sm bg-white border border-orange-200 px-3 py-1 rounded-full">Khách Sạn Thú Cưng 5 Star</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-800">Nơi Trông Giữ Ngoan Ngoãn & An Tâm Tuyệt Đối</h2>
+                    <p class="text-gray-600">
+                        Khi Sen đi công tác hay du lịch, hãy để Boss tận hưởng kỳ nghỉ dưỡng đúng nghĩa tại Bơ & Sữa Pet Hotel!
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-orange-100 text-pastel-brand flex items-center justify-center font-bold flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Phòng Ốc Tiệt Trùng & Máy Lạnh 24/7</h4>
+                                <p class="text-sm text-gray-500">Nhiệt độ phòng luôn giữ mức 24-26°C thích hợp nhất cho thú cưng.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-orange-100 text-pastel-brand flex items-center justify-center font-bold flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Chế Độ Ăn Dinh Dưỡng 3 Bữa/Ngày</h4>
+                                <p class="text-sm text-gray-500">Thức ăn hạt cao cấp (Royal Canin/Nutrience) hoặc Pâté tươi tự làm.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-orange-100 text-pastel-brand flex items-center justify-center font-bold flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Vận Động Sân Chơi & Camera Trực Tiếp</h4>
+                                <p class="text-sm text-gray-500">Bé được thả vui chơi 2 tiếng/ngày và Sen có thể xem camera 24/7 qua app.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Cards (Room Types) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Room Standard -->
+                    <div class="bg-white p-5 rounded-3xl border border-orange-100 shadow-md text-center hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=400&q=80" alt="Phòng Standard" class="w-full h-40 object-cover rounded-2xl mb-4">
+                        <h4 class="font-bold text-lg text-gray-800">Phòng Standard</h4>
+                        <p class="text-xs text-gray-400 mb-3">Phù hợp bé dưới 5kg</p>
+                        <p class="text-pastel-dark font-extrabold text-xl mb-4">150.000đ <span class="text-xs text-gray-400 font-normal">/ngày</span></p>
+                        <button onclick="selectService('Khách sạn - Phòng Standard')" class="w-full py-2 bg-pastel-soft text-pastel-dark rounded-xl font-bold text-xs hover:bg-pastel-brand hover:text-white transition-colors">
+                            Đặt Phòng
+                        </button>
+                    </div>
+
+                    <!-- Room VIP -->
+                    <div class="bg-white p-5 rounded-3xl border-2 border-orange-300 shadow-md text-center hover:shadow-xl transition-all relative">
+                        <span class="absolute top-2 right-2 bg-amber-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Yêu Thích</span>
+                        <img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?auto=format&fit=crop&w=400&q=80" alt="Phòng VIP" class="w-full h-40 object-cover rounded-2xl mb-4">
+                        <h4 class="font-bold text-lg text-gray-800">Phòng VIP</h4>
+                        <p class="text-xs text-gray-400 mb-3">Có Cam 24/7 + Cửa kính</p>
+                        <p class="text-pastel-dark font-extrabold text-xl mb-4">250.000đ <span class="text-xs text-gray-400 font-normal">/ngày</span></p>
+                        <button onclick="selectService('Khách sạn - Phòng VIP')" class="w-full py-2 bg-pastel-brand text-white rounded-xl font-bold text-xs hover:bg-pastel-dark transition-colors shadow">
+                            Đặt Phòng
+                        </button>
+                    </div>
+
+                    <!-- Room Penthouse -->
+                    <div class="bg-white p-5 rounded-3xl border border-orange-100 shadow-md text-center hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=400&q=80" alt="Phòng Penthouse" class="w-full h-40 object-cover rounded-2xl mb-4">
+                        <h4 class="font-bold text-lg text-gray-800">Phòng Penthouse</h4>
+                        <p class="text-xs text-gray-400 mb-3">Bé trên 15kg hoặc ở đôi</p>
+                        <p class="text-pastel-dark font-extrabold text-xl mb-4">400.000đ <span class="text-xs text-gray-400 font-normal">/ngày</span></p>
+                        <button onclick="selectService('Khách sạn - Phòng Penthouse')" class="w-full py-2 bg-pastel-soft text-pastel-dark rounded-xl font-bold text-xs hover:bg-pastel-brand hover:text-white transition-colors">
+                            Đặt Phòng
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="reviews" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-pastel-brand font-bold uppercase tracking-wider text-sm bg-orange-100 px-3 py-1 rounded-full">Phản Hồi Thực Tế</span>
+                <h2 class="text-3xl font-bold text-gray-800 mt-3">Các Sen Nói Gì Về Bơ & Sữa?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-white p-6 rounded-3xl border border-orange-100 shadow-sm relative">
+                    <div class="flex items-center space-x-1 text-amber-400 mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-4">"Bé Poodle nhà mình siêu dữ mà đem qua tiệm mấy bạn grooming siêu kiên nhẫn luôn. Tắm xong thơm lừng, cắt tỉa tròn xoe nhìn cưng xỉu!"</p>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">Chị Phương Anh</h5>
+                            <p class="text-xs text-gray-400">Mẹ bé "Bông" (Poodle 4kg)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-orange-100 shadow-sm relative">
+                    <div class="flex items-center space-x-1 text-amber-400 mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-4">"Gửi Mèo cún ở Hotel 4 ngày đi công tác mà yên tâm tuyệt đối. Ngày nào shop cũng gửi video clip cập nhật bé ăn uống vui chơi. 100 điểm!"</p>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">Anh Minh Trí</h5>
+                            <p class="text-xs text-gray-400">Ba bé "Bơ" (Mèo Anh Lông Nhắn)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-6 rounded-3xl border border-orange-100 shadow-sm relative">
+                    <div class="flex items-center space-x-1 text-amber-400 mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-4">"Không gian tiệm thơm phức, không hề có mùi hôi như mấy bên khác. Giá cả niêm yết rõ ràng theo cân nặng nên rất minh bạch."</p>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">Chị Thu Thảo</h5>
+                            <p class="text-xs text-gray-400">Mẹ bé "Mochi" (Corgi 10kg)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOOKING FORM SECTION ===== -->
+    <section id="booking" class="py-16 bg-pastel-soft border-t border-orange-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-orange-100">
+                <div class="text-center mb-8">
+                    <span class="text-3xl">🐾</span>
+                    <h2 class="text-3xl font-bold text-gray-800 mt-2">Đặt Lịch Hẹn Cho Boss</h2>
+                    <p class="text-gray-500 text-sm mt-1">Nhanh chóng - Tiện lợi - Giảm ngay 15% khi đặt online!</p>
+                </div>
+
+                <form id="appointmentForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Customer Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Tên Sen (Chủ nuôi) *</label>
+                            <input type="text" required placeholder="Nhập tên của bạn" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card">
+                        </div>
+                        <!-- Phone Number -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Số Điện Thoại *</label>
+                            <input type="tel" required placeholder="Nhập số điện thoại" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Pet Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Tên Bé *</label>
+                            <input type="text" required placeholder="Ví dụ: Bơ, Milu" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card">
+                        </div>
+                        <!-- Pet Type -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Loại Thú Cưng *</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card font-medium">
+                                <option>🐶 Chó Cảnh</option>
+                                <option>🐱 Mèo Cảnh</option>
+                                <option>🐹 Thú Cưng Khác</option>
+                            </select>
+                        </div>
+                        <!-- Weight -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Cân Nặng (Ước tính)</label>
+                            <select id="weightSelect" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card font-medium">
+                                <option>Dưới 3 kg</option>
+                                <option>Từ 3kg - 8kg</option>
+                                <option>Từ 8kg - 15kg</option>
+                                <option>Trên 15kg</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Service Needed -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Dịch Vụ Mong Muốn *</label>
+                            <select id="serviceSelect" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card font-medium">
+                                <option value="Tắm Spa Vệ Sinh">Tắm Spa Vệ Sinh</option>
+                                <option value="Combo Tắm + Cắt Tỉa Lông">Combo Tắm + Cắt Tỉa Lông</option>
+                                <option value="Grooming Tạo Kiểu High-End">Grooming Tạo Kiểu High-End</option>
+                                <option value="Khách Sạn Thú Cưng">Khách Sạn Thú Cưng (Trông giữ)</option>
+                            </select>
+                        </div>
+                        <!-- Booking Date & Time -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Ngày & Giờ Đặt *</label>
+                            <input type="datetime-local" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card text-gray-700">
+                        </div>
+                    </div>
+
+                    <!-- Note -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Ghi Chú Đặc Biệt (Nếu có)</label>
+                        <textarea rows="2" placeholder="Ví dụ: Bé sợ tiếng máy sấy, bé đang mang thai,..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-pastel-brand text-sm bg-pastel-card"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-pastel-brand hover:bg-pastel-dark text-white font-bold py-4 rounded-xl shadow-lg transition-all duration-300 text-base">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Xác Nhận Đặt Lịch
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-gray-800">
+                <!-- Col 1: About -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-pastel-brand text-white rounded-full flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-paw"></i>
+                        </div>
+                        <span class="text-xl font-bold font-heading text-white">Bơ & Sữa Pet Spa</span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Thiên đường chăm sóc sức khỏe & sắc đẹp toàn diện cho thú cưng tại TP. Hồ Chí Minh. Tình yêu thương đặt vào từng dịch vụ!
+                    </p>
+                    <div class="flex space-x-3 text-gray-400 text-lg pt-2">
+                        <a href="#" class="hover:text-pastel-brand transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-pastel-brand transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-pastel-brand transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="font-bold text-sm text-gray-200 uppercase tracking-wider mb-4">Dịch Vụ</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Tắm & Vệ Sinh Thảo Dược</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Cắt Tỉa Lông Tạo Kiểu</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Nhuộm Lông Nghệ Thuật</a></li>
+                        <li><a href="#hotel" class="hover:text-white transition-colors">Khách Sạn Thú Cưng 5 Star</a></li>
+                        <li><a href="#booking" class="hover:text-white transition-colors">Dịch Vụ Đưa Đón Tận Nơi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h4 class="font-bold text-sm text-gray-200 uppercase tracking-wider mb-4">Liên Hệ</h4>
+                    <ul class="space-y-3 text-xs text-gray-400">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-location-dot text-pastel-brand mt-0.5"></i>
+                            <span>123 Đường Nguyễn Trãi, Phường Bến Thành, Quận 1, TP.HCM</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-phone text-pastel-brand"></i>
+                            <span class="font-bold text-white">0909.123.456 - 0988.888.999</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-clock text-pastel-brand"></i>
+                            <span>08:00 - 20:00 (Tất cả các ngày trong tuần)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Map Preview / Newsletter -->
+                <div>
+                    <h4 class="font-bold text-sm text-gray-200 uppercase tracking-wider mb-4">Đăng Ký Nhận Ưu Đãi</h4>
+                    <p class="text-xs text-gray-400 mb-3">Nhận ngay voucher 50k áp dụng cho lần tắm tiếp theo.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email của Sen..." class="px-3 py-2 text-xs text-gray-800 rounded-l-xl focus:outline-none w-full">
+                        <button class="bg-pastel-brand px-4 py-2 rounded-r-xl text-xs font-bold hover:bg-pastel-dark transition-colors">Gửi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-gray-500">
+                <p>© 2023 Tiệm Thú Cưng Bơ & Sữa. All rights reserved. Designed with ❤️ for Pets.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SIMPLE JAVASCRIPT ===== -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll to section smoothly
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if(el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        }
+
+        // Auto select service in form when clicked from pricing cards
+        function selectService(serviceName) {
+            scrollToSection('booking');
+            const serviceSelect = document.getElementById('serviceSelect');
+            if (serviceSelect) {
+                // Find matching option or set text
+                for (let i = 0; i < serviceSelect.options.length; i++) {
+                    if (serviceSelect.options[i].text.toLowerCase().includes(serviceName.toLowerCase())) {
+                        serviceSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Handle Form Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('🎉 Đặt lịch thành công! Nhân viên Bơ & Sữa Spa sẽ gọi xác nhận với Sen trong vòng 15 phút nhé.');
+            e.target.reset();
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
