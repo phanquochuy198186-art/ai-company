@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA STUDIO | Kỷ Yếu & Chân Dung Thanh Xuân</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffaf5',
+                            100: '#fef3e7',
+                            400: '#f59e0b',
+                            500: '#d97706',
+                            900: '#1c1917',
+                            dark: '#0f0e0d'
+                        },
+                        accent: '#e11d48'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Syne"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(15, 14, 13, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-stone-200 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-stone-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-wider text-white">AURA<span class="text-brand-500">.</span></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-stone-300 hover:text-white transition-colors">Giới Thiệu</a>
+                <a href="#concepts" class="text-stone-300 hover:text-white transition-colors">Concept Hot</a>
+                <a href="#packages" class="text-stone-300 hover:text-white transition-colors">Gói Combo</a>
+                <a href="#calendar" class="text-stone-300 hover:text-white transition-colors">Lịch Trống</a>
+                <a href="#reviews" class="text-stone-300 hover:text-white transition-colors">Feedback</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden sm:flex items-center gap-4">
+                <button onclick="openBookingModal()" class="relative group overflow-hidden rounded-full p-px font-semibold text-xs uppercase tracking-wider">
+                    <span class="absolute inset-0 bg-gradient-to-r from-amber-500 to-rose-500 rounded-full transition-all duration-300 group-hover:opacity-90"></span>
+                    <span class="relative block px-6 py-3 rounded-full bg-brand-dark text-white group-hover:bg-opacity-0 transition-all duration-300">
+                        Đặt Lịch Chụp
+                    </span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-stone-300 hover:text-white p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-900 border-b border-stone-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-stone-300 hover:text-white font-medium">Giới Thiệu</a>
+            <a href="#concepts" class="block py-2 text-stone-300 hover:text-white font-medium">Concept Hot</a>
+            <a href="#packages" class="block py-2 text-stone-300 hover:text-white font-medium">Gói Combo</a>
+            <a href="#calendar" class="block py-2 text-stone-300 hover:text-white font-medium">Lịch Trống</a>
+            <a href="#reviews" class="block py-2 text-stone-300 hover:text-white font-medium">Feedback</a>
+            <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full mt-4 bg-brand-500 text-white py-3 rounded-xl font-semibold text-sm uppercase tracking-wider">
+                Đặt Lịch Chụp Ngay
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-rose-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold uppercase tracking-widest">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Studio Kỷ Yếu & Chân Dung Số 1 Gen Z
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] font-display">
+                        Lưu giữ <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-rose-400 to-amber-200">thanh xuân</span> theo cách thật khác.
+                    </h1>
+                    
+                    <p class="text-stone-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Không sến sẩm, không rập khuôn. AURA Studio đem đến trải nghiệm chụp ảnh kỷ yếu tập thể và chân dung cá nhân mang đậm chất Cinema & Magazine cho học sinh, sinh viên.
+                    </p>
+
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 bg-brand-500 hover:bg-brand-400 text-stone-950 font-bold rounded-2xl shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Đặt Lịch Giữ Chỗ</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <a href="#packages" class="w-full sm:w-auto px-8 py-4 bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-800 font-semibold rounded-2xl transition-all text-center">
+                            Xem Bảng Giá
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-stone-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white font-display">650+</p>
+                            <p class="text-xs text-stone-400 mt-1">Lớp đã đồng hành</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white font-display">99.4%</p>
+                            <p class="text-xs text-stone-400 mt-1">Đánh giá 5 sao</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white font-display">40+</p>
+                            <p class="text-xs text-stone-400 mt-1">Concept độc quyền</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Collage -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Image -->
+                        <div class="relative z-10 rounded-3xl overflow-hidden border border-stone-800 shadow-2xl shadow-black/80 aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop" alt="Kỷ yếu học sinh" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <span class="bg-rose-500/90 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Concept Hot</span>
+                                <h3 class="text-xl font-bold text-white mt-2">Prom Night & Vintage Elegance</h3>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Overlay Image -->
+                        <div class="absolute -bottom-8 -left-8 z-20 w-1/2 rounded-2xl overflow-hidden border-4 border-brand-dark shadow-2xl hidden sm:block aspect-square">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop" alt="Chân dung cá nhân" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Decorative Badge -->
+                        <div class="absolute -top-6 -right-6 z-20 bg-stone-900/90 backdrop-blur border border-stone-700 p-4 rounded-2xl hidden sm:flex items-center gap-3 shadow-xl">
+                            <div class="w-10 h-10 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center">
+                                <i data-lucide="camera" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-400">Thiết bị hiện đại</p>
+                                <p class="text-sm font-bold text-white">Full-frame & Cinematic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="about" class="py-20 bg-stone-950 border-y border-stone-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-3">Tại Sao Chọn AURA Studio?</h2>
+                <p class="text-3xl sm:text-4xl font-bold text-white font-display">Tạo nên bộ ảnh "để đời" cho những năm tháng thanh xuân</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-stone-900/50 border border-stone-800/80 p-8 rounded-3xl hover:border-brand-500/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="palette" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Concept Độc Quyền & Trendy</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Cập nhật liên tục các concept chụp ảnh Hàn Quốc, Y2K, Vintage, High School Editorial chuẩn gu Gen Z.
+                    </p>
+                </div>
+
+                <div class="bg-stone-900/50 border border-stone-800/80 p-8 rounded-3xl hover:border-brand-500/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Trang Phục & Makeup Trọn Gói</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Kho trang phục hàng nghìn mẫu (áo cử nhân, vest, cổ phục, concept riêng) cùng đội ngũ Make-up Artist chuyên nghiệp.
+                    </p>
+                </div>
+
+                <div class="bg-stone-900/50 border border-stone-800/80 p-8 rounded-3xl hover:border-brand-500/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="film" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Ekip Trẻ Trung, Vui Tính</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Nhiếp ảnh gia năng động, biết cách bắt góc đẹp nhất và tạo bầu không khí thoải mái, không lo bị "đơ" trước ống kính.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEPTS SHOWCASE -->
+    <section id="concepts" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-3">Bộ Bộ Chân Dung & Kỷ Yếu</h2>
+                    <p class="text-3xl sm:text-4xl font-bold text-white font-display">Concept Được Yêu Thích Nhất</p>
+                </div>
+                <p class="text-stone-400 text-sm max-w-md mt-4 md:mt-0">
+                    Mỗi bộ ảnh là một câu chuyện độc bản. Bạn chỉ cần chọn concept, mọi thứ còn lại để AURA lo!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Concept Card 1 -->
+                <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] border border-stone-800">
+                    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Concept Thanh Xuân">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-xs font-medium text-amber-400 uppercase tracking-widest">Kỷ Yếu / Chân Dung</span>
+                        <h4 class="text-lg font-bold text-white mt-1">Nắng Thanh Xuân</h4>
+                        <p class="text-xs text-stone-300 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Nhẹ nhàng, trong trẻo phong cách Nhật Bản.</p>
+                    </div>
+                </div>
+
+                <!-- Concept Card 2 -->
+                <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] border border-stone-800">
+                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Concept Party Prom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-xs font-medium text-rose-400 uppercase tracking-widest">Gói Tập Thể</span>
+                        <h4 class="text-lg font-bold text-white mt-1">Night Party & Prom</h4>
+                        <p class="text-xs text-stone-300 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Sang trọng, quậy hết nấc cùng ánh đèn đêm.</p>
+                    </div>
+                </div>
+
+                <!-- Concept Card 3 -->
+                <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] border border-stone-800">
+                    <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Concept Editorial">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-xs font-medium text-amber-400 uppercase tracking-widest">Chân Dung Studio</span>
+                        <h4 class="text-lg font-bold text-white mt-1">Vogue Editorial</h4>
+                        <p class="text-xs text-stone-300 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Thần thái thời trang, góc máy cá tính.</p>
+                    </div>
+                </div>
+
+                <!-- Concept Card 4 -->
+                <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] border border-stone-800">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Concept Vintage">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-xs font-medium text-rose-400 uppercase tracking-widest">Kỷ Yếu Ngoại Cảnh</span>
+                        <h4 class="text-lg font-bold text-white mt-1">Retro 90s Film</h4>
+                        <p class="text-xs text-stone-300 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Màu phim hoài niệm, cảm xúc chân thật.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING / COMBO PACKAGES -->
+    <section id="packages" class="py-20 bg-stone-950 border-t border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-3">Bảng Giá Dịch Vụ</h2>
+                <p class="text-3xl sm:text-4xl font-bold text-white font-display">Các Gói Chụp Ưu Đãi Cho Bạn & Lớp</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-stone-900 p-1.5 rounded-2xl border border-stone-800 inline-flex">
+                    <button id="tab-class-btn" onclick="switchTab('class')" class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-500 text-stone-950 shadow-md">
+                        Gói Kỷ Yếu Lớp (Tập Thể)
+                    </button>
+                    <button id="tab-solo-btn" onclick="switchTab('solo')" class="px-6 py-3 rounded-xl font-semibold text-sm transition-all text-stone-400 hover:text-white">
+                        Gói Chân Dung (Cá Nhân)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Class Packages -->
+            <div id="packages-class" class="grid md:grid-cols-3 gap-8">
+                <!-- Basic Class Package -->
+                <div class="bg-stone-900/60 border border-stone-800 rounded-3xl p-8 flex flex-col justify-between hover:border-stone-700 transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-white">Combo Basic</h3>
+                            <span class="text-xs bg-stone-800 text-stone-300 px-3 py-1 rounded-full">Tiết kiệm</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mb-6">Dành cho lớp muốn bộ ảnh truyền thống gọn nhẹ, tinh tế.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white font-display">199K</span>
+                            <span class="text-stone-400 text-sm">/ học sinh</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-300 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Trang phục Cử nhân + Áo dài/Vest</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Free Makeup nhẹ nhàng nữ</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Chụp 1 địa điểm trường học</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Chỉnh sửa toàn bộ ảnh file gốc</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Tặng 1 ảnh in 13x18cm cho mỗi bạn</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Gói Kỷ Yếu - Basic (199k/bạn)')" class="w-full py-3.5 bg-stone-800 hover:bg-stone-700 text-white rounded-xl font-semibold transition-all text-sm">Chọn Gói Này</button>
+                </div>
+
+                <!-- Premium Class Package (Featured) -->
+                <div class="bg-gradient-to-b from-stone-900 via-stone-900 to-stone-950 border-2 border-brand-500 rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl shadow-brand-500/10 transform md:-translate-y-2">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-rose-500 text-stone-950 font-bold text-xs px-4 py-1.5 rounded-full uppercase tracking-wider">
+                        Được Chọn Nhiều Nhất
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-4 mt-2">
+                            <h3 class="text-xl font-bold text-white">Combo High School</h3>
+                            <span class="text-xs bg-brand-500/20 text-brand-400 px-3 py-1 rounded-full font-medium">Hot Trend</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mb-6">Trọn gói concept thời trang + quay MV Kỷ Yếu 4K sôi động.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white font-display">349K</span>
+                            <span class="text-stone-400 text-sm">/ học sinh</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-300 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Bao trọn 2 Concept tùy chọn tự do</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Trang phục Cử nhân + Full Concept chọn</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Makeup & Hair chuyên nghiệp từng bạn</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Quay Video MV Highlight 4K (Flycam)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Tặng Photobook cao cấp cho Lớp Trưởng</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Gói Kỷ Yếu - High School (349k/bạn)')" class="w-full py-3.5 bg-brand-500 hover:bg-brand-400 text-stone-950 font-bold rounded-xl transition-all shadow-lg shadow-brand-500/20 text-sm">Đăng Ký Ngay</button>
+                </div>
+
+                <!-- VIP Class Package -->
+                <div class="bg-stone-900/60 border border-stone-800 rounded-3xl p-8 flex flex-col justify-between hover:border-stone-700 transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-white">Combo Luxury Prom</h3>
+                            <span class="text-xs bg-stone-800 text-stone-300 px-3 py-1 rounded-full">Đẳng cấp</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mb-6">Trải nghiệm đỉnh cao với Night Party, hiệu ứng ánh sáng hoành tráng.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white font-display">499K</span>
+                            <span class="text-stone-400 text-sm">/ học sinh</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-300 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Chụp Day + Night Prom Party trọn gói</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Setup ánh sáng Studio ngoài trời</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Full trang phục Dạ Hội/Smokey Vest</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Video Clip Cinematics 3-5 phút</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Tặng Ảnh ép gỗ 60x90cm kỉ niệm lớp</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Gói Kỷ Yếu - Luxury Prom (499k/bạn)')" class="w-full py-3.5 bg-stone-800 hover:bg-stone-700 text-white rounded-xl font-semibold transition-all text-sm">Chọn Gói Này</button>
+                </div>
+            </div>
+
+            <!-- Solo Packages (Hidden by default) -->
+            <div id="packages-solo" class="grid md:grid-cols-2 max-w-4xl mx-auto gap-8 hidden">
+                <!-- Solo Basic -->
+                <div class="bg-stone-900/60 border border-stone-800 rounded-3xl p-8 flex flex-col justify-between hover:border-stone-700 transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-white">Chân Dung Concept</h3>
+                            <span class="text-xs bg-brand-500/20 text-brand-400 px-3 py-1 rounded-full">Cá nhân</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mb-6">Bộ ảnh profile, birthday, tốt nghiệp cá nhân tinh tế.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white font-display">890K</span>
+                            <span class="text-stone-400 text-sm">/ gói</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-300 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> 1 Trang phục tự chọn tại Studio</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Support Makeup & Làm tóc theo concept</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Chụp indoor Studio thiết kế riêng</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Retouch 10 ảnh photoshop cao cấp</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Gói Chân Dung - Studio Concept (890k)')" class="w-full py-3.5 bg-stone-800 hover:bg-stone-700 text-white rounded-xl font-semibold transition-all text-sm">Chọn Gói Này</button>
+                </div>
+
+                <!-- Solo Premium -->
+                <div class="bg-stone-900/60 border border-stone-800 rounded-3xl p-8 flex flex-col justify-between hover:border-stone-700 transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-white">Editorial Vogue VIP</h3>
+                            <span class="text-xs bg-rose-500/20 text-rose-400 px-3 py-1 rounded-full">Cao cấp</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mb-6">Ảnh bìa tạp chí, phong cách Lookbook thời trang cá nhân.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white font-display">1.690K</span>
+                            <span class="text-stone-400 text-sm">/ gói</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-300 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> 2-3 Trang phục cao cấp + Styling riêng</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Makeup Artist đồng hành suốt buổi</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Chụp Ngoại cảnh + Studio</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Retouch 20 ảnh + Tặng 1 ảnh ép gỗ 40x60</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Gói Chân Dung - Editorial VIP (1.690k)')" class="w-full py-3.5 bg-stone-800 hover:bg-stone-700 text-white rounded-xl font-semibold transition-all text-sm">Chọn Gói Này</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVAILABILITY CALENDAR SECTION -->
+    <section id="calendar" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400">Lịch Chống Trong Tháng</h2>
+                    <p class="text-3xl sm:text-4xl font-bold text-white font-display">Kiểm Tra & Giữ Lịch Đẹp Nhất</p>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Mùa kỷ yếu đang vào đợt cao điểm. Vui lòng kiểm tra các ngày còn trống và đăng ký sớm trước 2-3 tuần để AURA chuẩn bị tốt nhất cho lớp bạn!
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center gap-3 text-sm text-stone-300">
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                            <span>Màu Xanh: Còn trống lịch (Sáng / Chiều)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-stone-300">
+                            <span class="w-3.5 h-3.5 rounded-full bg-rose-500"></span>
+                            <span>Màu Đỏ: Đã được đặt kín</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-stone-300">
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-500"></span>
+                            <span>Màu Vàng: Chỉ còn 1 slot duy nhất</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Mini Calendar UI -->
+                <div class="lg:col-span-7 bg-stone-900 border border-stone-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-800">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="calendar" class="w-6 h-6 text-brand-400"></i>
+                            <h3 class="text-lg font-bold text-white">Tháng 11 / 2024</h3>
+                        </div>
+                        <span class="text-xs font-medium bg-stone-800 text-stone-300 px-3 py-1 rounded-full">Cập nhật 5 phút trước</span>
+                    </div>
+
+                    <!-- Calendar Grid Header -->
+                    <div class="grid grid-cols-7 text-center text-xs font-semibold text-stone-400 mb-4">
+                        <div>T2</div>
+                        <div>T3</div>
+                        <div>T4</div>
+                        <div>T5</div>
+                        <div>T6</div>
+                        <div class="text-brand-400">T7</div>
+                        <div class="text-brand-400">CN</div>
+                    </div>
+
+                    <!-- Days Grid -->
+                    <div class="grid grid-cols-7 gap-2 text-center text-sm font-medium">
+                        <!-- Empty slots for alignment -->
+                        <div class="p-3 text-stone-700">28</div>
+                        <div class="p-3 text-stone-700">29</div>
+                        <div class="p-3 text-stone-700">30</div>
+                        <div class="p-3 text-stone-700">31</div>
+                        
+                        <!-- Nov Days -->
+                        <button onclick="pickDate('01/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            1 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('02/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-rose-500/30">
+                            2 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                        </button>
+                        <button onclick="pickDate('03/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-rose-500/30">
+                            3 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                        </button>
+                        <button onclick="pickDate('04/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            4 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('05/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            5 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('06/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            6 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('07/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-amber-500/30">
+                            7 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        </button>
+                        <button onclick="pickDate('08/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            8 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('09/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-rose-500/30">
+                            9 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                        </button>
+                        <button onclick="pickDate('10/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-rose-500/30">
+                            10 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                        </button>
+                        <button onclick="pickDate('11/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            11 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('12/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            12 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('13/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            13 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('14/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-emerald-500/30">
+                            14 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="pickDate('15/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-amber-500/30">
+                            15 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        </button>
+                        <button onclick="pickDate('16/11/2024')" class="p-3 rounded-xl bg-brand-500 text-stone-950 font-bold relative shadow-lg shadow-brand-500/20">
+                            16 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-stone-950"></span>
+                        </button>
+                        <button onclick="pickDate('17/11/2024')" class="p-3 rounded-xl bg-stone-800/50 hover:bg-stone-800 text-stone-300 relative border border-rose-500/30">
+                            17 <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-stone-400 mt-6 text-center">
+                        <i data-lucide="info" class="w-3.5 h-3.5 inline mr-1"></i> Bấm trực tiếp vào ngày trống để chọn ngày chụp dự kiến của bạn.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS / FEEDBACK -->
+    <section id="reviews" class="py-20 bg-stone-950 border-t border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-3">Feedback Từ Khách Hàng</h2>
+                <p class="text-3xl sm:text-4xl font-bold text-white font-display">Học Sinh & Sinh Viên Nói Gì Về AURA?</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-stone-900/40 border border-stone-800 p-6 rounded-2xl">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                        "Ekip vui tính cực kỳ luôn! Lớp mình lúc đầu ngượng ngùng không biết tạo dáng mà các anh photographer quậy hết nấc làm cả lớp cười thả ga. Ảnh ra đẹp lung linh!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center font-bold text-amber-400">TH</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Thu Hà</h4>
+                            <p class="text-xs text-stone-400">Lớp trưởng 12A3 - THPT Chu Văn An</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-stone-900/40 border border-stone-800 p-6 rounded-2xl">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                        "Gói Chân Dung Vogue thực sự xứng đáng từng đồng. Studio trang trí đẹp, makeup artist làm mát tay mà sửa ảnh màu film siêu nghệ. Sẽ quay lại chụp bộ tốt nghiệp!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center font-bold text-rose-400">MN</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Minh Nhật</h4>
+                            <p class="text-xs text-stone-400">Sinh viên Đại học Kinh Tế Quốc Dân</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-stone-900/40 border border-stone-800 p-6 rounded-2xl">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                        "Quay MV Flycam xịn đét. Video vừa hài vừa xúc động. Đoạn Prom đêm đốt lửa trại lớp mình xem lại ai cũng rơm rớm nước mắt. Cảm ơn AURA rất nhiều!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center font-bold text-indigo-400">KH</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Khánh Huyền</h4>
+                            <p class="text-xs text-stone-400">Bí thư 12 chuyên Anh - Chuyên Hà Nội Amsterdam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark border-t border-stone-800 text-stone-400 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <span class="font-display text-2xl font-extrabold text-white">AURA<span class="text-brand-500">.</span></span>
+                    <p class="text-xs leading-relaxed text-stone-400">
+                        Studio chụp ảnh kỷ yếu, chân dung cá nhân & nhóm uy tín hàng đầu. Lưu giữ những thước phim thanh xuân đẹp nhất của bạn.
+                    </p>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Liên Hệ Studio</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i> 102 Nguyễn Trãi, Thanh Xuân, Hà Nội</li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-400"></i> Hotline: 0987.654.321</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-400"></i> contact@aurastudio.vn</li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Giờ Làm Việc</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>Thứ 2 - Thứ 6: 08:00 - 21:00</li>
+                        <li>Thứ 7 - Chủ Nhật: 07:30 - 21:30</li>
+                        <li class="text-brand-400 pt-1">* Phục vụ chụp ngoại cảnh toàn miền Bắc</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Kết Nối Mạng Xã Hội</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-300 hover:text-white hover:border-brand-500 transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-300 hover:text-white hover:border-brand-500 transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-300 hover:text-white hover:border-brand-500 transition-colors">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-900 pt-8 text-center text-xs text-stone-400">
+                <p>© 2024 AURA Studio. Tất cả quyền được bảo lưu. Designed with passion for Gen Z.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-stone-900 border border-stone-800 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content">
+            <!-- Close Button -->
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-stone-400 hover:text-white p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest">Đăng Ký Tư Vấn</span>
+                <h3 class="text-2xl font-bold text-white mt-1">Giữ Lịch Chụp Kỷ Yếu</h3>
+                <p class="text-xs text-stone-400 mt-1">Điền thông tin bên dưới, AURA Studio sẽ liên hệ lại ngay trong 15 phút!</p>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">Họ và tên người đăng ký</label>
+                    <input type="text" required placeholder="Ví dụ: Nguyễn Văn A (Lớp trưởng)" class="w-full bg-stone-950 border border-stone-800 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-brand-500 transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">Số điện thoại / Zalo</label>
+                    <input type="tel" required placeholder="0987xxxxxx" class="w-full bg-stone-950 border border-stone-800 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-brand-500 transition-colors">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">Trường / Lớp</label>
+                        <input type="text" placeholder="12A1 THPT..." class="w-full bg-stone-950 border border-stone-800 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-brand-500 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">Ngày dự kiến chụp</label>
+                        <input type="text" id="modal-date" placeholder="DD/MM/YYYY" class="w-full bg-stone-950 border border-stone-800 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-brand-500 transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">Gói dịch vụ quan tâm</label>
+                    <select id="modal-package-select" class="w-full bg-stone-950 border border-stone-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                        <option value="Tư vấn chung">Tôi cần studio tư vấn gói phù hợp</option>
+                        <option value="Gói Kỷ Yếu - Basic (199k/bạn)">Gói Kỷ Yếu - Basic (199k/bạn)</option>
+                        <option value="Gói Kỷ Yếu - High School (349k/bạn)">Gói Kỷ Yếu - High School (349k/bạn)</option>
+                        <option value="Gói Kỷ Yếu - Luxury Prom (499k/bạn)">Gói Kỷ Yếu - Luxury Prom (499k/bạn)</option>
+                        <option value="Gói Chân Dung - Studio Concept (890k)">Gói Chân Dung - Studio Concept (890k)</option>
+                        <option value="Gói Chân Dung - Editorial VIP (1.690k)">Gói Chân Dung - Editorial VIP (1.690k)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-gradient-to-r from-amber-500 to-rose-500 text-stone-950 font-extrabold rounded-xl text-sm uppercase tracking-wider shadow-lg hover:opacity-95 transition-all mt-2">
+                    Xác Nhận Đặt Lịch
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Tab Switching Logic (Class vs Solo Packages)
+        function switchTab(type) {
+            const classTabBtn = document.getElementById('tab-class-btn');
+            const soloTabBtn = document.getElementById('tab-solo-btn');
+            const classPackages = document.getElementById('packages-class');
+            const soloPackages = document.getElementById('packages-solo');
+
+            if (type === 'class') {
+                classTabBtn.className = 'px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-500 text-stone-950 shadow-md';
+                soloTabBtn.className = 'px-6 py-3 rounded-xl font-semibold text-sm transition-all text-stone-400 hover:text-white';
+                classPackages.classList.remove('hidden');
+                soloPackages.classList.add('hidden');
+            } else {
+                soloTabBtn.className = 'px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-500 text-stone-950 shadow-md';
+                classTabBtn.className = 'px-6 py-3 rounded-xl font-semibold text-sm transition-all text-stone-400 hover:text-white';
+                soloPackages.classList.remove('hidden');
+                classPackages.classList.add('hidden');
+            }
+        }
+
+        // Modal Controls
+        const modal = document.getElementById('booking-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openBookingModal() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+        }
+
+        function closeBookingModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+
+        function selectPackage(packageName) {
+            document.getElementById('modal-package-select').value = packageName;
+            openBookingModal();
+        }
+
+        function pickDate(dateStr) {
+            document.getElementById('modal-date').value = dateStr;
+            openBookingModal();
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn! AURA Studio đã nhận thông tin và sẽ gọi điện tư vấn cho bạn ngay lập tức.');
+            closeBookingModal();
+            document.getElementById('bookingForm').reset();
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
