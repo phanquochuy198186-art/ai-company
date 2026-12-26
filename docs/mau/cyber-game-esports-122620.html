@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERVERSE ESPORTS ARENA - Đỉnh Cao Game Net Thế Hệ Mới</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Google Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#050714',
+                            card: '#0d1127',
+                            border: '#1e264d',
+                            neonBlue: '#00f0ff',
+                            neonPurple: '#7000ff',
+                            neonPink: '#ff007b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 20px rgba(0, 240, 255, 0.4)',
+                        'neon-purple': '0 0 20px rgba(112, 0, 255, 0.4)',
+                        'neon-pink': '0 0 20px rgba(255, 0, 123, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050714;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e264d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7000ff;
+        }
+        
+        .neon-border-glow {
+            position: relative;
+        }
+        .neon-border-glow::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, #00f0ff, #7000ff, #ff007b);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .neon-border-glow:hover::after {
+            opacity: 1;
+        }
+
+        .clip-path-banner {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 font-sans antialiased selection:bg-cyber-neonBlue selection:text-black overflow-x-hidden" x-data="{ bookingModal: false, selectedZone: 'VIP' }">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cyber-dark/80 backdrop-blur-md border-b border-cyber-border/50" x-data="{ mobileMenu: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyber-neonBlue to-cyber-neonPurple p-0.5 shadow-neon-blue transition-transform group-hover:scale-105">
+                        <div class="w-full h-full bg-cyber-dark rounded-[7px] flex items-center justify-center">
+                            <i class="fa-solid font-black text-transparent bg-clip-text bg-gradient-to-r from-cyber-neonBlue to-cyber-neonPurple fa-gamepad text-xl"></i>
+                        </div>
+                    </div>
+                    <span class="font-display text-2xl font-black tracking-wider uppercase bg-gradient-to-r from-white via-slate-200 to-cyber-neonBlue bg-clip-text text-transparent">
+                        CYBER<span class="text-cyber-neonBlue">VERSE</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-sm font-semibold uppercase tracking-wider text-slate-300 hover:text-cyber-neonBlue transition-colors">Giới Thiệu</a>
+                    <a href="#specs" class="text-sm font-semibold uppercase tracking-wider text-slate-300 hover:text-cyber-neonBlue transition-colors">Cấu Hình</a>
+                    <a href="#pricing" class="text-sm font-semibold uppercase tracking-wider text-slate-300 hover:text-cyber-neonBlue transition-colors">Bảng Giá</a>
+                    <a href="#services" class="text-sm font-semibold uppercase tracking-wider text-slate-300 hover:text-cyber-neonBlue transition-colors">Dịch Vụ F&B</a>
+                    <a href="#contact" class="text-sm font-semibold uppercase tracking-wider text-slate-300 hover:text-cyber-neonBlue transition-colors">Liên Hệ</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button @click="bookingModal = true" class="relative group overflow-hidden rounded-xl p-[2px] focus:outline-none">
+                        <span class="absolute inset-0 bg-gradient-to-r from-cyber-neonBlue via-cyber-neonPurple to-cyber-neonPink transition-all duration-300 group-hover:opacity-90"></span>
+                        <span class="relative block px-6 py-2.5 bg-cyber-dark rounded-[10px] text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 group-hover:bg-opacity-0">
+                            <i class="fa-solid fa-bolt text-cyber-neonBlue mr-2 group-hover:text-white transition-colors"></i>Đặt Máy Trước
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenu = !mobileMenu" class="md:hidden text-slate-300 hover:text-white focus:outline-none">
+                    <i class="fa-solid" :class="mobileMenu ? 'fa-xmark text-2xl' : 'fa-bars text-2xl'"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div x-show="mobileMenu" 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-4"
+             class="md:hidden bg-cyber-card border-b border-cyber-border px-4 pt-2 pb-6 space-y-4">
+            <a @click="mobileMenu = false" href="#about" class="block text-slate-300 hover:text-cyber-neonBlue font-semibold uppercase py-2">Giới Thiệu</a>
+            <a @click="mobileMenu = false" href="#specs" class="block text-slate-300 hover:text-cyber-neonBlue font-semibold uppercase py-2">Cấu Hình</a>
+            <a @click="mobileMenu = false" href="#pricing" class="block text-slate-300 hover:text-cyber-neonBlue font-semibold uppercase py-2">Bảng Giá</a>
+            <a @click="mobileMenu = false" href="#services" class="block text-slate-300 hover:text-cyber-neonBlue font-semibold uppercase py-2">Dịch Vụ F&B</a>
+            <a @click="mobileMenu = false" href="#contact" class="block text-slate-300 hover:text-cyber-neonBlue font-semibold uppercase py-2">Liên Hệ</a>
+            <button @click="mobileMenu = false; bookingModal = true" class="w-full mt-4 py-3 bg-gradient-to-r from-cyber-neonBlue to-cyber-neonPurple font-bold rounded-xl text-white uppercase text-center shadow-neon-purple">
+                Đặt Máy Trước Now
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop" alt="Cyber Game Arena" class="w-full h-full object-cover object-center opacity-20 filter blur-sm">
+            <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark via-cyber-dark/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyber-neonPurple/20 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyber-card border border-cyber-neonBlue/40 mb-8 shadow-neon-blue/20 animate-pulse">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyber-neonBlue"></span>
+                <span class="text-xs font-bold tracking-widest uppercase text-cyber-neonBlue">Đại Chiến Gaming Center #1 Hà Nội</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-tight mb-6">
+                Trải Nghiệm Game <span class="bg-gradient-to-r from-cyber-neonBlue via-purple-400 to-cyber-neonPink bg-clip-text text-transparent">Đỉnh Cao</span><br class="hidden sm:block"> Với Chuẩn Cyber 5 Sao
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-400 mb-10 leading-relaxed">
+                Sở hữu hơn 200 dàn máy cấu hình siêu khủng RTX 4090, màn hình OLED 360Hz, không gian chuẩn Esports chuyên nghiệp cùng hệ sinh thái dịch vụ F&B cao cấp hàng đầu.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button @click="bookingModal = true" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyber-neonBlue to-cyber-neonPurple font-bold uppercase tracking-wider text-white shadow-neon-blue hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-gamepad text-lg"></i>
+                    Đặt Máy Ngay Bây Giờ
+                </button>
+                <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-neonBlue/50 font-bold uppercase tracking-wider text-slate-200 hover:text-white transition-all duration-300 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-tags text-cyber-neonPurple"></i>
+                    Xem Bảng Giá
+                </a>
+            </div>
+
+            <!-- Highlight Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-4xl mx-auto">
+                <div class="p-4 rounded-2xl bg-cyber-card/60 backdrop-blur-md border border-cyber-border/60">
+                    <div class="font-display text-3xl font-black text-cyber-neonBlue">200+</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Máy Trạm Cực Chiều</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-cyber-card/60 backdrop-blur-md border border-cyber-border/60">
+                    <div class="font-display text-3xl font-black text-cyber-neonPurple">360Hz</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Màn Hỉnh Gaming</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-cyber-card/60 backdrop-blur-md border border-cyber-border/60">
+                    <div class="font-display text-3xl font-black text-cyber-neonPink">RTX 4090</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">VGA Khủng Nhất</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-cyber-card/60 backdrop-blur-md border border-cyber-border/60">
+                    <div class="font-display text-3xl font-black text-emerald-400">10 Gbps</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Mạng Tốc Độ Cao</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Highlights -->
+    <section id="about" class="py-20 bg-cyber-dark relative border-t border-cyber-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-cyber-neonBlue mb-3">Không Gian Esports Thế Hệ Mới</h2>
+                <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase">Tại Sao Chọn <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-neonBlue to-cyber-neonPurple">CyberVerse</span>?</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-cyber-card border border-cyber-border hover:border-cyber-neonBlue/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-xl bg-cyber-neonBlue/10 flex items-center justify-center text-cyber-neonBlue text-2xl mb-6 group-hover:scale-110 group-hover:bg-cyber-neonBlue group-hover:text-black transition-all">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h4 class="font-display text-xl font-bold uppercase mb-3">Phần Cứng Siêu Khủng</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        100% linh kiện chính hãng cao cấp Intel Gen 14, RTX Series 4000, RAM DDR5 mang lại số khung hình tối đa cho mọi tựa game AAA & Esports.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-cyber-card border border-cyber-border hover:border-cyber-neonPurple/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-xl bg-cyber-neonPurple/10 flex items-center justify-center text-cyber-neonPurple text-2xl mb-6 group-hover:scale-110 group-hover:bg-cyber-neonPurple group-hover:text-white transition-all">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h4 class="font-display text-xl font-bold uppercase mb-3">Ghế Ergonomic & Gear Đỉnh</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Ghế Noblechairs / Secretlab êm ái chống mỏi lưng cùng bộ Gaming Gear chuột BenQ Zowie, phím cơ Custom phản hồi siêu tốc.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-cyber-card border border-cyber-border hover:border-cyber-neonPink/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-xl bg-cyber-neonPink/10 flex items-center justify-center text-cyber-neonPink text-2xl mb-6 group-hover:scale-110 group-hover:bg-cyber-neonPink group-hover:text-white transition-all">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <h4 class="font-display text-xl font-bold uppercase mb-3">Không Khí Sạch & Máy Lạnh 24/7</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Hệ thống lọc không khí khử mùi chuyên nghiệp, phân chia khu vực Hút Thuốc / Không Hút Thuốc riêng biệt đảm bảo sức khỏe.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications Section -->
+    <section id="specs" class="py-20 bg-cyber-card/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-cyber-neonPurple mb-3">Cấu Hình Bá Chủ</h2>
+                    <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase">Chi Tiết <span class="text-cyber-neonBlue">Phần Cứng</span> Theo Khu</h3>
+                </div>
+                <p class="text-slate-400 text-sm mt-4 md:mt-0 max-w-md">Tất cả các máy đều được cài sẵn hơn 100+ tựa game Hot nhất hiện nay với đường truyền Bootrom 10Gbps siêu tốc.</p>
+            </div>
+
+            <!-- Specs Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- FPS / STANDARD ZONE -->
+                <div class="bg-cyber-card rounded-2xl border border-cyber-border p-6 relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-slate-800 text-slate-300 text-xs font-bold px-4 py-1.5 rounded-bl-xl uppercase">Standard Zone</div>
+                    <div>
+                        <h4 class="font-display text-2xl font-bold text-slate-100 mb-1">KHU TIÊU CHUẨN</h4>
+                        <p class="text-xs text-cyber-neonBlue font-semibold uppercase mb-6">Mượt mà cho LOL, Valorant, CS2</p>
+
+                        <ul class="space-y-4 text-sm text-slate-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-microchip w-5 text-cyber-neonBlue"></i>
+                                <span>CPU: <strong>Intel Core i5-13400F</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-memory w-5 text-cyber-neonBlue"></i>
+                                <span>RAM: <strong>16GB DDR4 3200MHz</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-compact-disc w-5 text-cyber-neonBlue"></i>
+                                <span>VGA: <strong>NVIDIA RTX 3060 12GB</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-tv w-5 text-cyber-neonBlue"></i>
+                                <span>Màn hình: <strong>27" IPS 180Hz 1ms</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-keyboard w-5 text-cyber-neonBlue"></i>
+                                <span>Gear: <strong>Phím cơ Dareu + Chuột FK2</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button @click="bookingModal = true; selectedZone = 'STANDARD'" class="mt-8 w-full py-3 rounded-xl bg-slate-800 hover:bg-cyber-neonBlue hover:text-black font-bold text-xs uppercase tracking-wider transition-all">
+                        Đặt Máy Khu Này
+                    </button>
+                </div>
+
+                <!-- VIP ZONE -->
+                <div class="bg-cyber-card rounded-2xl border-2 border-cyber-neonBlue p-6 relative overflow-hidden flex flex-col justify-between shadow-neon-blue/20">
+                    <div class="absolute top-0 right-0 bg-cyber-neonBlue text-black font-extrabold text-xs px-4 py-1.5 rounded-bl-xl uppercase">HOT CHOICE</div>
+                    <div>
+                        <h4 class="font-display text-2xl font-bold text-white mb-1">KHU VIP GAMING</h4>
+                        <p class="text-xs text-cyber-neonBlue font-semibold uppercase mb-6">Trải nghiệm Esports Chuyên Nghiệp</p>
+
+                        <ul class="space-y-4 text-sm text-slate-200">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-microchip w-5 text-cyber-neonBlue"></i>
+                                <span>CPU: <strong>Intel Core i7-13700K</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-memory w-5 text-cyber-neonBlue"></i>
+                                <span>RAM: <strong>32GB DDR5 5600MHz</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-compact-disc w-5 text-cyber-neonBlue"></i>
+                                <span>VGA: <strong>NVIDIA RTX 4070 Ti Super</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-tv w-5 text-cyber-neonBlue"></i>
+                                <span>Màn hình: <strong>25" ZOWIE XL2546K 240Hz DyAc+</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-keyboard w-5 text-cyber-neonBlue"></i>
+                                <span>Gear: <strong>Phím cơ Custom + Chuột EC2-CW</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button @click="bookingModal = true; selectedZone = 'VIP'" class="mt-8 w-full py-3 rounded-xl bg-cyber-neonBlue text-black font-bold text-xs uppercase tracking-wider hover:bg-cyan-300 transition-all shadow-neon-blue">
+                        Đặt Máy Khu VIP
+                    </button>
+                </div>
+
+                <!-- SVIP / PRO THI ĐẤU -->
+                <div class="bg-cyber-card rounded-2xl border-2 border-cyber-neonPurple p-6 relative overflow-hidden flex flex-col justify-between shadow-neon-purple/30">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-cyber-neonPurple to-cyber-neonPink text-white font-extrabold text-xs px-4 py-1.5 rounded-bl-xl uppercase">ULTIMATE</div>
+                    <div>
+                        <h4 class="font-display text-2xl font-bold text-white mb-1">KHU SVIP / ARENA</h4>
+                        <p class="text-xs text-cyber-neonPurple font-semibold uppercase mb-6">Thi đấu & Streamer Đăng Đẳng</p>
+
+                        <ul class="space-y-4 text-sm text-slate-200">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-microchip w-5 text-cyber-neonPurple"></i>
+                                <span>CPU: <strong>Intel Core i9-14900K</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-memory w-5 text-cyber-neonPurple"></i>
+                                <span>RAM: <strong>64GB DDR5 6400MHz</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-compact-disc w-5 text-cyber-neonPurple"></i>
+                                <span>VGA: <strong>NVIDIA RTX 4090 24GB</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-tv w-5 text-cyber-neonPurple"></i>
+                                <span>Màn hình: <strong>ROG Swift OLED 360Hz 0.03ms</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-keyboard w-5 text-cyber-neonPurple"></i>
+                                <span>Gear: <strong>Logitech G Pro X Superlight 2 + Tai nghe HyperX Cloud II Wireless</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button @click="bookingModal = true; selectedZone = 'SVIP'" class="mt-8 w-full py-3 rounded-xl bg-gradient-to-r from-cyber-neonPurple to-cyber-neonPink text-white font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-all shadow-neon-purple">
+                        Đặt Máy Khu SVIP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-cyber-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-cyber-neonPink mb-3">Minh Bạch & Tối Ưu</h2>
+                <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase">Bảng Giá Giờ Chơi & <span class="text-cyber-neonPurple">Combo</span></h3>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Standard Price Card -->
+                <div class="p-6 rounded-2xl bg-cyber-card border border-cyber-border text-center hover:border-slate-500 transition-all">
+                    <h5 class="font-display font-bold uppercase text-slate-400 text-sm">Máy Standard</h5>
+                    <div class="my-4">
+                        <span class="font-display text-4xl font-black text-white">10.000đ</span>
+                        <span class="text-xs text-slate-400">/ giờ</span>
+                    </div>
+                    <ul class="text-xs text-slate-400 space-y-2 mb-6 border-t border-cyber-border/50 pt-4">
+                        <li>Màn 180Hz IPS</li>
+                        <li>RTX 3060 12GB</li>
+                        <li>Nước ngọt từ 15k</li>
+                    </ul>
+                    <button @click="bookingModal = true; selectedZone = 'STANDARD'" class="w-full py-2.5 rounded-lg bg-cyber-dark border border-cyber-border hover:border-cyber-neonBlue text-xs font-bold uppercase text-slate-200">Đặt Máy</button>
+                </div>
+
+                <!-- VIP Price Card -->
+                <div class="p-6 rounded-2xl bg-cyber-card border-2 border-cyber-neonBlue/80 text-center relative shadow-neon-blue/10">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyber-neonBlue text-black font-bold text-[10px] px-3 py-0.5 rounded-full uppercase">Phổ Biến</div>
+                    <h5 class="font-display font-bold uppercase text-cyber-neonBlue text-sm">Khu VIP</h5>
+                    <div class="my-4">
+                        <span class="font-display text-4xl font-black text-white">15.000đ</span>
+                        <span class="text-xs text-slate-400">/ giờ</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 mb-6 border-t border-cyber-border/50 pt-4">
+                        <li>Màn 240Hz BenQ Zowie</li>
+                        <li>RTX 4070 Ti Super</li>
+                        <li>Ghế Gaming Ergonomic</li>
+                    </ul>
+                    <button @click="bookingModal = true; selectedZone = 'VIP'" class="w-full py-2.5 rounded-lg bg-cyber-neonBlue text-black font-bold text-xs uppercase tracking-wider hover:bg-cyan-300">Đặt Máy</button>
+                </div>
+
+                <!-- SVIP Price Card -->
+                <div class="p-6 rounded-2xl bg-cyber-card border-2 border-cyber-neonPurple text-center relative shadow-neon-purple/20">
+                    <h5 class="font-display font-bold uppercase text-cyber-neonPurple text-sm">Khu SVIP / Stream</h5>
+                    <div class="my-4">
+                        <span class="font-display text-4xl font-black text-white">22.000đ</span>
+                        <span class="text-xs text-slate-400">/ giờ</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 mb-6 border-t border-cyber-border/50 pt-4">
+                        <li>Màn OLED 360Hz</li>
+                        <li>RTX 4090 + Core i9</li>
+                        <li>Phòng máy lạnh độc lập</li>
+                    </ul>
+                    <button @click="bookingModal = true; selectedZone = 'SVIP'" class="w-full py-2.5 rounded-lg bg-cyber-neonPurple text-white font-bold text-xs uppercase tracking-wider hover:bg-purple-600">Đặt Máy</button>
+                </div>
+
+                <!-- Combo Night Card -->
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-cyber-card to-cyber-neonPurple/20 border border-cyber-neonPink/50 text-center relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyber-neonPink text-white font-bold text-[10px] px-3 py-0.5 rounded-full uppercase">Tiết Kiệm 40%</div>
+                    <h5 class="font-display font-bold uppercase text-cyber-neonPink text-sm">Combo Đêm (22h - 6h)</h5>
+                    <div class="my-4">
+                        <span class="font-display text-4xl font-black text-white">50.000đ</span>
+                        <span class="text-xs text-slate-400">/ đêm</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 mb-6 border-t border-cyber-border/50 pt-4">
+                        <li>Áp dụng cho VIP / SVIP</li>
+                        <li>Tặng 1 Tăng Tăng Nguồn (Sting/Redbull)</li>
+                        <li>Không khí yên tĩnh đêm</li>
+                    </ul>
+                    <button @click="bookingModal = true; selectedZone = 'COMBO_NIGHT'" class="w-full py-2.5 rounded-lg bg-cyber-neonPink text-white font-bold text-xs uppercase tracking-wider hover:bg-pink-600">Đặt Combo Đêm</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / F&B Section -->
+    <section id="services" class="py-20 bg-cyber-card/20 border-t border-cyber-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-cyber-neonBlue mb-3">Menu Cyber Kitchen 24/7</h2>
+                    <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase mb-6">Nạp Năng Lượng <br><span class="text-cyber-neonPurple">Chiến Game Không Gián Đoạn</span></h3>
+                    <p class="text-slate-400 text-sm mb-8 leading-relaxed">
+                        CyberVerse phục vụ đồ ăn nóng hổi pha chế chuẩn vị bếp Pro: từ Mỳ Cay, Cơm Chiên Dát Vàng, Bò Né cho tới Trà Sữa Đồ Uống Pha Chế. Đặt món trực tiếp trên phần mềm máy trạm – Phục vụ tận bàn trong 5 phút!
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex items-center gap-4">
+                            <i class="fa-solid fa-utensils text-2xl text-cyber-neonBlue"></i>
+                            <div>
+                                <h6 class="font-bold text-sm">Đồ Ăn Đa Dạng</h6>
+                                <p class="text-xs text-slate-400">Trên 50+ món ăn ngon</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex items-center gap-4">
+                            <i class="fa-solid fa-mug-hot text-2xl text-cyber-neonPink"></i>
+                            <div>
+                                <h6 class="font-bold text-sm">Pha Chế Chuyên Nghiệp</h6>
+                                <p class="text-xs text-slate-400">Pha chế tại Bar tươi sạch</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-cyber-border shadow-neon-purple">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop" alt="Food and Drinks" class="w-full h-[400px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-cyber-dark/80 backdrop-blur-md border border-cyber-border">
+                            <p class="text-xs font-bold text-cyber-neonBlue uppercase mb-1">Bếp Phục Vụ 24/7</p>
+                            <p class="text-sm font-semibold text-white">Đảm bảo vệ sinh an toàn thực phẩm - Phục vụ nhanh chóng tận máy!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="contact" class="bg-cyber-dark border-t border-cyber-border pt-16 pb-8 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <span class="font-display text-2xl font-black tracking-wider uppercase text-white">
+                            CYBER<span class="text-cyber-neonBlue">VERSE</span>
+                        </span>
+                    </a>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                        Hệ thống Cyber Game Arena hiện đại chuẩn quốc tế. Nơi hội tụ của các Game Thủ & Gamer chuyên nghiệp.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-center text-slate-300 hover:text-cyber-neonBlue hover:border-cyber-neonBlue transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-center text-slate-300 hover:text-cyber-neonPink hover:border-cyber-neonPink transition-all"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-center text-slate-300 hover:text-cyber-neonPurple hover:border-cyber-neonPurple transition-all"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Address & Info -->
+                <div>
+                    <h5 class="font-display font-bold uppercase text-white text-sm mb-4 border-l-2 border-cyber-neonBlue pl-3">Địa Điểm</h5>
+                    <ul class="text-xs text-slate-400 space-y-3">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot text-cyber-neonBlue mt-0.5"></i>
+                            <span>123 Đường Cầu Giấy, Q. Cầu Giấy, Hà Nội</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-cyber-neonBlue"></i>
+                            <span>Hotline đặt máy: <strong>1900 6868 / 0988.888.888</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-clock text-cyber-neonBlue"></i>
+                            <span>Mở cửa: <strong>24/7 (Cả lễ Tết)</strong></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-display font-bold uppercase text-white text-sm mb-4 border-l-2 border-cyber-neonPurple pl-3">Điều Khoản & Dịch Vụ</h5>
+                    <ul class="text-xs text-slate-400 space-y-2.5">
+                        <li><a href="#" class="hover:text-cyber-neonBlue transition-colors">Nội quy phòng máy</a></li>
+                        <li><a href="#" class="hover:text-cyber-neonBlue transition-colors">Hướng dẫn nạp tài khoản Online</a></li>
+                        <li><a href="#" class="hover:text-cyber-neonBlue transition-colors">Đăng ký giải đấu Community</a></li>
+                        <li><a href="#" class="hover:text-cyber-neonBlue transition-colors">Tuyển dụng Nhân viên / Barista</a></li>
+                    </ul>
+                </div>
+
+                <!-- Map / Quick Booking -->
+                <div>
+                    <h5 class="font-display font-bold uppercase text-white text-sm mb-4 border-l-2 border-cyber-neonPink pl-3">Giờ Hoạt Động</h5>
+                    <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border text-xs text-slate-300 space-y-2">
+                        <div class="flex justify-between">
+                            <span>Thứ 2 - Chủ Nhật:</span>
+                            <span class="text-cyber-neonBlue font-bold">24 / 24</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Phục vụ Bếp F&B:</span>
+                            <span class="text-cyber-neonBlue font-bold">06:00 - 02:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Bãi Giữ Xe Ô tô/Xe máy:</span>
+                            <span class="text-emerald-400 font-bold">Miễn Phí</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-cyber-border/50 pt-6 text-center text-xs text-slate-500">
+                <p>© 2024 CYBERVERSE ESPORTS ARENA. All Rights Reserved. Designed for Gamers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div x-show="bookingModal" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" 
+         style="display: none;">
+        
+        <div @click.away="bookingModal = false" class="bg-cyber-card border-2 border-cyber-neonBlue rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-neon-blue">
+            <!-- Close Button -->
+            <button @click="bookingModal = false" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="text-center mb-6">
+                <h3 class="font-display text-2xl font-black uppercase text-white">ĐẶT MÁY GIỮ CHỖ TRƯỚC</h3>
+                <p class="text-xs text-cyber-neonBlue font-semibold uppercase mt-1">Giữ máy trong 15 phút - Không sợ hết chỗ</p>
+            </div>
+
+            <!-- Booking Form -->
+            <form @submit.prevent="alert('Cảm ơn bạn! Đơn đặt chỗ của bạn đã được gửi thành công. Lễ tân sẽ liên hệ xác nhận trong 3 phút.'); bookingModal = false;" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Họ và Tên</label>
+                    <input type="text" required placeholder="Nhập họ tên của bạn" class="w-full bg-cyber-dark border border-cyber-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyber-neonBlue">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Số Điện Thoại (Zalo)</label>
+                    <input type="tel" required placeholder="09xx xxx xxx" class="w-full bg-cyber-dark border border-cyber-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyber-neonBlue">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Chọn Khu Vực</label>
+                        <select x-model="selectedZone" class="w-full bg-cyber-dark border border-cyber-border rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-cyber-neonBlue">
+                            <option value="STANDARD">Khu Standard (10k/h)</option>
+                            <option value="VIP">Khu VIP 240Hz (15k/h)</option>
+                            <option value="SVIP">Khu SVIP 360Hz (22k/h)</option>
+                            <option value="COMBO_NIGHT">Combo Đêm (50k/đêm)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Số Lượng Máy</label>
+                        <input type="number" min="1" max="10" value="1" class="w-full bg-cyber-dark border border-cyber-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyber-neonBlue">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Thời Gian Đến Nhận Máy</label>
+                    <input type="time" required class="w-full bg-cyber-dark border border-cyber-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyber-neonBlue">
+                </div>
+
+                <button type="submit" class="w-full py-4 mt-2 rounded-xl bg-gradient-to-r from-cyber-neonBlue via-cyber-neonPurple to-cyber-neonPink font-extrabold uppercase text-white shadow-neon-purple hover:opacity-90 transition-opacity">
+                    Xác Nhận Đặt Chỗ
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
