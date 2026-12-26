@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Nhà Mây - Trà Sữa & Trà Trái Cây</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FAF5ED',
+                            200: '#F3EAD8',
+                            300: '#EADBBF',
+                            400: '#D5BE9B',
+                        },
+                        cocoa: {
+                            500: '#8C6D58',
+                            700: '#5C4033',
+                            800: '#4A3228',
+                            900: '#2C1D17',
+                        },
+                        pastel: {
+                            rose: '#E8B4B8',
+                            peach: '#F2D3AC',
+                            matcha: '#C5D3A8',
+                            orange: '#F0B67F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for menu bar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-cocoa-800 font-sans antialiased selection:bg-cream-300 min-h-screen pb-28 md:pb-12">
+
+    <!-- HEADER / HERO SECTION -->
+    <header class="relative bg-cream-200 border-b border-cream-300/60 overflow-hidden">
+        <!-- Decor background elements -->
+        <div class="absolute -top-12 -left-12 w-40 h-40 bg-pastel-peach/30 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute top-10 right-0 w-60 h-60 bg-pastel-rose/20 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 py-8 relative z-10 text-center">
+            <!-- Logo Cloud Icon & Name -->
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-md shadow-cream-400/20 mb-3 text-cocoa-700">
+                <i class="fa-solid font-bold fa-cloud text-3xl text-pastel-orange"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-cocoa-900 mb-1">Tiệm Nhà Mây</h1>
+            <p class="text-sm md:text-base text-cocoa-500 font-medium italic mb-4">"Gói chút ngọt ngào, gửi vào vị mây"</p>
+            
+            <!-- Quick Info Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-3 text-xs md:text-sm font-medium">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 backdrop-blur rounded-full text-cocoa-700 shadow-sm border border-cream-300/40">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Đang mở cửa (08:00 - 22:00)
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 backdrop-blur rounded-full text-cocoa-700 shadow-sm border border-cream-300/40">
+                    <i class="fa-solid fa-location-dot text-pastel-orange"></i> 123 Phố Trà Sữa, Quận 1
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- STICKY CATEGORY NAV -->
+    <nav class="sticky top-0 z-30 bg-cream-100/90 backdrop-blur-md border-b border-cream-300/50 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex items-center space-x-2 overflow-x-auto py-3 no-scrollbar text-sm font-semibold">
+                <a href="#best-seller" class="nav-item whitespace-nowrap px-4 py-2 rounded-full bg-cocoa-700 text-white shadow-sm transition-all duration-200">
+                    <i class="fa-solid fa-fire text-amber-300 mr-1"></i> Bán Chạy
+                </a>
+                <a href="#tra-sua" class="nav-item whitespace-nowrap px-4 py-2 rounded-full bg-white text-cocoa-700 hover:bg-cream-200 border border-cream-300/60 transition-all duration-200">
+                    🥤 Trà Sữa
+                </a>
+                <a href="#tra-trai-cay" class="nav-item whitespace-nowrap px-4 py-2 rounded-full bg-white text-cocoa-700 hover:bg-cream-200 border border-cream-300/60 transition-all duration-200">
+                    🍹 Trà Trái Cây
+                </a>
+                <a href="#topping" class="nav-item whitespace-nowrap px-4 py-2 rounded-full bg-white text-cocoa-700 hover:bg-cream-200 border border-cream-300/60 transition-all duration-200">
+                    🧋 Topping
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN MENU CONTENT -->
+    <main class="max-w-4xl mx-auto px-4 pt-6 space-y-10">
+
+        <!-- SECTION: BEST SELLER -->
+        <section id="best-seller" class="scroll-mt-16">
+            <div class="flex items-center gap-2 mb-4">
+                <div class="p-1.5 bg-amber-100 text-amber-700 rounded-lg">
+                    <i class="fa-solid fa-star text-base"></i>
+                </div>
+                <h2 class="text-xl font-bold text-cocoa-900">Món Hot Nhà Mây</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm hover:shadow-md transition-shadow border border-cream-200/80 relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&q=80&w=300" alt="Trà Sữa Mây Cream Cheese" class="w-24 h-24 md:w-28 md:h-28 rounded-xl object-cover group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 bg-rose-100 text-rose-700 font-semibold text-[10px] rounded-md mb-1">BEST SELLER</span>
+                            <h3 class="font-bold text-cocoa-900 text-base leading-snug">Trà Sữa Mây Cream Cheese</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-2 mt-0.5">Trà sữa đậm vị kèm lớp kem cheese béo ngậy đặc trưng.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800 text-base">35.000đ</span>
+                            <button onclick="addToCart('Trà Sữa Mây Cream Cheese', 35000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors shadow-sm active:scale-95">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm hover:shadow-md transition-shadow border border-cream-200/80 relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=300" alt="Trà Đào Cam Sả Mây Trắng" class="w-24 h-24 md:w-28 md:h-28 rounded-xl object-cover group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 bg-orange-100 text-orange-700 font-semibold text-[10px] rounded-md mb-1">MUST TRY</span>
+                            <h3 class="font-bold text-cocoa-900 text-base leading-snug">Trà Đào Cam Sả Mây Trắng</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-2 mt-0.5">Vị trà thanh mát kết hợp miếng đào giòn ngọt & hương sả thơm.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800 text-base">38.000đ</span>
+                            <button onclick="addToCart('Trà Đào Cam Sả Mây Trắng', 38000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors shadow-sm active:scale-95">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: TRÀ SỮA -->
+        <section id="tra-sua" class="scroll-mt-16">
+            <div class="flex items-center gap-2 mb-4 border-b border-cream-300/40 pb-2">
+                <span class="text-xl">🥤</span>
+                <h2 class="text-xl font-bold text-cocoa-900">Trà Sữa Thơm Béo</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Item -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm border border-cream-200/80">
+                    <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&q=80&w=300" alt="Trà Sữa Ô Long Nướng" class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-bold text-cocoa-900 text-base">Trà Sữa Ô Long Nướng</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-1">Đậm vị trà nướng đậm đà, vị ngọt hậu sâu.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800">32.000đ</span>
+                            <button onclick="addToCart('Trà Sữa Ô Long Nướng', 32000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm border border-cream-200/80">
+                    <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=300" alt="Trà Sữa Trân Châu Hoàng Gia" class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-bold text-cocoa-900 text-base">Trà Sữa Trân Châu Hoàng Gia</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-1">Trà sữa truyền thống kèm trân châu đen dẻo dai.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800">30.000đ</span>
+                            <button onclick="addToCart('Trà Sữa Trân Châu Hoàng Gia', 30000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm border border-cream-200/80">
+                    <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=300" alt="Trà Sữa Matcha Đậu Đỏ" class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-bold text-cocoa-900 text-base">Trà Sữa Matcha Đậu Đỏ</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-1">Matcha Uji Nhật Bản kết hợp đậu đỏ bùi ngọt.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800">38.000đ</span>
+                            <button onclick="addToCart('Trà Sữa Matcha Đậu Đỏ', 38000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm border border-cream-200/80">
+                    <img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&q=80&w=300" alt="Trà Sữa Khoai Môn Mây Tím" class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-bold text-cocoa-900 text-base">Trà Sữa Khoai Môn Mây Tím</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-1">Vị khoai môn tự nhiên thơm lừng béo mịn.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800">35.000đ</span>
+                            <button onclick="addToCart('Trà Sữa Khoai Môn Mây Tím', 35000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: TRÀ TRÁI CÂY -->
+        <section id="tra-trai-cay" class="scroll-mt-16">
+            <div class="flex items-center gap-2 mb-4 border-b border-cream-300/40 pb-2">
+                <span class="text-xl">🍹</span>
+                <h2 class="text-xl font-bold text-cocoa-900">Trà Trái Cây Tươi Mát</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Item -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm border border-cream-200/80">
+                    <img src="https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&q=80&w=300" alt="Trà Dâu Tằm Phô Mai" class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-bold text-cocoa-900 text-base">Trà Dâu Tằm Phô Mai</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-1">Dâu tằm tươi chua nhẹ hòa quyện foam phô mai.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800">38.000đ</span>
+                            <button onclick="addToCart('Trà Dâu Tằm Phô Mai', 38000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm border border-cream-200/80">
+                    <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&q=80&w=300" alt="Trà Xoài Chanh Dây Mới" class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-bold text-cocoa-900 text-base">Trà Xoài Chanh Dây</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-1">Xoài chín ngọt mọng kết hợp chanh dây nhiệt đới.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800">35.000đ</span>
+                            <button onclick="addToCart('Trà Xoài Chanh Dây', 35000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-white rounded-2xl p-3.5 flex gap-3 shadow-sm border border-cream-200/80">
+                    <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&q=80&w=300" alt="Trà Lài Vải Hoa Cúc" class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-bold text-cocoa-900 text-base">Trà Lài Vải Hoa Cúc</h3>
+                            <p class="text-xs text-cocoa-500 line-clamp-1">Hương trà lài dịu nhẹ, vải thiều ngọt mọng.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-cocoa-800">35.000đ</span>
+                            <button onclick="addToCart('Trà Lài Vải Hoa Cúc', 35000)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: TOPPING -->
+        <section id="topping" class="scroll-mt-16">
+            <div class="flex items-center gap-2 mb-4 border-b border-cream-300/40 pb-2">
+                <span class="text-xl">🧋</span>
+                <h2 class="text-xl font-bold text-cocoa-900">Topping Thêm Hấp Dẫn</h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <!-- Topping Item 1 -->
+                <div class="bg-white rounded-xl p-3 text-center border border-cream-200/80 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-semibold text-cocoa-900 text-sm">Trân Châu Đen</h3>
+                        <p class="text-xs text-cocoa-500 mt-0.5">Dẻo thơm đường đen</p>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between pt-2 border-t border-cream-100">
+                        <span class="text-xs font-bold text-cocoa-800">5.000đ</span>
+                        <button onclick="addToCart('Topping: Trân Châu Đen', 5000)" class="w-6 h-6 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topping Item 2 -->
+                <div class="bg-white rounded-xl p-3 text-center border border-cream-200/80 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-semibold text-cocoa-900 text-sm">Kem Cheese</h3>
+                        <p class="text-xs text-cocoa-500 mt-0.5">Béo mặn sánh mịn</p>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between pt-2 border-t border-cream-100">
+                        <span class="text-xs font-bold text-cocoa-800">10.000đ</span>
+                        <button onclick="addToCart('Topping: Kem Cheese', 10000)" class="w-6 h-6 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topping Item 3 -->
+                <div class="bg-white rounded-xl p-3 text-center border border-cream-200/80 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-semibold text-cocoa-900 text-sm">Pudding Trứng</h3>
+                        <p class="text-xs text-cocoa-500 mt-0.5">Mềm mịn tan chảy</p>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between pt-2 border-t border-cream-100">
+                        <span class="text-xs font-bold text-cocoa-800">8.000đ</span>
+                        <button onclick="addToCart('Topping: Pudding Trứng', 8000)" class="w-6 h-6 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topping Item 4 -->
+                <div class="bg-white rounded-xl p-3 text-center border border-cream-200/80 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-semibold text-cocoa-900 text-sm">Thạch Trái Cây</h3>
+                        <p class="text-xs text-cocoa-500 mt-0.5">Giòn ngọt mát lạnh</p>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between pt-2 border-t border-cream-100">
+                        <span class="text-xs font-bold text-cocoa-800">7.000đ</span>
+                        <button onclick="addToCart('Topping: Thạch Trái Cây', 7000)" class="w-6 h-6 rounded-full bg-cream-200 text-cocoa-800 hover:bg-cocoa-700 hover:text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-16 bg-cream-200 border-t border-cream-300/60 py-8 text-center text-xs text-cocoa-500">
+        <div class="max-w-4xl mx-auto px-4 space-y-2">
+            <p class="font-bold text-sm text-cocoa-800">Tiệm Nhà Mây - Trà Sữa & Trà Trái Cây</p>
+            <p>Địa chỉ: 123 Phố Trà Sữa, Phường Bến Nghé, Quận 1, TP.HCM</p>
+            <p>Hotline đặt hàng: <a href="tel:0901234567" class="font-semibold text-cocoa-700 underline">0901 234 567</a></p>
+            <p class="pt-4 text-[11px] text-cocoa-400">© 2024 Tiệm Nhà Mây. Designed with pastel warm vibes.</p>
+        </div>
+    </footer>
+
+    <!-- STICKY BOTTOM CART BAR -->
+    <div id="cart-bar" class="fixed bottom-4 left-4 right-4 max-w-lg mx-auto bg-cocoa-900 text-white rounded-full p-2.5 shadow-xl flex items-center justify-between z-40 transition-all transform translate-y-28 duration-300">
+        <div class="flex items-center gap-3 pl-3">
+            <div class="relative">
+                <i class="fa-solid fa-bag-shopping text-xl text-pastel-peach"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </div>
+            <div>
+                <p class="text-[11px] text-cream-300 uppercase tracking-wider font-semibold">Tạm tính</p>
+                <p id="cart-total" class="font-bold text-base text-white">0đ</p>
+            </div>
+        </div>
+        <button onclick="toggleModal(true)" class="bg-pastel-peach text-cocoa-900 px-5 py-2.5 rounded-full font-bold text-sm hover:bg-white transition-colors flex items-center gap-2">
+            <span>Đặt hàng nhanh</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+    </div>
+
+    <!-- ORDER MODAL / DRAWER -->
+    <div id="order-modal" class="fixed inset-0 bg-cocoa-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden transition-opacity">
+        <div class="bg-cream-50 w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-5 max-h-[85vh] flex flex-col justify-between shadow-2xl animate-in slide-in-from-bottom duration-200">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-receipt text-cocoa-700"></i>
+                    <h3 class="font-bold text-cocoa-900 text-lg">Đơn hàng của bạn</h3>
+                </div>
+                <button onclick="toggleModal(false)" class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-700 flex items-center justify-center hover:bg-cream-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Cart Items List -->
+            <div id="cart-items-list" class="overflow-y-auto py-3 space-y-3 flex-grow max-h-[35vh] pr-1">
+                <!-- Cart Items dynamically added here -->
+            </div>
+
+            <!-- Customer Info Form -->
+            <div class="border-t border-cream-200 pt-3 space-y-2.5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-cocoa-500">Thông tin giao hàng</h4>
+                <input type="text" id="cust-name" placeholder="Họ và tên của bạn" class="w-full text-sm px-3.5 py-2 rounded-xl bg-white border border-cream-300 focus:outline-none focus:ring-2 focus:ring-cocoa-700">
+                <input type="tel" id="cust-phone" placeholder="Số điện thoại nhận hàng" class="w-full text-sm px-3.5 py-2 rounded-xl bg-white border border-cream-300 focus:outline-none focus:ring-2 focus:ring-cocoa-700">
+                <input type="text" id="cust-address" placeholder="Địa chỉ giao hàng chi tiết" class="w-full text-sm px-3.5 py-2 rounded-xl bg-white border border-cream-300 focus:outline-none focus:ring-2 focus:ring-cocoa-700">
+            </div>
+
+            <!-- Total & Action -->
+            <div class="border-t border-cream-200 pt-3 mt-3">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-sm font-semibold text-cocoa-700">Tổng thanh toán:</span>
+                    <span id="modal-total" class="text-lg font-bold text-cocoa-900">0đ</span>
+                </div>
+                <button onclick="submitOrder()" class="w-full bg-cocoa-800 text-white py-3 rounded-xl font-bold text-sm hover:bg-cocoa-900 transition-colors shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Gửi Đơn Qua Zalo / SMS</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQuantity(name, delta) {
+            const item = cart.find(i => i.name === name);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartBar = document.getElementById('cart-bar');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const modalTotal = document.getElementById('modal-total');
+            const cartItemsList = document.getElementById('cart-items-list');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.innerText = totalItems;
+            cartTotal.innerText = totalPrice.toLocaleString('vi-VN') + 'đ';
+            modalTotal.innerText = totalPrice.toLocaleString('vi-VN') + 'đ';
+
+            // Toggle Sticky Bar visibility
+            if (totalItems > 0) {
+                cartBar.classList.remove('translate-y-28');
+            } else {
+                cartBar.classList.add('translate-y-28');
+                toggleModal(false);
+            }
+
+            // Render Items in Drawer
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `<p class="text-center text-sm text-cocoa-500 py-4">Chưa có món nào trong giỏ hàng</p>`;
+            } else {
+                cartItemsList.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-cream-200">
+                        <div class="flex-grow pr-2">
+                            <h4 class="font-semibold text-xs text-cocoa-900">${item.name}</h4>
+                            <p class="text-xs font-bold text-cocoa-700 mt-0.5">${(item.price * item.quantity).toLocaleString('vi-VN')}đ</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-cream-100 rounded-lg px-2 py-1">
+                            <button onclick="changeQuantity('${item.name}', -1)" class="text-cocoa-700 font-bold text-xs hover:text-rose-600 px-1">-</button>
+                            <span class="text-xs font-bold text-cocoa-900 min-w-[12px] text-center">${item.quantity}</span>
+                            <button onclick="changeQuantity('${item.name}', 1)" class="text-cocoa-700 font-bold text-xs hover:text-emerald-600 px-1">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleModal(show) {
+            const modal = document.getElementById('order-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert('Vui lòng điền đầy đủ tên, số điện thoại và địa chỉ nhận hàng!');
+                return;
+            }
+
+            let orderText = `🌸 *ĐƠN HÀNG MỚI - TIỆM NHÀ MÂY* 🌸\n`;
+            orderText += `👤 Khách hàng: ${name}\n`;
+            orderText += `📞 SDT: ${phone}\n`;
+            orderText += `📍 Địa chỉ: ${address}\n`;
+            orderText += `--------------------------\n`;
+            cart.forEach(item => {
+                orderText += `- ${item.name} x${item.quantity}: ${(item.price * item.quantity).toLocaleString('vi-VN')}đ\n`;
+            });
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            orderText += `--------------------------\n`;
+            orderText += `💰 *TỔNG CỘNG: ${totalPrice.toLocaleString('vi-VN')}đ*`;
+
+            // Open phone dial/SMS or Zalo preview mock
+            alert("Đơn hàng của bạn đã sẵn sàng! Hệ thống sẽ chuyển thông tin đơn hàng.");
+            const encodedText = encodeURIComponent(orderText);
+            
+            // Redirecting to SMS fallback for quick demo
+            window.location.href = `sms:0901234567?body=${encodedText}`;
+        }
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
