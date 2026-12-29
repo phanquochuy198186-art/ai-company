@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GENTLEMEN BARBER | Đẳng Cấp & Phong Cách</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#997A15',
+                        },
+                        darkBg: '#0A0A0A',
+                        cardBg: '#141414',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0A0A0A;
+            color: #E5E5E5;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #997A15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #997A15 100%);
+        }
+        .gold-border {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .gold-border:hover {
+            border-color: #D4AF37;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-200 antialiased selection:bg-gold selection:text-black">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 border border-gold flex items-center justify-center rounded-sm transition-transform duration-300 group-hover:rotate-45">
+                    <i class="fa-solid fa-scissors text-gold text-lg transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg font-bold tracking-widest text-white">THE GENTLEMEN</span>
+                    <span class="text-[10px] tracking-[0.3em] text-gold uppercase">Barber Shop</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-wider font-medium">
+                <a href="#about" class="text-gray-400 hover:text-gold transition-colors">Về Chúng Tôi</a>
+                <a href="#services" class="text-gray-400 hover:text-gold transition-colors">Bảng Giá</a>
+                <a href="#barbers" class="text-gray-400 hover:text-gold transition-colors">Thợ Chính</a>
+                <a href="#gallery" class="text-gray-400 hover:text-gold transition-colors">Không Gian</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="#booking" class="px-6 py-2.5 border border-gold text-gold text-xs uppercase tracking-widest font-semibold hover:bg-gold hover:text-black transition-all duration-300 rounded-sm">
+                    Đặt Lịch Ngay
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-gold text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-cardBg border-b border-white/10 px-6 py-6 space-y-4 shadow-2xl">
+            <a href="#about" class="block text-gray-300 hover:text-gold uppercase text-sm tracking-wider">Về Chúng Tôi</a>
+            <a href="#services" class="block text-gray-300 hover:text-gold uppercase text-sm tracking-wider">Bảng Giá</a>
+            <a href="#barbers" class="block text-gray-300 hover:text-gold uppercase text-sm tracking-wider">Thợ Chính</a>
+            <a href="#gallery" class="block text-gray-300 hover:text-gold uppercase text-sm tracking-wider">Không Gian</a>
+            <div class="pt-4">
+                <a href="#booking" class="block text-center w-full py-3 bg-gold text-black text-xs uppercase tracking-widest font-bold rounded-sm">
+                    Đặt Lịch Ngay
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1920&auto=format&fit=crop" alt="Barber Shop Background" class="w-full h-full object-cover object-center opacity-30 scale-105 animate-pulse duration-[10000ms]">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-8">
+            <div class="inline-flex items-center space-x-2 border border-gold/40 px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-sm">
+                <i class="fa-solid fa-star text-gold text-xs"></i>
+                <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Đỉnh Cao Nghệ Thuật Tóc Nam</span>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-tight">
+                Phong Cách Tạo Nên <br><span class="gold-gradient-text italic">Bản Lĩnh Phái Mạnh</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-gray-400 text-sm sm:text-base font-light tracking-wide leading-relaxed">
+                Không gian grooming độc quyền dành cho quý ông. Nơi kỹ thuật cắt tỉa đỉnh cao kết hợp cùng sự tinh tế trong từng đường kéo, mang đến diện mạo hoàn hảo nhất.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 gold-gradient-bg text-black font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-opacity rounded-sm shadow-lg shadow-gold/10">
+                    Trải Nghiệm Dịch Vụ
+                </a>
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 border border-white/20 text-white font-semibold text-xs uppercase tracking-widest hover:border-gold hover:text-gold transition-colors rounded-sm">
+                    Xem Bảng Giá
+                </a>
+            </div>
+
+            <!-- Features Quick bar -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 pt-16 max-w-3xl mx-auto border-t border-white/10">
+                <div class="text-center">
+                    <span class="block font-serif text-2xl sm:text-3xl font-bold text-gold">10+</span>
+                    <span class="text-xs uppercase tracking-wider text-gray-400">Năm Kinh Nghiệm</span>
+                </div>
+                <div class="text-center">
+                    <span class="block font-serif text-2xl sm:text-3xl font-bold text-gold">15.000+</span>
+                    <span class="text-xs uppercase tracking-wider text-gray-400">Khách Hàng Hài Lòng</span>
+                </div>
+                <div class="col-span-2 md:col-span-1 text-center">
+                    <span class="block font-serif text-2xl sm:text-3xl font-bold text-gold">100%</span>
+                    <span class="text-xs uppercase tracking-wider text-gray-400">Sản Phẩm Cao Cấp</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-darkBg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block text-xs uppercase tracking-[0.3em] text-gold font-semibold">Về Chúng Tôi</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-snug">
+                        Sự Kết Hợp Hoàn Hảo Giữa <span class="gold-gradient-text">Cổ Điển & Hiện Đại</span>
+                    </h2>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        The Gentlemen Barber không chỉ là một tiệm cắt tóc, mà là điểm đến thư giãn dành riêng cho nam giới. Chúng tôi tái hiện không gian Barber cổ điển phương Tây pha lẫn nét hiện đại lịch lãm, nơi bạn có thể rũ bỏ mọi mệt mỏi thường nhật để tút lại vẻ phong độ.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="border-l-2 border-gold pl-4">
+                            <h4 class="font-semibold text-white text-sm uppercase tracking-wider">Tư Vấn Tận Tâm</h4>
+                            <p class="text-xs text-gray-400 mt-1">Phân tích khuôn mặt và chất tóc để chọn kiểu phù hợp nhất.</p>
+                        </div>
+                        <div class="border-l-2 border-gold pl-4">
+                            <h4 class="font-semibold text-white text-sm uppercase tracking-wider">Chuẩn Xác Từng Động Tác</h4>
+                            <p class="text-xs text-gray-400 mt-1">Đội ngũ thợ tay nghề cao, tỉ mỉ trong từng đường kéo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1512864669863-b50426f3a8b4?q=80&w=800&auto=format&fit=crop" alt="Barber working" class="w-full h-64 sm:h-80 object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=800&auto=format&fit=crop" alt="Barber tools" class="w-full h-64 sm:h-80 object-cover rounded-sm mt-8 grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Pricing Section -->
+    <section id="services" class="py-24 bg-cardBg relative border-t border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Bảng Giá Dịch Vụ</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Đầu Tư Xứng Tầm Cho Diện Mạo</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto"></div>
+                <p class="text-gray-400 text-sm">Trọn gói các dịch vụ chăm sóc tóc và râu chuyên nghiệp với mức giá minh bạch.</p>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Package 1: Cắt tóc -->
+                <div class="bg-darkBg p-8 border border-white/10 hover:border-gold transition-all duration-300 rounded-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Cơ Bản</span>
+                            <i class="fa-solid fa-scissors text-gold/50 group-hover:text-gold transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Cắt Tạo Kiểu Signature</h3>
+                        <p class="text-xs text-gray-400 mb-6">Tư vấn, cắt tạo kiểu, gội xả thư giãn, cạo mặt sạch sẽ và vuốt sáp hoàn thiện.</p>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Tư vấn form tóc chuẩn</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Gội đầu massage thư giãn</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Cạo viền, tạo kiểu sắc nét</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between pt-4 border-t border-white/10 mb-6">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Giá từ</span>
+                            <span class="font-serif text-2xl font-bold text-gold">150.000đ</span>
+                        </div>
+                        <a href="#booking" class="block w-full py-3 text-center border border-gold text-gold text-xs uppercase tracking-widest font-semibold hover:bg-gold hover:text-black transition-all rounded-sm">Đặt Lịch Ngay</a>
+                    </div>
+                </div>
+
+                <!-- Package 2: Uốn / Nhuộm (Featured) -->
+                <div class="bg-darkBg p-8 border-2 border-gold relative rounded-sm flex flex-col justify-between shadow-2xl shadow-gold/5">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 gold-gradient-bg text-black text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                        Phổ Biến Nhất
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Uốn / Nhuộm</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Combo Uốn Hoặc Nhuộm</h3>
+                        <p class="text-xs text-gray-400 mb-6">Thay đổi phong cách hoàn toàn với kỹ thuật uốn texture hiện đại hoặc màu nhuộm thời trang cao cấp.</p>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Bao gồm cắt & gội tạo kiểu</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Thuốc uốn/nhuộm nhập khẩu</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Bảo hành nếp uốn / màu nhuộm</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between pt-4 border-t border-white/10 mb-6">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Giá từ</span>
+                            <span class="font-serif text-2xl font-bold text-gold">350.000đ</span>
+                        </div>
+                        <a href="#booking" class="block w-full py-3 text-center gold-gradient-bg text-black text-xs uppercase tracking-widest font-bold hover:opacity-90 transition-opacity rounded-sm">Đặt Lịch Ngay</a>
+                    </div>
+                </div>
+
+                <!-- Package 3: VIP Treatment -->
+                <div class="bg-darkBg p-8 border border-white/10 hover:border-gold transition-all duration-300 rounded-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Trọn Gói VIP</span>
+                            <i class="fa-solid fa-crown text-gold/50 group-hover:text-gold transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Gentlemen Ultimate Care</h3>
+                        <p class="text-xs text-gray-400 mb-6">Dịch vụ chăm sóc toàn diện: Cắt tóc, uốn/nhuộm, hấp dưỡng phục hồi và chăm sóc da mặt chuyên sâu.</p>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Cắt + Uốn hoặc Nhuộm cao cấp</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Hấp collagen phục hồi tóc hư tổn</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-gold text-xs"></i><span>Đắp mặt nạ & lấy ráy tai thư giãn</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between pt-4 border-t border-white/10 mb-6">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Giá từ</span>
+                            <span class="font-serif text-2xl font-bold text-gold">650.000đ</span>
+                        </div>
+                        <a href="#booking" class="block w-full py-3 text-center border border-gold text-gold text-xs uppercase tracking-widest font-semibold hover:bg-gold hover:text-black transition-all rounded-sm">Đặt Lịch Ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Services Menu List -->
+            <div class="mt-16 max-w-4xl mx-auto bg-darkBg p-8 border border-white/10 rounded-sm">
+                <h4 class="font-serif text-xl font-bold text-white mb-6 text-center">Dịch Vụ Lẻ Bổ Sung</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4 text-sm">
+                    <div class="flex justify-between py-2 border-b border-white/5">
+                        <span class="text-gray-300">Cạo mặt / Tạo kiểu râu</span>
+                        <span class="text-gold font-semibold">60.000đ</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-white/5">
+                        <span class="text-gray-300">Gội xả & Massage thư giãn</span>
+                        <span class="text-gold font-semibold">70.000đ</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-white/5">
+                        <span class="text-gray-300">Uốn phồng chân tóc</span>
+                        <span class="text-gold font-semibold">250.000đ</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-white/5">
+                        <span class="text-gray-300">Tẩy tóc / Nhuộm khói</span>
+                        <span class="text-gold font-semibold">300.000đ</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-white/5">
+                        <span class="text-gray-300">Hấp dưỡng tóc Nano</span>
+                        <span class="text-gold font-semibold">120.000đ</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-white/5">
+                        <span class="text-gray-300">Lấy ráy tai chuyên nghiệp</span>
+                        <span class="text-gold font-semibold">80.000đ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Master Barbers Section -->
+    <section id="barbers" class="py-24 bg-darkBg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Đội Ngũ Chuyên Gia</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Bậc Thầy Tạo Kiểu Tóc</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto"></div>
+                <p class="text-gray-400 text-sm">Những đôi tay nghệ sĩ mang đến sự hoàn mỹ cho từng đường nét.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Barber 1 -->
+                <div class="group bg-cardBg border border-white/10 hover:border-gold transition-all duration-300 rounded-sm overflow-hidden">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" alt="Master Barber Alexander" class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Master Stylist</span>
+                            <h3 class="font-serif text-2xl font-bold text-white">Alexander Trần</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-xs text-gray-400 leading-relaxed font-light">
+                            Hơn 9 năm kinh nghiệm tạo mẫu tóc nam. Chuyên gia về các form tóc cổ điển (Pompadour, Slicked Back) và kỹ thuật uốn texture sắc nét.
+                        </p>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-star text-gold mr-1"></i> 4.9/5 (1.2k lượt)</span>
+                            <a href="#booking" class="text-xs uppercase tracking-wider text-gold font-semibold hover:underline">Chọn Thợ <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barber 2 -->
+                <div class="group bg-cardBg border border-white/10 hover:border-gold transition-all duration-300 rounded-sm overflow-hidden">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="Senior Barber William" class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Senior Colorist</span>
+                            <h3 class="font-serif text-2xl font-bold text-white">William Hoàng</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-xs text-gray-400 leading-relaxed font-light">
+                            Phù thủy màu sắc và các kiểu tóc Fade hiện đại, Undercut cá tính. Luôn cập nhật những xu hướng thời trang tóc nam mới nhất từ Châu Âu.
+                        </p>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-star text-gold mr-1"></i> 4.9/5 (980 lượt)</span>
+                            <a href="#booking" class="text-xs uppercase tracking-wider text-gold font-semibold hover:underline">Chọn Thợ <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barber 3 -->
+                <div class="group bg-cardBg border border-white/10 hover:border-gold transition-all duration-300 rounded-sm overflow-hidden">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" alt="Barber David" class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Stylist & Beard Expert</span>
+                            <h3 class="font-serif text-2xl font-bold text-white">David Nguyễn</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-xs text-gray-400 leading-relaxed font-light">
+                            Chuyên gia tạo mẫu tóc tỉ mỉ và chăm sóc râu chuyên sâu. Tay kéo khéo léo mang lại sự tự tin tuyệt đối với mọi khuôn mặt khách hàng.
+                        </p>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-star text-gold mr-1"></i> 4.8/5 (850 lượt)</span>
+                            <a href="#booking" class="text-xs uppercase tracking-wider text-gold font-semibold hover:underline">Chọn Thợ <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Atmosphere -->
+    <section id="gallery" class="py-24 bg-cardBg border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Không Gian Tiệm</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Nơi Quý Ông Trải Nghiệm</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-sm h-64">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop" alt="Shop interior" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-sm h-64">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop" alt="Barber tools" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-sm h-64">
+                    <img src="https://images.unsplash.com/photo-1512864669863-b50426f3a8b4?q=80&w=800&auto=format&fit=crop" alt="Hair styling" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-sm h-64">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=800&auto=format&fit=crop" alt="Shaving" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-24 bg-darkBg relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1920&auto=format&fit=crop" alt="Background" class="w-full h-full object-cover">
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center space-y-4 mb-12">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Đặt Lịch Hẹn</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Giữ Chỗ Trước - Không Cần Chờ Đợi</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto"></div>
+                <p class="text-gray-400 text-sm">Điền thông tin bên dưới, chúng tôi sẽ liên hệ xác nhận lịch hẹn trong ít phút.</p>
+            </div>
+
+            <form class="bg-cardBg p-8 sm:p-12 border border-white/10 rounded-sm space-y-6 shadow-2xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-xs uppercase tracking-wider text-gray-300 font-medium">Họ và Tên</label>
+                        <input type="text" placeholder="Nhập tên của bạn" required class="w-full bg-darkBg border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold rounded-sm">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs uppercase tracking-wider text-gray-300 font-medium">Số Điện Thoại</label>
+                        <input type="tel" placeholder="Nhập số điện thoại" required class="w-full bg-darkBg border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold rounded-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-xs uppercase tracking-wider text-gray-300 font-medium">Chọn Dịch Vụ</label>
+                        <select class="w-full bg-darkBg border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold rounded-sm">
+                            <option>Cắt Tạo Kiểu Signature</option>
+                            <option>Combo Uốn Tóc</option>
+                            <option>Combo Nhuộm Tóc</option>
+                            <option>Trọn Gói VIP Ultimate</option>
+                            <option>Dịch Vụ Lẻ (Cạo/Gội...)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs uppercase tracking-wider text-gray-300 font-medium">Chọn Thợ Phụ Trách</label>
+                        <select class="w-full bg-darkBg border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold rounded-sm">
+                            <option>Bất kỳ thợ nào (Nhanh nhất)</option>
+                            <option>Alexander Trần (Master)</option>
+                            <option>William Hoàng (Senior Colorist)</option>
+                            <option>David Nguyễn (Stylist)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs uppercase tracking-wider text-gray-300 font-medium">Thời Gian</label>
+                        <input type="date" required class="w-full bg-darkBg border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold rounded-sm">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs uppercase tracking-wider text-gray-300 font-medium">Yêu Cầu Thêm (Không bắt buộc)</label>
+                    <textarea rows="3" placeholder="Ghi chú thêm về kiểu tóc bạn muốn..." class="w-full bg-darkBg border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold rounded-sm resize-none"></textarea>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button type="submit" class="w-full sm:w-auto px-12 py-4 gold-gradient-bg text-black text-xs uppercase tracking-widest font-bold hover:opacity-90 transition-opacity rounded-sm shadow-lg">
+                        Xác Nhận Đặt Lịch
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Col 1 -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 border border-gold flex items-center justify-center rounded-sm">
+                        <i class="fa-solid fa-scissors text-gold text-sm"></i>
+                    </div>
+                    <span class="font-serif text-lg font-bold tracking-widest text-white">THE GENTLEMEN</span>
+                </div>
+                <p class="text-xs text-gray-500 font-light leading-relaxed">
+                    Đỉnh cao nghệ thuật tóc nam. Nơi kiến tạo phong cách và sự tự tin cho phái mạnh hiện đại.
+                </p>
+                <div class="flex space-x-4 pt-2">
+                    <a href="#" class="w-8 h-8 border border-white/10 flex items-center justify-center rounded-sm text-gray-400 hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 border border-white/10 flex items-center justify-center rounded-sm text-gray-400 hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-instagram text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 border border-white/10 flex items-center justify-center rounded-sm text-gray-400 hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-tiktok text-xs"></i></a>
+                </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-white font-semibold text-sm uppercase tracking-wider">Giờ Hoạt Động</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li class="flex justify-between"><span>Thứ Hai - Thứ Sáu:</span> <span class="text-gold">09:00 - 20:00</span></li>
+                    <li class="flex justify-between"><span>Thứ Bảy - Chủ Nhật:</span> <span class="text-gold">08:30 - 21:00</span></li>
+                    <li class="pt-2 text-[10px] text-gray-500">* Phục vụ tất cả các ngày lễ trong năm</li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-white font-semibold text-sm uppercase tracking-wider">Liên Hệ</h4>
+                <ul class="space-y-3 text-xs text-gray-400">
+                    <li class="flex items-start space-x-3"><i class="fa-solid fa-location-dot text-gold mt-0.5"></i><span>123 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</span></li>
+                    <li class="flex items-center space-x-3"><i class="fa-solid fa-phone text-gold"></i><span>0909 123 456</span></li>
+                    <li class="flex items-center space-x-3"><i class="fa-solid fa-envelope text-gold"></i><span>contact@gentlemenbarber.vn</span></li>
+                </ul>
+            </div>
+
+            <!-- Col 4 -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-white font-semibold text-sm uppercase tracking-wider">Bản Tin Quý Ông</h4>
+                <p class="text-xs text-gray-500">Đăng ký để nhận ưu đãi và xu hướng tóc mới nhất.</p>
+                <form class="flex flex-col space-y-2">
+                    <input type="email" placeholder="Email của bạn..." class="bg-darkBg border border-white/10 px-4 py-2.5 text-xs text-white focus:outline-none focus:border-gold rounded-sm">
+                    <button type="submit" class="py-2.5 gold-gradient-bg text-black text-[10px] uppercase tracking-widest font-bold hover:opacity-90 rounded-sm">Đăng Ký</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-white/5 text-center text-xs text-gray-600">
+            &copy; 2024 The Gentlemen Barber Shop. Thiết kế bởi Senior Frontend Developer.
+        </div>
+    </footer>
+
+    <!-- Script for Mobile Menu Toggle -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
