@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Amour Cake Studio - Bánh Sinh Nhật Thiết Kế Theo Yêu Cầu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        'cream-accent': '#F5EFE6',
+                        brand: {
+                            50: '#FAF5EF',
+                            100: '#F4EADF',
+                            300: '#D8B896',
+                            500: '#B8860B', // Warm Gold
+                            800: '#5C3D2E', // Deep Chocolate/Brown
+                            900: '#3D271D',
+                        },
+                        rose: {
+                            soft: '#E8A0BF',
+                            light: '#FDF0F5',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FDFBF7;
+            color: #3D271D;
+        }
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-300 selection:text-brand-900">
+
+    <!-- NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="text-3xl text-brand-500 font-serif">✨</span>
+                    <div>
+                        <span class="font-heading font-bold text-2xl tracking-wide text-brand-900 block leading-none">L'Amour</span>
+                        <span class="text-[10px] tracking-widest text-brand-500 uppercase font-semibold">Cake Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-brand-800">
+                    <a href="#about" class="hover:text-brand-500 transition-colors">Về Chúng Tôi</a>
+                    <a href="#sizes" class="hover:text-brand-500 transition-colors">Bảng Size</a>
+                    <a href="#flavors" class="hover:text-brand-500 transition-colors">Hương Vị</a>
+                    <a href="#process" class="hover:text-brand-500 transition-colors">Hướng Dẫn Đặt Bánh</a>
+                    <a href="#gallery" class="hover:text-brand-500 transition-colors">Bộ Sưu Tập</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#process" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-brand-800 hover:bg-brand-900 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        <i class="fa-solid font-normal fa-calendar-check mr-2"></i> Đặt Bánh Theo Yêu Cầu
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-brand-800 text-2xl focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-brand-100 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-brand-800 hover:bg-brand-50">Về Chúng Tôi</a>
+            <a href="#sizes" class="block px-3 py-2 rounded-md text-base font-medium text-brand-800 hover:bg-brand-50">Bảng Size Bánh</a>
+            <a href="#flavors" class="block px-3 py-2 rounded-md text-base font-medium text-brand-800 hover:bg-brand-50">Hương Vị Cốt Bánh</a>
+            <a href="#process" class="block px-3 py-2 rounded-md text-base font-medium text-brand-800 hover:bg-brand-50">Hướng Dẫn Đặt Bánh</a>
+            <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-brand-800 hover:bg-brand-50">Bộ Sưu Tập Mẫu</a>
+            <a href="#process" class="block text-center mt-4 w-full py-3 rounded-full text-xs font-semibold uppercase text-white bg-brand-800">
+                Đặt Bánh Ngay
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-light text-rose-500 border border-rose-200 text-xs font-medium">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Bánh nghệ thuật - Ngọt thanh chuẩn vị</span>
+                    </div>
+                    
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-brand-900 leading-[1.15]">
+                        Biến Ý Tưởng Trong Mơ Thành <span class="italic font-normal text-brand-500">Chiếc Bánh Sinh Nhật</span> Độc Bản
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Mỗi chiếc bánh tại L'Amour là một tác phẩm nghệ thuật thủ công riêng biệt. Chúng tôi lắng nghe câu chuyện của bạn để sáng tạo nên những thiết kế tinh tế cùng hương vị kem tươi thanh nhẹ, ít ngọt.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#process" class="w-full sm:w-auto text-center px-8 py-4 rounded-full text-sm font-semibold text-white bg-brand-800 hover:bg-brand-900 shadow-lg hover:shadow-xl transition-all duration-300">
+                            Tư Vấn Thiết Kế Bánh
+                        </a>
+                        <a href="#sizes" class="w-full sm:w-auto text-center px-8 py-4 rounded-full text-sm font-semibold text-brand-800 bg-white border border-brand-300 hover:bg-brand-50 transition-all duration-300">
+                            Xem Bảng Giá & Size
+                        </a>
+                    </div>
+
+                    <!-- Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-brand-100/80">
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-brand-800">100%</p>
+                            <p class="text-xs text-stone-500 mt-1">Kem tươi thực vật / Kem bơ cao cấp</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-brand-800">Bánh Mới</p>
+                            <p class="text-xs text-stone-500 mt-1">Nướng trong ngày theo đơn</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-brand-800">Bảo Hành</p>
+                            <p class="text-xs text-stone-500 mt-1">Giao hàng tận nơi an toàn</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image Showcase -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative background element -->
+                        <div class="absolute -top-6 -left-6 w-72 h-72 bg-rose-light rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-pulse"></div>
+                        <div class="absolute -bottom-6 -right-6 w-72 h-72 bg-brand-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70"></div>
+                        
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Bánh sinh nhật thiết kế nghệ thuật L'Amour" 
+                                 class="w-full h-[450px] object-cover object-center transform hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Floating Badge -->
+                            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl glass-card shadow-lg flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-brand-500 text-white flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-brand-900">Thiết Kế Độc Bản</h4>
+                                    <p class="text-xs text-stone-600">Không trùng lặp, cá nhân hóa theo từng chủ đề</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: ABOUT / WHY US -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-semibold tracking-widest text-brand-500 uppercase mb-2">Triết Lý Của L'Amour</h2>
+                <h3 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900">Chiếc Bánh Không Chỉ Ngon, Mà Còn Là Ký Ức</h3>
+                <p class="text-stone-600 mt-4 font-light">Chúng tôi tin rằng bữa tiệc sinh nhật sẽ trọn vẹn hơn khi chiếc bánh mang chính tâm tư và phong cách riêng của bạn.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-8 rounded-2xl bg-cream border border-brand-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-900 mb-3">May Đo Thiết Kế</h4>
+                    <p class="text-stone-600 text-sm leading-relaxed">Từ phong cách tối giản Modern Cream Bakes, Hàn Quốc đáng yêu đến Floral Art sang trọng. Chúng tôi vẽ nên chiếc bánh từ chính ý tưởng của bạn.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-8 rounded-2xl bg-cream border border-brand-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-900 mb-3">Vị Ngọt Thanh Nhẹ</h4>
+                    <p class="text-stone-600 text-sm leading-relaxed">Sử dụng 100% whipping cream tươi nhập khẩu từ Pháp và New Zealand. Công thức giảm 30% đường giúp bánh béo ngậy mà không gây ngấy.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 rounded-2xl bg-cream border border-brand-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-900 mb-3">Tươi Mới 100%</h4>
+                    <p class="text-stone-600 text-sm leading-relaxed">Không bao giờ làm bánh sẵn. Cốt bánh chiffon xốp mềm chỉ được nướng và hoàn thiện vài giờ trước khi giao đến tay khách hàng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: SIZE GUIDE & PRICING -->
+    <section id="sizes" class="py-20 bg-cream-accent/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-semibold tracking-widest text-brand-500 uppercase mb-2">Thông Số Kỹ Thuật</h2>
+                <h3 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900">Bảng Size Bánh & Khẩu Phần</h3>
+                <p class="text-stone-600 mt-4 font-light">Lựa chọn kích thước phù hợp nhất cho không gian bữa tiệc của bạn</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Size Bento / Mini -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-brand-100 hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold px-2.5 py-1 bg-brand-100 text-brand-800 rounded-full">Mini / Bento</span>
+                            <i class="fa-solid fa-cake-candles text-brand-300 text-2xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold text-brand-900">Size 10 - 12 cm</h4>
+                        <p class="text-xs text-stone-500 mt-1">Chiều cao bánh: ~8 cm</p>
+                        <div class="my-6 space-y-2 border-t border-b border-gray-100 py-4 text-sm text-stone-600">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-users text-brand-500 w-5"></i>
+                                <span>Khẩu phần: <strong>1 - 2 người</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-gift text-brand-500 w-5"></i>
+                                <span>Phù hợp: Tiệc nhỏ, quà tặng cá nhân</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-stone-400">Giá tham khảo từ:</p>
+                        <p class="text-xl font-bold text-brand-800">220.000 <span class="text-xs font-normal">VNĐ</span></p>
+                    </div>
+                </div>
+
+                <!-- Size Standard -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-2 border-brand-500 hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-brand-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-lg">Phổ Biến</div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold px-2.5 py-1 bg-brand-100 text-brand-800 rounded-full">Tiêu Chuẩn</span>
+                            <i class="fa-solid fa-cake-candles text-brand-500 text-2xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold text-brand-900">Size 16 cm</h4>
+                        <p class="text-xs text-stone-500 mt-1">Chiều cao bánh: ~10 - 12 cm (Cao chuẩn)</p>
+                        <div class="my-6 space-y-2 border-t border-b border-gray-100 py-4 text-sm text-stone-600">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-users text-brand-500 w-5"></i>
+                                <span>Khẩu phần: <strong>4 - 6 người</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-house-chimney-user text-brand-500 w-5"></i>
+                                <span>Phù hợp: Sinh nhật gia đình, bạn bè</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-stone-400">Giá tham khảo từ:</p>
+                        <p class="text-xl font-bold text-brand-800">450.000 <span class="text-xs font-normal">VNĐ</span></p>
+                    </div>
+                </div>
+
+                <!-- Size Medium -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-brand-100 hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold px-2.5 py-1 bg-brand-100 text-brand-800 rounded-full">Tiệc Vừa</span>
+                            <i class="fa-solid fa-cake-candles text-brand-300 text-2xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold text-brand-900">Size 20 cm</h4>
+                        <p class="text-xs text-stone-500 mt-1">Chiều cao bánh: ~10 - 12 cm</p>
+                        <div class="my-6 space-y-2 border-t border-b border-gray-100 py-4 text-sm text-stone-600">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-users text-brand-500 w-5"></i>
+                                <span>Khẩu phần: <strong>8 - 10 người</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-champagne-glasses text-brand-500 w-5"></i>
+                                <span>Phù hợp: Tiệc văn phòng, sinh nhật đông</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-stone-400">Giá tham khảo từ:</p>
+                        <p class="text-xl font-bold text-brand-800">650.000 <span class="text-xs font-normal">VNĐ</span></p>
+                    </div>
+                </div>
+
+                <!-- Size Large / Tiered -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-brand-100 hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold px-2.5 py-1 bg-brand-100 text-brand-800 rounded-full">Đặc Biệt / 2 Tầng</span>
+                            <i class="fa-solid fa-layer-group text-brand-300 text-2xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold text-brand-900">Size 24cm+ / 2 Tầng</h4>
+                        <p class="text-xs text-stone-500 mt-1">Thiết kế theo yêu cầu riêng</p>
+                        <div class="my-6 space-y-2 border-t border-b border-gray-100 py-4 text-sm text-stone-600">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-users text-brand-500 w-5"></i>
+                                <span>Khẩu phần: <strong>12 - 25+ người</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-gem text-brand-500 w-5"></i>
+                                <span>Phù hợp: Thôi nôi, Tiệc cưới, Sự kiện lớn</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-stone-400">Giá tham khảo từ:</p>
+                        <p class="text-xl font-bold text-brand-800">950.000+ <span class="text-xs font-normal">VNĐ</span></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="text-center text-xs text-stone-500 mt-8 italic">
+                * Lưu ý: Mức giá thực tế có thể thay đổi tùy thuộc vào độ phức tạp của phụ kiện trang trí, hoa tươi hoặc fondant thủ công.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION: FLAVORS -->
+    <section id="flavors" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5">
+                    <h2 class="text-xs font-semibold tracking-widest text-brand-500 uppercase mb-2">Menu Hương Vị</h2>
+                    <h3 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900 mb-6">Tùy Chọn Cốt Bánh & Nhân Phủ Theo Sở Thích</h3>
+                    <p class="text-stone-600 font-light mb-8 leading-relaxed">
+                        Bạn có thể tự do phối hợp cốt bánh xốp mềm và các loại nhân mứt trái cây thủ công hoặc kem tươi thơm béo để tạo nên hương vị riêng biệt nhất.
+                    </p>
+                    
+                    <div class="p-6 rounded-2xl bg-cream border border-brand-100 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                            <p class="text-xs text-brand-900"><strong>Kem Bơ Thụy Sĩ (Swiss Meringue Buttercream):</strong> Mịn mượt, ít ngọt, giữ phom dáng thiết kế hoàn hảo.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                            <p class="text-xs text-brand-900"><strong>Kem Tươi Fresh Cream:</strong> Thanh mát, độ béo vừa phải, thích hợp ăn mùa hè.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    
+                    <!-- Flavor 1 -->
+                    <div class="p-5 rounded-2xl border border-stone-200 hover:border-brand-300 transition-colors bg-white">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3">
+                            01
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-brand-900">Vanilla Chiffon & Mứt Dâu Tươi</h4>
+                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">Cốt bánh vani Madagascar mềm xốp như mây kết hợp nhân mứt dâu tây đun thủ công chua ngọt tự nhiên.</p>
+                    </div>
+
+                    <!-- Flavor 2 -->
+                    <div class="p-5 rounded-2xl border border-stone-200 hover:border-brand-300 transition-colors bg-white">
+                        <div class="w-10 h-10 rounded-full bg-amber-900/10 text-amber-900 flex items-center justify-center font-bold text-lg mb-3">
+                            02
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-brand-900">Chocolate Fudge 70% Dark</h4>
+                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">Cốt sô-cô-la Bỉ đậm vị, đắng nhẹ hậu ngọt, quyện cùng kem sô-cô-la ganache sánh mịn quyến rũ.</p>
+                    </div>
+
+                    <!-- Flavor 3 -->
+                    <div class="p-5 rounded-2xl border border-stone-200 hover:border-brand-300 transition-colors bg-white">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">
+                            03
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-brand-900">Matcha Uji & Kem Phô Mai</h4>
+                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">Trà xanh Uji chuẩn Nhật thanh mát kết hợp lớp cream cheese béo nhẹ, hơi mặn nhẹ độc đáo.</p>
+                    </div>
+
+                    <!-- Flavor 4 -->
+                    <div class="p-5 rounded-2xl border border-stone-200 hover:border-brand-300 transition-colors bg-white">
+                        <div class="w-10 h-10 rounded-full bg-rose-light text-rose-500 flex items-center justify-center font-bold text-lg mb-3">
+                            04
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-brand-900">Earl Grey Chiffon & Xoài Đào</h4>
+                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">Hương trà Bá Tước Anh Quốc thơm nồng nàn đi kèm nhân mứt xoài chanh dây tươi mát sảng khoái.</p>
+                    </div>
+
+                    <!-- Flavor 5 -->
+                    <div class="p-5 rounded-2xl border border-stone-200 hover:border-brand-300 transition-colors bg-white sm:col-span-2">
+                        <div class="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-lg mb-3">
+                            05
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-brand-900">Red Velvet Cổ Điển & Cream Cheese Premium</h4>
+                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">Sự kết hợp hoàn hảo của cốt bánh Red Velvet nhung đỏ kiêu kỳ cùng lớp kem phô mai chua béo đặc trưng.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: ORDER PROCESS -->
+    <section id="process" class="py-20 bg-brand-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-semibold tracking-widest text-brand-300 uppercase mb-2">Quy Trình Đặt Hàng</h2>
+                <h3 class="font-heading text-3xl sm:text-4xl font-bold">4 Bước Để Có Chiếc Bánh Ước Mơ</h3>
+                <p class="text-stone-300 mt-4 font-light text-sm">Để đảm bảo chất lượng hoàn hảo nhất, vui lòng đặt trước từ 24h - 48h</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                
+                <!-- Step 1 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-brand-800 border-2 border-brand-500 text-brand-300 flex items-center justify-center text-xl font-bold mx-auto shadow-lg">
+                        1
+                    </div>
+                    <h4 class="font-heading font-bold text-lg">Gửi Ý Tưởng</h4>
+                    <p class="text-xs text-stone-300 leading-relaxed">Chọn mẫu bánh bạn thích hoặc gửi ảnh concept/ý tưởng cá nhân cho L'Amour.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-brand-800 border-2 border-brand-500 text-brand-300 flex items-center justify-center text-xl font-bold mx-auto shadow-lg">
+                        2
+                    </div>
+                    <h4 class="font-heading font-bold text-lg">Tư Vấn & Báo Giá</h4>
+                    <p class="text-xs text-stone-300 leading-relaxed">Chọn size, cốt bánh, nhân phủ và nhận tư vấn chi tiết từ baker trong 15 phút.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-brand-800 border-2 border-brand-500 text-brand-300 flex items-center justify-center text-xl font-bold mx-auto shadow-lg">
+                        3
+                    </div>
+                    <h4 class="font-heading font-bold text-lg">Xác Nhận & Đặt Cọc</h4>
+                    <p class="text-xs text-stone-300 leading-relaxed">Đặt cọc 50% đơn hàng để tiệm chuẩn bị nguyên liệu tươi mới nhất cho bạn.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-brand-800 border-2 border-brand-500 text-brand-300 flex items-center justify-center text-xl font-bold mx-auto shadow-lg">
+                        4
+                    </div>
+                    <h4 class="font-heading font-bold text-lg">Giao Bánh Tận Nơi</h4>
+                    <p class="text-xs text-stone-300 leading-relaxed">Bánh được vận chuyển bằng xe chuyên dụng giữ mát, đảm bảo hoàn hảo khi tới tay.</p>
+                </div>
+
+            </div>
+
+            <!-- Booking Box CTA -->
+            <div class="mt-16 bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20 max-w-4xl mx-auto text-center space-y-6">
+                <h4 class="font-heading text-2xl font-bold">Bạn Đã Có Mẫu Bánh Trong Mơ Chưa?</h4>
+                <p class="text-stone-300 text-sm max-w-xl mx-auto">Trò chuyện trực tiếp qua Zalo hoặc Hotline để tiệm hỗ trợ phác thảo thiết kế miễn phí ngay hôm nay!</p>
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <a href="https://zalo.me" target="_blank" class="px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500 text-brand-900 hover:bg-yellow-400 transition-colors shadow-lg">
+                        <i class="fa-solid fa-comment-dots mr-2"></i> Nhắn Tin Zalo Tư Vấn
+                    </a>
+                    <a href="tel:0900000000" class="px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 text-white hover:bg-white/30 transition-colors border border-white/30">
+                        <i class="fa-solid fa-phone mr-2"></i> Hotline: 0900.xxx.xxx
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION: GALLERY -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-semibold tracking-widest text-brand-500 uppercase mb-2">Bộ Sưu Tập</h2>
+                <h3 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900">Mẫu Bánh Độc Bản Đã Thực Hiện</h3>
+                <p class="text-stone-600 mt-4 font-light">Một số tác phẩm sáng tạo được các khách hàng yêu thích tại L'Amour</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Cake Item 1 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 aspect-square">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=80&w=600" alt="Bánh sinh nhật Floral" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs text-brand-300 font-medium">Phong Cách Sang Trọng</span>
+                        <h4 class="font-heading text-xl font-bold">Floral Vintage Cake</h4>
+                        <p class="text-xs text-stone-300 mt-1">Trang trí hoa tươi & kẹo ngọc trai</p>
+                    </div>
+                </div>
+
+                <!-- Cake Item 2 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 aspect-square">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600" alt="Bánh sinh nhật Sô-cô-la" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs text-brand-300 font-medium">Hiện Đại & Đậm Vị</span>
+                        <h4 class="font-heading text-xl font-bold">Chocolate Drip Premium</h4>
+                        <p class="text-xs text-stone-300 mt-1">Sô-cô-la chảy & mứt dâu rừng</p>
+                    </div>
+                </div>
+
+                <!-- Cake Item 3 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 aspect-square">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&q=80&w=600" alt="Bánh sinh nhật Hàn Quốc" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs text-brand-300 font-medium">Hàn Quốc Tối Giản</span>
+                        <h4 class="font-heading text-xl font-bold">Minimalist Pastel</h4>
+                        <p class="text-xs text-stone-300 mt-1">Tone màu pastel nhẹ nhàng & chữ viết nét mảnh</p>
+                    </div>
+                </div>
+
+                <!-- Cake Item 4 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 aspect-square">
+                    <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&q=80&w=600" alt="Bánh sinh nhật trẻ em" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs text-brand-300 font-medium">Chủ Đề Trẻ Em</span>
+                        <h4 class="font-heading text-xl font-bold">Cute Animal & Toy</h4>
+                        <p class="text-xs text-stone-300 mt-1">Nặn hình Fondant đáng yêu theo yêu cầu</p>
+                    </div>
+                </div>
+
+                <!-- Cake Item 5 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 aspect-square">
+                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&q=80&w=600" alt="Bánh sinh nhật 2 tầng" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs text-brand-300 font-medium">Tiệc Sang Trọng</span>
+                        <h4 class="font-heading text-xl font-bold">Two-Tier Elegant Gold</h4>
+                        <p class="text-xs text-stone-300 mt-1">Bánh 2 tầng dát lá vàng 24k nghệ thuật</p>
+                    </div>
+                </div>
+
+                <!-- Cake Item 6 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 aspect-square">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=600" alt="Bánh Bento Mini" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs text-brand-300 font-medium">Dễ Thương / Bento</span>
+                        <h4 class="font-heading text-xl font-bold">Mini Bento Box</h4>
+                        <p class="text-xs text-stone-300 mt-1">Chiếc bánh xinh xắn gói trong hộp bã mía thân thiện</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: FAQ -->
+    <section class="py-16 bg-cream-accent/30 border-t border-brand-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-center text-brand-900 mb-10">Câu Hỏi Thường Gặp</h3>
+            
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-5 border border-brand-100 shadow-sm">
+                    <h4 class="font-bold text-brand-900 text-sm sm:text-base">Tôi cần đặt bánh trước bao lâu?</h4>
+                    <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">Tiệm khuyến khích khách hàng đặt trước <strong>từ 1 - 2 ngày</strong> đối với bánh thiết kế tiêu chuẩn, và từ 3 - 5 ngày đối với bánh 2 tầng hoặc thiết kế đắp hình phức tạp để có sự chuẩn bị chu đáo nhất.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-brand-100 shadow-sm">
+                    <h4 class="font-bold text-brand-900 text-sm sm:text-base">Bánh có bị chảy khi vận chuyển xa không?</h4>
+                    <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">L'Amour sử dụng dòng kem bơ Thụy Sĩ hoặc whipping tươi gia cố phom chắc chắn. Bánh luôn được đóng hộp cứng có ô cửa kính trong suốt và vận chuyển bằng tài xế riêng chuyên giao bánh để đảm bảo an toàn tuyệt đối.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-brand-100 shadow-sm">
+                    <h4 class="font-bold text-brand-900 text-sm sm:text-base">Tiệm có làm bánh theo mẫu ảnh tôi gửi trên mạng không?</h4>
+                    <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">Có! Bạn chỉ cần gửi ảnh mẫu. Baker sẽ tư vấn khả năng thực hiện (giống 90-95% so với bản gốc tùy thuộc vào hoa tươi/phụ kiện từng mùa) và tinh chỉnh theo sở thích riêng của bạn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-900 text-stone-300 pt-16 pb-8 border-t border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-brand-800">
+                
+                <!-- Brand Info -->
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <span class="text-3xl text-brand-500 font-serif">✨</span>
+                        <span class="font-heading font-bold text-2xl text-white">L'Amour Cake Studio</span>
+                    </a>
+                    <p class="text-xs text-stone-400 font-light leading-relaxed max-w-sm">
+                        Chuyên thiết kế bánh sinh nhật, bánh sự kiện thủ công cao cấp. Nơi trao gửi ngọt ngào và ghi dấu những khoảnh khắc đáng nhớ trong cuộc sống.
+                    </p>
+                    <div class="flex gap-4 pt-2 text-lg">
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-800 text-white flex items-center justify-center hover:bg-brand-500 hover:text-brand-900 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-800 text-white flex items-center justify-center hover:bg-brand-500 hover:text-brand-900 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-800 text-white flex items-center justify-center hover:bg-brand-500 hover:text-brand-900 transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-heading text-white font-bold text-base">Danh Mục</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#about" class="hover:text-brand-300 transition-colors">Về tiệm bánh</a></li>
+                        <li><a href="#sizes" class="hover:text-brand-300 transition-colors">Bảng kích thước & giá</a></li>
+                        <li><a href="#flavors" class="hover:text-brand-300 transition-colors">Danh sách hương vị</a></li>
+                        <li><a href="#gallery" class="hover:text-brand-300 transition-colors">Mẫu bánh nổi bật</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-heading text-white font-bold text-base">Liên Hệ Thợ Bánh</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-500 mt-0.5"></i>
+                            <span>123 Đường Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-brand-500"></i>
+                            <span>Hotline/Zalo: 0900 123 456</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-clock text-brand-500"></i>
+                            <span>Mở cửa: 08:00 - 20:00 (Hàng ngày)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 text-center text-[11px] text-stone-500">
+                <p>&copy; 2024 L'Amour Cake Studio. All rights reserved. Crafted with precision & love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING CONTACT BUTTON (Mobile/Desktop) -->
+    <a href="https://zalo.me" target="_blank" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-brand-500 text-brand-900 font-bold px-4 py-3 rounded-full shadow-2xl hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105">
+        <i class="fa-solid fa-comment text-xl"></i>
+        <span class="text-xs hidden sm:inline">Tư Vấn Đặt Bánh</span>
+    </a>
+
+    <!-- Simple Mobile Menu Toggle Script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <div style="position:fixed;bottom:16px;right:16px;z-index:99999;font-family:system-ui,sans-serif;">
+      <a href="https://phanquochuy198186-art.github.io/ai-company/?chat=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 16px;border-radius:9999px;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px rgba(79,70,229,0.45);">
+        ⚡ Đặt làm giống mẫu này (từ 150k)
+      </a>
+    </div>
+    <script src="../chat-widget.js" defer></script>
+    
+</body>
+</html>
